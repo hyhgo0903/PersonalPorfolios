@@ -15,6 +15,7 @@ HRESULT playScene::init(int data)
 	CAMERAMANAGER->setCameraX(0);
 	srand(time(NULL));
 	_goCount = _goFrameX = _idleTime = _scoreSum = 0;
+	_showKeyHint = true;
 	_wind = 0.f;
 	_pm = new playerManager;	_pm->init(data);
 	_um = new UIManager;		_um->init();
@@ -80,6 +81,7 @@ void playScene::update()
 	if (CAMERAMANAGER->getCameraLock() || _pm->getRect().right >= GETCAM + WINSIZEX / 2 + 23) _idleTime = 0;
 	_bm->setWind(_um->getWind());
 	_im->setWind(_um->getWind()); // 바람값은 참조안하고 넣어주려고 여기서 갱신해줌
+	if (KEYMANAGER->isOnceKeyDown('H')) _showKeyHint = !_showKeyHint; // 조작키 안내 켜기/끄기
 	_pm->update();
 	_um->update();
 	_im->update();
@@ -102,6 +104,15 @@ void playScene::render()
 	_pm->render();
 	_bm->render();
 	interfaceRender();
+	// 조작키 안내 : 인터페이스 위에 반투명으로 (마젠타는 투명색)
+	if (_showKeyHint)
+	{
+		FINDIMG("키안내")->alphaRender(getMemDC(), GETCAM, 399, 110); // 보일 듯 말 듯
+		// W/S는 각도기처럼 조준 방향에 따라 게이지 중심(x=92) 기준으로 좌우 대칭 이동
+		const bool left = _pm->isAimingLeft();
+		FINDIMG("각도키W")->alphaRender(getMemDC(), GETCAM + (left ? 82 : 84), 399 + 12, 110);
+		FINDIMG("각도키S")->alphaRender(getMemDC(), GETCAM + (left ? 34 : 132), 399 + 42, 110);
+	}
 	
 }
 

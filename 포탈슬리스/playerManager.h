@@ -91,6 +91,7 @@ public:
 	inline bool getIsInvincible() {	return _isInvincible;}
 	inline void setIsBlink() { _isBlink = true; }
 	inline bool getIsGameOver() { return _isGameOver; }
+	inline bool isAimingLeft() const { return _tank.angle > PI / 2; } // 왼쪽 조준이면 각도기가 반전됨
 	
 	void setImMemoryAddressLink(itemManager* im) { _im = im; }
 	void setBmMemoryAddressLink(bulletManager* bm) { _bm = bm; }

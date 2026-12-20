@@ -22,6 +22,7 @@ private:
 	int _goFrameX; // 재촉하는거 프레임용
 	int _idleTime; // 이게 쌓여야 재촉을 함
 	float _wind; // um의 바람값을 받아서 bm,im에 공급
+	bool _showKeyHint; // 인터페이스 위 반투명 조작키 안내 표시 여부 (H로 토글)
 
 public:
 	playScene();
