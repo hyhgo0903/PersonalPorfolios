@@ -14,7 +14,7 @@ HRESULT playScene::init(int data)
 {
 	CAMERAMANAGER->setCameraX(0);
 	srand(time(NULL));
-	_goCount = _goFrameX = _idleTime = 0;
+	_goCount = _goFrameX = _idleTime = _scoreSum = 0;
 	_wind = 0.f;
 	_pm = new playerManager;	_pm->init(data);
 	_um = new UIManager;		_um->init();
@@ -53,6 +53,9 @@ void playScene::update()
 {
 	// _pm, _um 등등이 nullptr가 아닐때만 연산하도록
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
+	// 점수는 로직에서 계산해야 saveRecord가 항상 최신 값을 저장한다
+	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // 아이템점수와 총알점수를 더합니다
+	if (_scoreSum > 999) _scoreSum = 999;
 	if (_pm->getIsGameOver())
 	{
 		saveRecord();
@@ -90,8 +93,8 @@ void playScene::render()
 	FINDIMG("맵")->render(getMemDC(), GETCAM, 0, GETCAM,0,WINSIZEX,WINSIZEY);
 		if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
-		TIMEMANAGER->render(getMemDC());
 		FINDIMG("맵픽셀")->render(getMemDC(), GETCAM, 0, GETCAM, 0, WINSIZEX, WINSIZEY);
+		TIMEMANAGER->render(getMemDC()); // 맵픽셀 위에 그려야 보임
 	}
 	_um->render();
 	_im->render();

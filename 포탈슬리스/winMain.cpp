@@ -64,21 +64,28 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCla
 	}
 	*/
 
-	while (true)
+	bool isRunning = true;
+	while (isRunning)
 	{
-		if (PeekMessage(&message, NULL, 0, 0, PM_REMOVE))
+		// 쌓여있는 윈도우 메시지는 프레임마다 전부 처리
+		while (PeekMessage(&message, NULL, 0, 0, PM_REMOVE))
 		{
-			if (message.message == WM_QUIT) break;
+			if (message.message == WM_QUIT) { isRunning = false; break; }
 			TranslateMessage(&message);
 			DispatchMessage(&message);
 		}
-		else
+		if (!isRunning) break;
+
+		// 고정 스텝 루프 (Fix Your Timestep)
+		// - 로직(update)은 실제 FPS와 무관하게 항상 1/60초 단위로만 진행한다.
+		//   느린 PC : 한 프레임에 update를 여러 번 돌려서 따라잡음 -> 게임 속도 일정
+		//   빠른 PC : update 없이 render만 하는 프레임이 생김 -> 그 사이는 보간해서 부드럽게 그림
+		TIMEMANAGER->update(RENDER_FPS_LIMIT);
+		while (TIMEMANAGER->consumeFixedStep())
 		{
-			//60푸레임 원하는 입맛대로 바꾸시길
-			TIMEMANAGER->update(60.0f);
 			_pg.update();
-			_pg.render();
 		}
+		_pg.render();
 	}
 	
 

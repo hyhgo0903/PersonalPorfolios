@@ -16,6 +16,7 @@ HRESULT groundEnemy::init(int ID, float x, float y)
 	case 1: _currentHP = _maxHP = 100;	_width = 29; _height = 38; 	break;
 	}
 	_rc = RectMakeCenter(_x, _y, _width, _height);
+	_prevRc = _rc;
 	_hpBar = new progressBar;
 	_hpBar->init(_width+20, 10);
 
@@ -29,6 +30,7 @@ void groundEnemy::release()
 
 void groundEnemy::update()
 {
+	_prevRc = _rc;	// ·»´õ º¸°£¿ë
 	commonUpdate();
 	pixelCollision();
 	groundMove();
@@ -39,8 +41,9 @@ void groundEnemy::update()
 
 void groundEnemy::render()
 {
-	commonRender();
-	stateRender();	
+	RECT rc = renderRect(_prevRc, _rc);
+	commonRender(rc);
+	stateRender(rc);
 }
 
 void groundEnemy::pixelCollision()

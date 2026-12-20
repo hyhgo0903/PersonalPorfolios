@@ -70,8 +70,7 @@ void playScene::interfaceRender()
 	// 가끔 캐릭터가 인터페이스 창 위에 있어서 덧그리기
 	FINDIMG("인터페이스덧그리기")->render(getMemDC(), GETCAM, 399);
 
-	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // 아이템점수와 총알점수를 더합니다
-	if (_scoreSum > 999) _scoreSum = 999;
+	// _scoreSum 계산은 update에서 (렌더는 틱보다 드물게 돌 수 있으므로 읽기만)
 	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +714, WINSIZEY - 100, _scoreSum / 100 % 10, 0);
 	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +738, WINSIZEY - 100, _scoreSum / 10 % 10, 0);
 	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +762, WINSIZEY - 100, _scoreSum % 10, 0);

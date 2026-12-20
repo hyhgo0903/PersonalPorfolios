@@ -108,6 +108,10 @@ LRESULT gameNode::MainProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lPara
 			}
 		break;
 
+		case WM_EXITSIZEMOVE: // 창 드래그 동안 멈춰있던 시간은 버림
+			TIMEMANAGER->resetFrameTime();
+		break;
+
 		case WM_DESTROY:
 			PostQuitMessage(0);
 		break;

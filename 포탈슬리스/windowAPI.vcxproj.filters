@@ -99,6 +99,9 @@
     <ClInclude Include="utils.h">
       <Filter>2DGameFramework\Utils</Filter>
     </ClInclude>
+    <ClInclude Include="interpolation.h">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClInclude>
     <ClInclude Include="imageManager.h">
       <Filter>2DGameFramework\Manager</Filter>
     </ClInclude>

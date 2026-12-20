@@ -69,6 +69,7 @@ HRESULT sceneManager::changeScene(string sceneName)
 
 		//바꾸려는 씬을 현재씬으로 체인지
 		_currentScene = find->second;
+		TIMEMANAGER->resetFrameTime(); // 씬 init(로딩)에 걸린 시간은 버림
 
 		return S_OK;
 	}
@@ -95,6 +96,7 @@ HRESULT sceneManager::changeScene(string sceneName, int data)
 
 		//바꾸려는 씬을 현재씬으로 체인지
 		_currentScene = find->second;
+		TIMEMANAGER->resetFrameTime(); // 씬 init(로딩)에 걸린 시간은 버림
 
 		return S_OK;
 	}

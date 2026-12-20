@@ -18,6 +18,8 @@ HRESULT cameraManager::init()
 	cameraLocation.x = cameraLocation.y = minimapHeight= minimapWidth= rangeX1 = rangeY1 = 0;
 	rangeX2 = MAPSIZEX;	rangeY2 = MAPSIZEY;
 	cameraLock = false;
+	prevLocation = renderLocation = cameraLocation;
+	isRendering = false;
 
 	return S_OK;
 }
@@ -27,15 +29,23 @@ void cameraManager::release()
 }
 
 // 카메라 x(접근자)
-long cameraManager::getCameraX(){return cameraLocation.x;}
+long cameraManager::getCameraX(){return isRendering ? renderLocation.x : cameraLocation.x;}
 
 // 카메라 y(접근자)
-long cameraManager::getCameraY(){return cameraLocation.y;}
+long cameraManager::getCameraY(){return isRendering ? renderLocation.y : cameraLocation.y;}
 
 // (필요시 쓸 것) 카메라 x를 바꿔줌(설정자)
-void cameraManager::setCameraX(long x) { cameraLocation.x = x; }
+// 씬 전환 등 순간이동이므로 직전 위치도 같이 맞춰서 보간되지 않게 한다
+void cameraManager::setCameraX(long x) { cameraLocation.x = prevLocation.x = x; }
 // (필요시 쓸 것) 카메라 y를 바꿔줌(설정자)
-void cameraManager::setCameraY(long y) { cameraLocation.y = y; }
+void cameraManager::setCameraY(long y) { cameraLocation.y = prevLocation.y = y; }
+
+void cameraManager::beginRender(float alpha)
+{
+	renderLocation.x = lerpRound(prevLocation.x, cameraLocation.x, alpha);
+	renderLocation.y = lerpRound(prevLocation.y, cameraLocation.y, alpha);
+	isRendering = true;
+}
 
 // focusOnRect(RECT, x화면의 n분의1 지점까지 와야 스크롤할지, y화면의 n분의1 지점까지 와야 스크롤할지)
 void cameraManager::focusOnRect(RECT & rc, int x)
@@ -58,8 +68,8 @@ void cameraManager::focusOnRect(RECT & rc, int x)
 // 미니맵 틀을 그리는 함수 minimap(hdc, 생성할 x좌표, y좌표, 폭, 높이)
 void cameraManager::minimap(HDC hdc, int x, int y, int width, int height, bool standardMap)
 {
-	minimapX = cameraLocation.x + x;
-	minimapY = cameraLocation.y + y;
+	minimapX = getCameraX() + x;
+	minimapY = getCameraY() + y;
 	minimapWidth = width;
 	minimapHeight = height;
 	Rectangle(hdc, minimapX, minimapY, minimapX + minimapWidth, minimapY + minimapHeight-20);
@@ -72,13 +82,15 @@ int cameraManager::minimapObject(HDC hdc, RECT & rc)
 {
 	if (minimapHeight == 0 || minimapWidth == 0) return 0; // 틀이 안 만들어졌다면 연산안함
 	
-	if (rc.left < cameraLocation.x || rc.right > cameraLocation.x + WINSIZEX ||
-		rc.top < cameraLocation.y || rc.bottom > cameraLocation.y + WINSIZEY) return 0; // 맵밖 벗어나면 안 그려줌
+	const long camX = getCameraX(), camY = getCameraY(); // 렌더 중에는 보간된 위치
+	if (rc.left < camX || rc.right > camX + WINSIZEX ||
+		rc.top < camY || rc.bottom > camY + WINSIZEY) return 0; // 맵밖 벗어나면 안 그려줌
 	//보이는 맵 밖이므로 연산 안함
-	Rectangle(hdc, minimapX + (rc.left - cameraLocation.x)*minimapWidth / WINSIZEX,
-		minimapY + (rc.top - cameraLocation.y)*minimapHeight / WINSIZEY,
-		minimapX + (rc.right - cameraLocation.x)*minimapWidth / WINSIZEX,
-		minimapY + (rc.bottom - cameraLocation.y)*minimapHeight / WINSIZEY);
+	Rectangle(hdc, minimapX + (rc.left - camX)*minimapWidth / WINSIZEX,
+		minimapY + (rc.top - camY)*minimapHeight / WINSIZEY,
+		minimapX + (rc.right - camX)*minimapWidth / WINSIZEX,
+		minimapY + (rc.bottom - camY)*minimapHeight / WINSIZEY);
+	return 1;
 }
 
 // vibrate(규모)

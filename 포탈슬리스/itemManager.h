@@ -15,6 +15,7 @@ class itemManager : public gameNode
 {
 private:
 	RECT _heliRC; // 상태아이템을 드롭하는 헬기위치(하나만 운용)
+	RECT _prevHeliRC; // 직전 틱의 _heliRC (렌더 보간용)
 	bool _heliAppear; // 헬기가 등장한 상태인지
 	bool _heliUp;		// 헬기가 내려올만큼 내려왔는지
 	bool _heliArr[MAPSIZEX / 600]; // 600마다 헬기가 등장했는지

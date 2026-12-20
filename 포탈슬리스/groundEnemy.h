@@ -29,7 +29,7 @@ public:
 	void pixelCollision();
 	void frameXUpdate();
 	void stateChange();
-	void stateRender();
+	void stateRender(const RECT& rc);
 	void fireReady();
 	void groundMove();
 

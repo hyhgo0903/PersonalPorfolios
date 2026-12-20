@@ -10,6 +10,7 @@ timer::timer()
 
 timer::~timer()
 {
+	timeEndPeriod(1);
 }
 
 HRESULT timer::init()
@@ -24,6 +25,9 @@ HRESULT timer::init()
 	_FPSFrameCount = 0;
 	_FPSTimeElapsed = 0;
 	_worldTime = 0;
+
+	// Sleep(1)이 실제로 1ms 단위로 동작하도록 OS 타이머 해상도를 올린다 (소멸자에서 원복)
+	timeBeginPeriod(1);
 
 	return S_OK;
 }
@@ -40,8 +44,11 @@ void timer::tick(float lockFPS)
 	if (lockFPS > 0.0f)
 	{
 		//초당 프레임 산정
-		while (_timeElapsed < (1.0f / lockFPS))
+		const float frameTarget = 1.0f / lockFPS;
+		while (_timeElapsed < frameTarget)
 		{
+			// 남은 시간이 넉넉하면 CPU를 잠깐 놓아주고, 마지막 2ms만 정밀하게 돈다
+			if (frameTarget - _timeElapsed > 0.002f) Sleep(1);
 			QueryPerformanceCounter((LARGE_INTEGER*)&_curTime);
 			_timeElapsed = (_curTime - _lastTime) * _timeScale;
 		}

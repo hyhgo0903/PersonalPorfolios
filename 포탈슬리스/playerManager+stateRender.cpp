@@ -3,7 +3,7 @@
 
 //ÇÈ¼¿ Á¤¹ÐÁ¶Á¤¿ëÀ¸·Î µû·Î ¶¼³Â½À´Ï´Ù (º¹ÀâÇÏ±âµµ ÇÏ°í)
 
-void playerManager::stateRender()
+void playerManager::stateRender(const RECT& rc)
 {
 	switch (_tank.type)
 	{
@@ -11,68 +11,68 @@ void playerManager::stateRender()
 		switch (_tank.state)
 		{
 		case RIGHTIDLE:FINDIMG("Ä³³í¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 19, _tank.rc.top - 68, _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 19, rc.top - 68, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTIDLE:FINDIMG("Ä³³í¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 15, _tank.rc.top - 68, _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 15, rc.top - 68, _tank.frameX, 1, _alphaValue);		break;
 		case RIGHTRUN:FINDIMG("Ä³³íÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 44, _tank.rc.top - 10 , _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 44, rc.top - 10 , _tank.frameX, 0, _alphaValue);		break;
 		case LEFTRUN:FINDIMG("Ä³³íÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 17, _tank.rc.top - 10 , _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 17, rc.top - 10 , _tank.frameX, 1, _alphaValue);		break;
 		case RIGHTATTACK:FINDIMG("Ä³³í°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 60, _tank.rc.top - 35, _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 60, rc.top - 35, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTATTACK:FINDIMG("Ä³³í°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 62, _tank.rc.top - 35, _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 62, rc.top - 35, _tank.frameX, 1, _alphaValue);		break;
 		}
 		break;
 	case MISSILE:
 		switch (_tank.state)
 		{
 		case RIGHTIDLE:FINDIMG("¹ÌÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 27, _tank.rc.top - 22, _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 27, rc.top - 22, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTIDLE:FINDIMG("¹ÌÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 4, _tank.rc.top - 22, _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 4, rc.top - 22, _tank.frameX, 1, _alphaValue);		break;
 		case RIGHTRUN:FINDIMG("¹ÌÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 55, _tank.rc.top - 22, _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 55, rc.top - 22, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTRUN:FINDIMG("¹ÌÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 47, _tank.rc.top - 22, _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 47, rc.top - 22, _tank.frameX, 1, _alphaValue);		break;
 		case RIGHTATTACK:FINDIMG("¹ÌÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 53, _tank.rc.top - 47, _tank.frameX, 0, _alphaValue);		break;
+			rc.left - 53, rc.top - 47, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTATTACK:FINDIMG("¹ÌÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 30, _tank.rc.top - 47, _tank.frameX, 1, _alphaValue);		break;
+			rc.left - 30, rc.top - 47, _tank.frameX, 1, _alphaValue);		break;
 		}
 		break;
 	case MULTI:
 		switch (_tank.state)
 		{
 		case RIGHTIDLE:FINDIMG("¸ÖÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left-2, _tank.rc.top-10, _tank.frameX, 0, _alphaValue);		break;
+			rc.left-2, rc.top-10, _tank.frameX, 0, _alphaValue);		break;
 		case LEFTIDLE:FINDIMG("¸ÖÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left, _tank.rc.top-10, _tank.frameX, 1, _alphaValue);			break;
+			rc.left, rc.top-10, _tank.frameX, 1, _alphaValue);			break;
 		case RIGHTRUN:FINDIMG("¸ÖÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left-2, _tank.rc.top-5, _tank.frameX, 0, _alphaValue);			break;
+			rc.left-2, rc.top-5, _tank.frameX, 0, _alphaValue);			break;
 		case LEFTRUN:FINDIMG("¸ÖÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left, _tank.rc.top-5, _tank.frameX, 1, _alphaValue);			break;
+			rc.left, rc.top-5, _tank.frameX, 1, _alphaValue);			break;
 		case RIGHTATTACK:FINDIMG("¸ÖÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 3, _tank.rc.top - 32, _tank.frameX, 0, _alphaValue);	break;
+			rc.left - 3, rc.top - 32, _tank.frameX, 0, _alphaValue);	break;
 		case LEFTATTACK:FINDIMG("¸ÖÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 2, _tank.rc.top - 32, _tank.frameX, 1, _alphaValue);	break;
+			rc.left - 2, rc.top - 32, _tank.frameX, 1, _alphaValue);	break;
 		}
 		break;
 	case SUPER:
 		switch (_tank.state)
 		{
 		case RIGHTIDLE:FINDIMG("½´ÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left+3, _tank.rc.top, _tank.frameX, 0, _alphaValue);			break;
+			rc.left+3, rc.top, _tank.frameX, 0, _alphaValue);			break;
 		case LEFTIDLE:FINDIMG("½´ÅÊ¾ÆÀÌµé")->alphaFrameRender(getMemDC(),
-			_tank.rc.left+3, _tank.rc.top, _tank.frameX, 1, _alphaValue);			break;
+			rc.left+3, rc.top, _tank.frameX, 1, _alphaValue);			break;
 		case RIGHTRUN:FINDIMG("½´ÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left+3, _tank.rc.top, _tank.frameX, 0, _alphaValue);			break;
+			rc.left+3, rc.top, _tank.frameX, 0, _alphaValue);			break;
 		case LEFTRUN:FINDIMG("½´ÅÊÀÌµ¿")->alphaFrameRender(getMemDC(),
-			_tank.rc.left+3, _tank.rc.top, _tank.frameX, 1, _alphaValue);			break;
+			rc.left+3, rc.top, _tank.frameX, 1, _alphaValue);			break;
 		case RIGHTATTACK:FINDIMG("½´ÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left +3 , _tank.rc.top - 28, _tank.frameX, 0, _alphaValue);	break;
+			rc.left +3 , rc.top - 28, _tank.frameX, 0, _alphaValue);	break;
 		case LEFTATTACK:FINDIMG("½´ÅÊ°ø°Ý")->alphaFrameRender(getMemDC(),
-			_tank.rc.left - 15 , _tank.rc.top - 28, _tank.frameX, 1, _alphaValue);	break;
+			rc.left - 15 , rc.top - 28, _tank.frameX, 1, _alphaValue);	break;
 		}
 		break;
 	} // ÈÄ¾Æ..

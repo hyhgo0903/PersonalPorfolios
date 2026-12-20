@@ -40,6 +40,7 @@ class playerManager : public gameNode
 {
 private:
 	tagTank _tank;
+	RECT _prevRc;			// 직전 틱의 _tank.rc (렌더 보간용)
 	// _im->getStateSlot(0~2) 이건 탱크 보유시 보너스 스탯을 주기 위한 것으로 이 클래스 멤버변수마냥 자주 활용됨
 	// 0이면 캐논(딜2배) 1이면 미사일(속도빠름 점프력빠름) 2이면 멀탱(공격딜감소) 보유중인지
 	bool _usingItem[4];		// 4개 아이템에 대해 사용중인지 (더블파이어 딜감소, 파워업 딜2배, 쉴드 무적, 리페어 회복 순)
@@ -80,13 +81,13 @@ public:
 	void delayReduce();
 
 	void animationUpdate();
-	void stateRender();
+	void stateRender(const RECT& rc);
 	void fire();
 
 	void test();
 
 	inline void dealDamage(float x) { _tank.currentHP -= x; }
-	inline RECT getRect() { return _tank.rc; }
+	inline const RECT& getRect() const { return _tank.rc; }
 	inline bool getIsInvincible() {	return _isInvincible;}
 	inline void setIsBlink() { _isBlink = true; }
 	inline bool getIsGameOver() { return _isGameOver; }

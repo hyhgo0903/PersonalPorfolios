@@ -14,9 +14,10 @@ HRESULT flyingEnemy::init(int ID, float x, float y)
 	case 0: _currentHP = _maxHP = 100;	_width = 47; _height = 40; _destY = 20;
 		_duration = rand() % 100;	break;
 	case 1: _currentHP = _maxHP = 1500;	_width = 163; _height = 121; _destY = 61;	break;
-	case 2: _currentHP = _maxHP = 2000;	_width = 24; _height = 20; _destY = 65;		break;
+	case 2: _currentHP = _maxHP = 2000;	_width = 24; _height = 20; _destY = 65;	_hpBarOffsetY = 47;	break;
 	}
 	_rc = RectMakeCenter(_x, _y, _width, _height);
+	_prevRc = _rc;
 	_hpBar = new progressBar;
 	if (_ID != 2) _hpBar->init(_width, 10);
 	else _hpBar->init(220, 10);
@@ -30,6 +31,7 @@ void flyingEnemy::release()
 
 void flyingEnemy::update()
 {
+	_prevRc = _rc;	// 렌더 보간용
 	commonUpdate();
 	frameXUpdate();
 	if (_rc.top < 10 && _ID != 0) _y += 0.5f; // 보스니까 무게감있게 천천히 등장
@@ -38,25 +40,21 @@ void flyingEnemy::update()
 	if (_rc.right < GETCAM) _x = GETCAM - _width/2;
 	flyingMove();
 	_rc = RectMakeCenter(_x, _y, _width, _height);
-	if (_ID == 2)
-	{
-		_hpBar->setPoint(_x, _rc.top - 47);
-		_hpBar->setGauge(_currentHP, _maxHP);
-		_hpBar->update();
-	}
+	_hpBar->setGauge(_currentHP, _maxHP);
 	fireReady();
 }
 
 void flyingEnemy::render()
 {
+	RECT rc = renderRect(_prevRc, _rc);
 	switch (_ID)
 	{ // 0은 그냥 외계인 ,, 1은 커다란 ufo ,, 2는 솔데로커
-	case 0: FINDIMG("적3")->alphaFrameRender(getMemDC(), _rc.left, _rc.top,_frameX,0, _alphaValue);		break;
-	case 1: FINDIMG("적4")->alphaFrameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0, _alphaValue);	break;
-	case 2: FINDIMG("적5")->alphaRender(getMemDC(), _rc.left-98, _rc.top-35, _alphaValue);		break;
+	case 0: FINDIMG("적3")->alphaFrameRender(getMemDC(), rc.left, rc.top,_frameX,0, _alphaValue);		break;
+	case 1: FINDIMG("적4")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX, 0, _alphaValue);	break;
+	case 2: FINDIMG("적5")->alphaRender(getMemDC(), rc.left-98, rc.top-35, _alphaValue);		break;
 	}
 
-	commonRender();
+	commonRender(rc);
 
 }
 

@@ -18,6 +18,7 @@
 #include "keyManager.h"
 #include "imageManager.h"
 #include "timeManager.h"
+#include "interpolation.h"
 #include "effectManager.h"
 #include "sceneManager.h"
 #include "cameraManager.h"
