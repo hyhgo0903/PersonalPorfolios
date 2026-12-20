@@ -32,7 +32,8 @@ void UIManager::render()
 	//인터페이스를 여기 모두 그리는건 아님. 굳이 참조해서 여기다 다 그릴 필요성은 없기때문
 	for (int i = 0; i < SNOWMAX; i++)
 	{
-		FINDIMG("눈")->frameRender(getMemDC(), _snow[i].x, _snow[i].y, _snow[i].frame, 0);
+		FINDIMG("눈")->frameRender(getMemDC(), renderLerpRound(_snow[i].prevX, _snow[i].x),
+			renderLerpRound(_snow[i].prevY, _snow[i].y), _snow[i].frame, 0);
 	}
 	FINDIMG("인터페이스")->render(getMemDC(), GETCAM, 399);
 	if (KEYMANAGER->isToggleKey('Q')) FINDIMG("온")->render(getMemDC(),
@@ -61,6 +62,8 @@ void UIManager::snowSetting()
 	{
 		_snow[i].x = rand() % (3 * WINSIZEX) - WINSIZEX;
 		_snow[i].y = -(rand() % WINSIZEY);
+		_snow[i].prevX = _snow[i].x;
+		_snow[i].prevY = _snow[i].y;
 		_snow[i].frame = rand()%4;
 		_snow[i].count = 0;
 		_snow[i].xSpd = 0;
@@ -71,6 +74,8 @@ void UIManager::snowMove()
 {
 	for (int i = 0; i < SNOWMAX; i++)
 	{
+		_snow[i].prevX = _snow[i].x;	// 렌더 보간용
+		_snow[i].prevY = _snow[i].y;
 		if (_snow[i].count > 5)
 		{
 			_snow[i].count = 0;
@@ -95,6 +100,8 @@ void UIManager::snowMove()
 		{
 			_snow[i].x = GETCAM + rand() % (3 * WINSIZEX) - WINSIZEX;
 			_snow[i].y = -10;
+			_snow[i].prevX = _snow[i].x;	// 다시 위에서 시작 -> 보간 없이
+			_snow[i].prevY = _snow[i].y;
 		}
 	}
 }

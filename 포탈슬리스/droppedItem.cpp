@@ -33,6 +33,7 @@ HRESULT droppedItem::init(bool stateType, float x, float y)
 		_frameX= rand()%4;
 		_rc = RectMakeCenter(_x, _y, 36, 31);
 	}
+	_prevRc = _rc;
 	_durCount = 0;
 	_alphaValue = 255;
 
@@ -45,6 +46,7 @@ void droppedItem::release()
 
 void droppedItem::update()
 {
+	_prevRc = _rc;	// 렌더 보간용
 	if (_durCount < ITEMDURMAX) _durCount++;
 	else _disappear = true;
 	if (_durCount > ITEMDURMAX - 50) _alphaValue -= 5; // 사라진다아앍
@@ -62,12 +64,13 @@ void droppedItem::update()
 
 void droppedItem::render()
 {
-	if (_stateType)	FINDIMG("상태템")->alphaFrameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0, _alphaValue);
-	else	FINDIMG("아이템상자")->alphaFrameRender(getMemDC(), _rc.left, _rc.top, _frameX,0, _alphaValue);
+	RECT rc = renderRect(_prevRc, _rc);
+	if (_stateType)	FINDIMG("상태템")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX, 0, _alphaValue);
+	else	FINDIMG("아이템상자")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX,0, _alphaValue);
 	
 	if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
-		Rectangle(getMemDC(), _rc);
+		Rectangle(getMemDC(), rc);
 	}
 }
 

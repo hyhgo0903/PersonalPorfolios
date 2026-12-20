@@ -29,6 +29,7 @@ HRESULT itemManager::init()
 	_wind = 0.f;
 	_heliRegenCount = 0;
 	_heliRC = {0,0,0,0};
+	_prevHeliRC = _heliRC;
 	_heliAppear = _heliUp = false;
 	for (int i = 0; i < MAPSIZEX/600; i++)
 	{
@@ -91,10 +92,11 @@ void itemManager::render()
 {
 	if (_heliAppear)
 	{
-		FINDIMG("헬기")->render(getMemDC(), _heliRC.left, _heliRC.bottom - 52);
+		RECT heliRc = renderRect(_prevHeliRC, _heliRC);
+		FINDIMG("헬기")->render(getMemDC(), heliRc.left, heliRc.bottom - 52);
 		if (KEYMANAGER->isToggleKey(VK_TAB))
 		{
-			Rectangle(getMemDC(), _heliRC);
+			Rectangle(getMemDC(), heliRc);
 		}
 	}
 	
@@ -115,10 +117,12 @@ void itemManager::generateUsingItem()
 	if (_heliAppear) return;
 	_heliAppear = true;
 	_heliRC = RectMake(GETCAM + 300 + rand() % 200, 0,90,0);
+	_prevHeliRC = _heliRC; // 새로 등장 -> 보간 없이 그 자리에서 시작
 }
 
 void itemManager::heliMove()
 { // 위 함수랑 연동됨. 헬기등장하면 최하점가고 아이템떨구고 다시 올리는 함수
+	_prevHeliRC = _heliRC; // 렌더 보간용
 	if (!_heliAppear) return;
 	_heliRC.left += -2 + rand() % 5; // 흔들리는 효과
 	_heliRC.right = _heliRC.left + 90;
@@ -271,6 +275,7 @@ void itemManager::test() // 테스트용 아이템 만들기 치트키
 		if (_heliAppear) return;
 		_heliAppear = true;
 		_heliRC = RectMake(GETCAM + 150, 0, 90, 0);
+		_prevHeliRC = _heliRC;
 	}
 	if (KEYMANAGER->isOnceKeyDown(VK_NUMPAD8)) dropStateItem(GETCAM + 150, 300);
 }

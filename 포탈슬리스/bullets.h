@@ -10,6 +10,7 @@ class bullets :	public gameNode
 protected:
 	int _ID;				// 총알의 종류
 	RECT _rc;			// 충돌용 사각형
+	RECT _prevRc;		// 직전 틱의 _rc (렌더 보간용)
 	float _x, _y;		// x,y좌표
 	int _width, _height;// 총알 ID에 따라 부여
 	float _xSpd, _ySpd;	// x,y속도
@@ -26,7 +27,7 @@ public:
 
 	void move();
 	bool& getIsFire() { return _isFire; }
-	RECT getRect() { return _rc; }
+	const RECT& getRect() const { return _rc; }
 
 	float getDamage() { return _damage; } // 데미지만큼 체력깎는 함수에 넣어준다
 	void setWind(float wind) { _wind = 0.15f * wind; } // 바람값을 계속 바꿔준다

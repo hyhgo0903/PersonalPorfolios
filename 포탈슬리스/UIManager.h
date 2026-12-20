@@ -7,6 +7,7 @@ class playerManager;
 struct tagSnow
 {
 	float x, y; // x,y좌표
+	float prevX, prevY; // 직전 틱 좌표 (렌더 보간용)
 	float xSpd; // x스피드 스무스하게 보정되도록
 	int frame, count; // 애니메이션 프레임용
 };

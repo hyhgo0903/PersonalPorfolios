@@ -18,6 +18,7 @@ HRESULT playerBullet::init(int ID, float x, float y,
 	}
 	_damage *= damageCoefficient;
 	_rc = RectMakeCenter(_x, _y, _width, _height);
+	_prevRc = _rc;
 	_xSpd = power * cosf(angle);
 	_ySpd = power * -sinf(angle);
 	_isFire = true;
@@ -32,7 +33,8 @@ void playerBullet::release()
 }
 
 void playerBullet::update()
-{	
+{
+	_prevRc = _rc;	// ·»´õ º¸°£¿ë
 	if (!_chase)
 	{
 		_ySpd += GRAVITY;
@@ -61,18 +63,19 @@ void playerBullet::update()
 
 void playerBullet::render()
 {
+	RECT rc = renderRect(_prevRc, _rc);
 
-	if (KEYMANAGER->isToggleKey(VK_TAB))	{Rectangle(getMemDC(), _rc);}
+	if (KEYMANAGER->isToggleKey(VK_TAB))	{Rectangle(getMemDC(), rc);}
 	switch (_ID)
 	{
-	case 0: FINDIMG("Ä³³íÀÏ¹Ý")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 1: FINDIMG("Ä³³íÆ¯¼ö")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 2: FINDIMG("¹ÌÅÊÀÏ¹Ý")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 3: FINDIMG("¹ÌÅÊÆ¯¼ö")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 4: FINDIMG("¸ÖÅÊÀÏ¹Ý")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 5: FINDIMG("¸ÖÅÊÆ¯¼ö")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 6: FINDIMG("½´ÅÊÀÏ¹Ý")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 7: FINDIMG("½´ÅÊÆ¯¼ö")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
+	case 0: FINDIMG("Ä³³íÀÏ¹Ý")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 1: FINDIMG("Ä³³íÆ¯¼ö")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 2: FINDIMG("¹ÌÅÊÀÏ¹Ý")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 3: FINDIMG("¹ÌÅÊÆ¯¼ö")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 4: FINDIMG("¸ÖÅÊÀÏ¹Ý")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 5: FINDIMG("¸ÖÅÊÆ¯¼ö")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 6: FINDIMG("½´ÅÊÀÏ¹Ý")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 7: FINDIMG("½´ÅÊÆ¯¼ö")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
 	}
 	if (_chase) FINDIMG("Å¸°Ù")->resizedRender(getMemDC(), _targetRc.left, _targetRc.top, _targetRc.right - _targetRc.left, _targetRc.bottom - _targetRc.top);
 }

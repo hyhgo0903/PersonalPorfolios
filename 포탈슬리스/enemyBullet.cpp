@@ -19,6 +19,7 @@ HRESULT enemyBullet::init(int ID, float x, float y, int left = 0, float angle = 
 	}
 	if (_ID < 2 && left > 0) _xSpd *= -1;
 	_rc = RectMakeCenter(_x, _y, _width, _height);
+	_prevRc = _rc;
 	_isFire = true;
 	_duration = _frameX = _frameCount = 0;
 
@@ -32,6 +33,7 @@ void enemyBullet::release()
 
 void enemyBullet::update()
 {
+	_prevRc = _rc;	// ·»´õ º¸°£¿ë
 	if (_ID == 1)
 	{ // °î»çÆ÷´Ï±ñ..
 		_ySpd += GRAVITY;
@@ -48,17 +50,18 @@ void enemyBullet::update()
 
 void enemyBullet::render()
 {
+	RECT rc = renderRect(_prevRc, _rc);
 	RECT temp;
-	if (IntersectRect(&temp, &CAMERAMANAGER->getMinimapRC(), &_rc)) return; // ¹Ì´Ï¸ÊÀÌ¶û °ãÄ¡¸é ¾È±×¸²
-	if (KEYMANAGER->isToggleKey(VK_TAB))	{	Rectangle(getMemDC(), _rc);	}
+	if (IntersectRect(&temp, &CAMERAMANAGER->getMinimapRC(), &rc)) return; // ¹Ì´Ï¸ÊÀÌ¶û °ãÄ¡¸é ¾È±×¸²
+	if (KEYMANAGER->isToggleKey(VK_TAB))	{	Rectangle(getMemDC(), rc);	}
 	switch (_ID)
 	{
-	case 0: FINDIMG("ÀûÃÑ¾Ë1")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 1: FINDIMG("ÀûÃÑ¾Ë2")->frameRender(getMemDC(), _rc.left, _rc.top, _frameX, 0); break;
-	case 2: FINDIMG("ÀûÃÑ¾Ë3")->render(getMemDC(), _rc.left, _rc.top); break;
-	case 3: FINDIMG("ÀûÃÑ¾Ë4")->render(getMemDC(), _rc.left, _rc.top); break;
-	case 4: FINDIMG("ÀûÃÑ¾Ë5")->render(getMemDC(), _rc.left, _rc.top); break;
-	case 5: FINDIMG("ÀûÃÑ¾Ë6")->render(getMemDC(), _rc.left, _rc.top); break;
+	case 0: FINDIMG("ÀûÃÑ¾Ë1")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 1: FINDIMG("ÀûÃÑ¾Ë2")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
+	case 2: FINDIMG("ÀûÃÑ¾Ë3")->render(getMemDC(), rc.left, rc.top); break;
+	case 3: FINDIMG("ÀûÃÑ¾Ë4")->render(getMemDC(), rc.left, rc.top); break;
+	case 4: FINDIMG("ÀûÃÑ¾Ë5")->render(getMemDC(), rc.left, rc.top); break;
+	case 5: FINDIMG("ÀûÃÑ¾Ë6")->render(getMemDC(), rc.left, rc.top); break;
 	}
 
 }

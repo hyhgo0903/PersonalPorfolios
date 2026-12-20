@@ -1,0 +1,8 @@
+# Visual Studio ∫ÙµÂ ªÍ√‚π∞
+.vs/
+x64/
+Debug/
+Release/
+windowAPI/x64/
+*.user
+.omc/

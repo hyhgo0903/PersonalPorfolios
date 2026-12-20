@@ -20,6 +20,7 @@ public:
 
 	HRESULT init();
 	void tick(float lockFPS = 0.0f);
+	void resetLastTime() { QueryPerformanceCounter((LARGE_INTEGER*)&_lastTime); } // 멈춰있던 시간을 버림
 	unsigned long getFrameRate(char* str = NULL) const;
 
 	inline float getElapsedTime() const { return _timeElapsed; }

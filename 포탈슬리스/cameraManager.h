@@ -4,7 +4,10 @@
 class cameraManager : public singletonBase<cameraManager>
 {
 private:
-	POINT cameraLocation;
+	POINT cameraLocation;		// 로직(틱) 기준 카메라 위치
+	POINT prevLocation;			// 직전 틱의 카메라 위치 (렌더 보간용)
+	POINT renderLocation;		// 이번 프레임에 그릴 때 쓰는 보간된 위치
+	bool isRendering;			// beginRender ~ endRender 사이인지
 
 	bool minimapBaseOnTotalMap;
 	// 미니맵이 전체맵기준으로하면 true, 윈도우창 기준으로 하면 false(minimap함수에서 쓰임)
@@ -55,10 +58,16 @@ public:
 	// vibrate(규모) 규모 설정 안해도 됨(기본값10)
 	void vibrate(int magnitude = 10);
 
+	// 매 틱 시작 시 호출 : 직전 위치를 기억해둔다
+	void savePrevious() { prevLocation = cameraLocation; }
+	// 렌더 구간 동안에는 getCameraX/Y(GETCAM)가 보간된 위치를 돌려준다
+	void beginRender(float alpha);
+	void endRender() { isRendering = false; }
+
 	void cameraLockOn() { cameraLock = true; }
 	void cameraLockOff() { cameraLock = false; }
 	bool getCameraLock() { return cameraLock; }
 
-	RECT getMinimapRC() { return minimapRC; }
+	const RECT& getMinimapRC() const { return minimapRC; }
 };
 

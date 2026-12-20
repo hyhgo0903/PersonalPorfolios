@@ -26,6 +26,7 @@ HRESULT playerManager::init(int data)
 	_tank.x = 50;
 	_tank.y = 50;
 	_tank.rc = RectMakeCenter(_tank.x, _tank.y, TANKWIDTH, TANKHEIGHT);
+	_prevRc = _tank.rc;
 	_alphaValue = 255;
 
 	_tank.state = RIGHTIDLE;
@@ -61,6 +62,7 @@ void playerManager::release()
 
 void playerManager::update()
 {
+	_prevRc = _tank.rc;	// ·»´õ º¸°£¿ë : ÀÌ¹ø Æ½ ½ÃÀÛ À§Ä¡
 	CAMERAMANAGER->focusOnRect(_tank.rc, 2);	// È­¸é¿¡ ¸ÂÃçÁÖ´Â ÇÔ¼ö
 	keyInput();			// Å°ÀÔ·Â
 	tankMove();			// ÇÈ¼¿Ãæµ¹ ¹× Áß·ÂµîÀ¸·Î ÅÊÅ©ÀÌµ¿
@@ -120,13 +122,14 @@ void playerManager::update()
 
 void playerManager::render()
 {
-	if (_usingItem[0])	FINDIMG("¹Ù¶÷ÀÌÆåÆ®")->frameRender(getMemDC(), _tank.rc.left-2, _tank.rc.top-25, _effectFrameX[0], 0);
-	if (_usingItem[1])	FINDIMG("º°ÀÌÆåÆ®")->frameRender(getMemDC(), _tank.rc.left-16, _tank.rc.top-12, _effectFrameX[1], 0);
-	if (_usingItem[2])	FINDIMG("½¯µåÀÌÆåÆ®")->frameRender(getMemDC(), _tank.rc.left-21, _tank.rc.top-20, _effectFrameX[2], 0);
-	if (_usingItem[3])	FINDIMG("ÈúÀÌÆåÆ®")->frameRender(getMemDC(), _tank.rc.left - 14, _tank.rc.top-12, _effectFrameX[3], 0);
+	RECT rc = renderRect(_prevRc, _tank.rc); // º¸°£µÈ À§Ä¡¿¡ ±×¸°´Ù
+	if (_usingItem[0])	FINDIMG("¹Ù¶÷ÀÌÆåÆ®")->frameRender(getMemDC(), rc.left-2, rc.top-25, _effectFrameX[0], 0);
+	if (_usingItem[1])	FINDIMG("º°ÀÌÆåÆ®")->frameRender(getMemDC(), rc.left-16, rc.top-12, _effectFrameX[1], 0);
+	if (_usingItem[2])	FINDIMG("½¯µåÀÌÆåÆ®")->frameRender(getMemDC(), rc.left-21, rc.top-20, _effectFrameX[2], 0);
+	if (_usingItem[3])	FINDIMG("ÈúÀÌÆåÆ®")->frameRender(getMemDC(), rc.left - 14, rc.top-12, _effectFrameX[3], 0);
 
-	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), _tank.rc);
-	stateRender();	interfaceRender();
+	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), rc);
+	stateRender(rc);	interfaceRender();
 	for (int i = 0; i < 4; i++) // ÀÌ¿ëÁßÀÌ¸é Ç¥½ÃÇØÁÜ
 	{
 		if (_usingItem[i])

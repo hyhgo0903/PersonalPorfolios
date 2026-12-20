@@ -23,6 +23,7 @@ void enemy::commomInit()
 	_frameX = _frameCount = _fireReady = 0;
 	_duration = -100 + rand() % 200;
 	_alphaValue = 255;
+	_hpBarOffsetY = 12;
 	_appear = true;
 	_arrived = false;
 }
@@ -31,9 +32,7 @@ void enemy::commonUpdate()
 {
 	if (_duration < 1000 && _arrived && _alphaValue >= 255) _duration++;
 	else _duration = 0; // 0~999까지 계속 돎(이걸 토대로 공격이나 이동)
-	_hpBar->setPoint(_x, _rc.top - 12);
-	_hpBar->setGauge(_currentHP, _maxHP);
-	_hpBar->update();
+	_hpBar->setGauge(_currentHP, _maxHP); // 위치는 렌더할 때 보간된 위치로 붙인다
 
 	if (_currentHP <= 0)
 	{
@@ -45,11 +44,14 @@ void enemy::commonUpdate()
 
 }
 
-void enemy::commonRender()
+void enemy::commonRender(const RECT& rc)
 {
+	_hpBar->setPoint((rc.left + rc.right) / 2, rc.top - _hpBarOffsetY);
+	_hpBar->update();
 	_hpBar->render();
 
-	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), _rc);
+	RECT box = rc;
+	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), box);
 	
 
 }
