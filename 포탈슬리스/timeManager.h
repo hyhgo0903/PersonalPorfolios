@@ -43,6 +43,8 @@ public:
 	inline float getElapsedTime() const { return _timer->getElapsedTime(); }
 	inline float getWorldTime() const { return _timer->getWorldTime(); }
 	inline float getInterpolationAlpha() const { return _alpha; }
+	// 일시정지처럼 틱이 멈춘 동안은 보간을 1(현재 위치)로 고정해야 오브젝트가 떨리지 않는다
+	inline void setInterpolationAlpha(float alpha) { _alpha = alpha; }
 	inline float getFixedTimeStep() const { return FIXED_TIMESTEP; }
 
 };

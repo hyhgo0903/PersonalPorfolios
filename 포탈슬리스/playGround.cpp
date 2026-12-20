@@ -26,8 +26,7 @@ HRESULT playGround::init()
 
 void playGround::release()
 {
-	gameNode::release();
-	SCENEMANAGER->release();
+	gameNode::release(); // 씬 매니저 해제도 여기서 함 (다시 부르면 빈 싱글톤이 새로 생김)
 }
 
 void playGround::update()

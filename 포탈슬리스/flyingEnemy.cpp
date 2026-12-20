@@ -27,6 +27,7 @@ HRESULT flyingEnemy::init(int ID, float x, float y)
 
 void flyingEnemy::release()
 {
+	SAFE_DELETE(_hpBar);
 }
 
 void flyingEnemy::update()

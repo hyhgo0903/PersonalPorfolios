@@ -15,6 +15,8 @@ HRESULT bulletManager::init()
 
 void bulletManager::release()
 {
+	for (auto* b : _vEBullet) { b->release(); delete b; }
+	for (auto* b : _vPBullet) { b->release(); delete b; }
 	_vEBullet.clear();	_vPBullet.clear();
 	SAFE_RELEASE(_explosionEffect)
 	SAFE_DELETE(_explosionEffect);

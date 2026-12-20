@@ -9,6 +9,9 @@ void playGround::imageInit()
 	IMAGEMANAGER->addImage("인터페이스", "image/interface/interface.bmp", 800, 128, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("인터페이스덧그리기", "image/interface/interfaceagain.bmp", 200, 15, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("키안내", "image/interface/keyhint.bmp", 800, 128, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("일시정지", "image/interface/pausemenu.bmp", 320, 260, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("메뉴커서", "image/interface/menucursor.bmp", 280, 36, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("화면어둡게", WINSIZEX, WINSIZEY); // 빈 비트맵 = 검정
 	IMAGEMANAGER->addImage("각도키W", "image/interface/keyhint_w.bmp", 18, 18, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("각도키S", "image/interface/keyhint_s.bmp", 18, 18, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("초록바", "image/interface/bargreen.bmp", 403, 20, false, RGB(0, 0, 0));

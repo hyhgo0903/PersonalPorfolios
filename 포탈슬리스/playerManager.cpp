@@ -58,6 +58,8 @@ HRESULT playerManager::init(int data)
 
 void playerManager::release()
 {
+	SAFE_RELEASE(_changeEffect);
+	SAFE_DELETE(_changeEffect);
 }
 
 void playerManager::update()

@@ -25,6 +25,14 @@ void selectScene::release()
 
 void selectScene::update()
 {
+	if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE))
+	{ // 한 단계씩 뒤로 (매뉴얼 닫기 -> 탱크선택에서 난이도로 -> 난이도에서 메인으로 -> 메인에서 종료)
+		if (_manualPop) _manualPop = false;
+		else if (_selectPhase && _selected) { _selected = false; _cursor[0] = _data / 10; _cursor[1] = -1; }
+		else if (_selectPhase) { _selectPhase = false; _cursor[0] = 0; }
+		else PostQuitMessage(0);
+		return;
+	}
 	if (KEYMANAGER->isOnceKeyDown(VK_DOWN) && !_manualPop && !_selectPhase && _cursor[0] < 2)
 	{	++_cursor[0];	} // 메인페이즈에서 아래버튼을 누르면		
 	if (KEYMANAGER->isOnceKeyDown(VK_UP) && !_manualPop && !_selectPhase && _cursor[0] > 0)

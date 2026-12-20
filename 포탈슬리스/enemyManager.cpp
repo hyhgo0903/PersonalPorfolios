@@ -15,6 +15,8 @@ HRESULT enemyManager::init()
 
 void enemyManager::release()
 {
+	for (auto* e : _vGEnemy) { e->release(); delete e; }
+	for (auto* e : _vFEnemy) { e->release(); delete e; }
 	_vGEnemy.clear();	_vFEnemy.clear();
 }
 

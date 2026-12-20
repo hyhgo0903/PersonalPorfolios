@@ -102,9 +102,7 @@ LRESULT gameNode::MainProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lPara
 			switch (wParam)
 			{
 
-				case VK_ESCAPE:
-					PostQuitMessage(0);
-				break;
+				// ESC는 이제 각 씬에서 처리한다 (게임 중 = 일시정지 메뉴, 타이틀 = 뒤로/종료)
 			}
 		break;
 

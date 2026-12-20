@@ -57,7 +57,7 @@ using namespace TFIVE_UTIL;
 
 
 #define SAFE_DELETE(p) {if(p) {delete(p); (p)=NULL;}}
-#define SAFE_RELEASE(p) {if(p) {(p)->release(); (p)=NULL;}}
+#define SAFE_RELEASE(p) {if(p) {(p)->release();}} // 포인터는 비우지 않음 -> 뒤의 SAFE_DELETE가 실제로 delete
 
 //==================================
 // ## extern ## 20.11.16 ##
