@@ -46,6 +46,7 @@ HRESULT itemManager::init()
 
 void itemManager::release()
 {
+	for (auto* item : _vDroppedItem) { item->release(); delete item; }
 	_vDroppedItem.clear();
 	SAFE_RELEASE(_spdUpEffect);
 	SAFE_DELETE(_spdUpEffect);

@@ -17,16 +17,16 @@ void txtData::txtSave(const char* saveFileName, vector<string> vStr)
 
 	char str[128];
 
-	strncpy_s(str, 128, vectorArrayCombine(vStr), 126);
+	strncpy_s(str, 128, vectorArrayCombine(vStr).c_str(), 126);
 
 	file = CreateFile(saveFileName, GENERIC_WRITE, NULL, NULL,
 		CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-	WriteFile(file, str, 128, &write, NULL);
+	WriteFile(file, str, (DWORD)strlen(str), &write, NULL); // 버퍼 전체(128)가 아니라 실제 문자열만 저장
 
 	CloseHandle(file);
 }
 
-char* txtData::vectorArrayCombine(vector<string> vArray)
+string txtData::vectorArrayCombine(vector<string> vArray)
 {
 	char str[128];
 	ZeroMemory(str, sizeof(str));
@@ -43,7 +43,7 @@ char* txtData::vectorArrayCombine(vector<string> vArray)
 		//100, 330, 80, 100
 	}
 
-	return str;
+	return string(str);
 }
 
 vector<string> txtData::txtLoad(const char* loadFileName)
@@ -51,12 +51,12 @@ vector<string> txtData::txtLoad(const char* loadFileName)
 	HANDLE file;
 	DWORD read;
 
-	char str[128];
+	char str[128] = {}; // 0으로 채워둬야 짧은 파일도 문자열 끝이 생김
 
 	file = CreateFile(loadFileName, GENERIC_READ, NULL, NULL,
 		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 
-	ReadFile(file, str, 128, &read, NULL);
+	ReadFile(file, str, 127, &read, NULL); // 마지막 1바이트는 항상 '\0'
 
 	CloseHandle(file);
 	

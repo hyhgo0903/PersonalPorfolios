@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "gameOverScene.h"
+#include "playScene.h"
 
 gameOverScene::gameOverScene()
 {
@@ -26,10 +27,9 @@ void gameOverScene::release()
 
 void gameOverScene::update()
 {
-	if (KEYMANAGER->isOnceKeyDown(VK_RETURN))
-	{
-		PostQuitMessage(0);
-	}
+	if (KEYMANAGER->isOnceKeyDown(VK_RETURN)) SCENEMANAGER->changeScene("셀렉트씬");	// 타이틀로
+	else if (KEYMANAGER->isOnceKeyDown('R')) SCENEMANAGER->changeScene("플레이씬", playScene::getLastData()); // 같은 설정으로 다시
+	else if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE)) PostQuitMessage(0);
 }
 
 void gameOverScene::render()

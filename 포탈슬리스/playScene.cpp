@@ -1,7 +1,10 @@
 #include "stdafx.h"
 #include "playScene.h"
 
+int playScene::_lastData = 0;
+
 playScene::playScene()
+	: _pm(nullptr), _um(nullptr), _im(nullptr), _bm(nullptr), _em(nullptr) // 한 판도 안 하고 종료해도 release가 안전하도록
 {
 }
 
@@ -16,6 +19,9 @@ HRESULT playScene::init(int data)
 	srand(time(NULL));
 	_goCount = _goFrameX = _idleTime = _scoreSum = 0;
 	_showKeyHint = true;
+	_data = _lastData = data;
+	_paused = false;
+	_pauseCursor = 0;
 	_wind = 0.f;
 	_pm = new playerManager;	_pm->init(data);
 	_um = new UIManager;		_um->init();
@@ -54,6 +60,19 @@ void playScene::update()
 {
 	// _pm, _um 등등이 nullptr가 아닐때만 연산하도록
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
+	// 일시정지 : ESC/P로 열고, 다른 창을 보고 있으면 자동으로 멈춘다
+	// (키 입력을 GetAsyncKeyState로 읽어서, 멈추지 않으면 다른 창에서 친 키로 탱크가 움직인다)
+	if (!_paused && (KEYMANAGER->isOnceKeyDown(VK_ESCAPE) || KEYMANAGER->isOnceKeyDown('P') || GetForegroundWindow() != _hWnd))
+	{
+		_paused = true;
+		_pauseCursor = 0;
+		return;
+	}
+	if (_paused)
+	{
+		pauseUpdate();
+		return;
+	}
 	// 점수는 로직에서 계산해야 saveRecord가 항상 최신 값을 저장한다
 	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // 아이템점수와 총알점수를 더합니다
 	if (_scoreSum > 999) _scoreSum = 999;
@@ -92,6 +111,7 @@ void playScene::update()
 void playScene::render()
 {
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
+	if (_paused) TIMEMANAGER->setInterpolationAlpha(1.0f); // 멈춘 동안은 현재 위치 그대로
 	FINDIMG("맵")->render(getMemDC(), GETCAM, 0, GETCAM,0,WINSIZEX,WINSIZEY);
 		if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
@@ -113,6 +133,7 @@ void playScene::render()
 		FINDIMG("각도키W")->alphaRender(getMemDC(), GETCAM + (left ? 82 : 84), 399 + 12, 110);
 		FINDIMG("각도키S")->alphaRender(getMemDC(), GETCAM + (left ? 34 : 132), 399 + 42, 110);
 	}
+	if (_paused) pauseRender();
 	
 }
 
@@ -140,4 +161,34 @@ void playScene::saveRecord()
 	// 아니면 그냥 원래있던 최고기록을 다시 넣음
 	else vStr.push_back(itoa(_highScore, temp, 10));
 	TXTDATA->txtSave("기록.txt", vStr); // 최종적으로 저장
+}
+
+void playScene::pauseUpdate()
+{
+	if (GetForegroundWindow() != _hWnd) return; // 다른 창을 보는 중에는 입력 무시
+
+	if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE) || KEYMANAGER->isOnceKeyDown('P'))
+	{
+		_paused = false;
+		return;
+	}
+	if (KEYMANAGER->isOnceKeyDown(VK_UP) && _pauseCursor > 0) --_pauseCursor;
+	if (KEYMANAGER->isOnceKeyDown(VK_DOWN) && _pauseCursor < 3) ++_pauseCursor;
+	if (!KEYMANAGER->isOnceKeyDown(VK_RETURN)) return;
+
+	switch (_pauseCursor)
+	{
+	case 0: _paused = false;						break; // 계속하기
+	case 1: { int data = _data; release(); init(data); } break; // 같은 설정으로 처음부터
+	case 2: SCENEMANAGER->changeScene("셀렉트씬");	break; // 타이틀로
+	case 3: PostQuitMessage(0);						break; // 게임 종료
+	}
+}
+
+void playScene::pauseRender()
+{
+	FINDIMG("화면어둡게")->alphaRender(getMemDC(), GETCAM, 0, 150);
+	FINDIMG("일시정지")->render(getMemDC(), GETCAM + 240, 110);
+	// 패널 안 항목 i의 위치 : y = 78 + 40 * i (GenUi.PausePanel 과 맞춤)
+	FINDIMG("메뉴커서")->alphaRender(getMemDC(), GETCAM + 260, 110 + 78 + 40 * _pauseCursor, 60);
 }

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "victoryScene.h"
+#include "playScene.h"
 
 victoryScene::victoryScene()
 {
@@ -26,10 +27,9 @@ void victoryScene::release()
 
 void victoryScene::update()
 {
-	if (KEYMANAGER->isOnceKeyDown(VK_RETURN))
-	{
-		PostQuitMessage(0);
-	}
+	if (KEYMANAGER->isOnceKeyDown(VK_RETURN)) SCENEMANAGER->changeScene("셀렉트씬");	// 타이틀로
+	else if (KEYMANAGER->isOnceKeyDown('R')) SCENEMANAGER->changeScene("플레이씬", playScene::getLastData()); // 같은 설정으로 다시
+	else if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE)) PostQuitMessage(0);
 }
 
 void victoryScene::render()

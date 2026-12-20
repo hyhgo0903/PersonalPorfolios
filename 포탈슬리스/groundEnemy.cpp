@@ -26,6 +26,7 @@ HRESULT groundEnemy::init(int ID, float x, float y)
 
 void groundEnemy::release()
 {
+	SAFE_DELETE(_hpBar);
 }
 
 void groundEnemy::update()
