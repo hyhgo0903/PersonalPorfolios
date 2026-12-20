@@ -53,7 +53,7 @@ public:
 	void minimap(HDC hdc, int x, int y, int width, int height, bool standardMap = false);
 
 	// 기존의 미니맵에 보여줄 오브젝트를 추가 minimapObject(hdc, RECT)
-	int minimapObject(HDC hdc, RECT & rc);
+	int minimapObject(HDC hdc, const RECT& rc);
 
 	// vibrate(규모) 규모 설정 안해도 됨(기본값10)
 	void vibrate(int magnitude = 10);

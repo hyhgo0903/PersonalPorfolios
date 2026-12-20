@@ -60,6 +60,17 @@ private:
 
 	BLENDFUNCTION	_blendFunc;		//알파 블렌드에 관한 함쓔
 	LPIMAGE_INFO	_blendImage;	//알파 블렌드 먹일 이미지
+
+	// init 공통 : 비트맵을 DC에 붙이고 알파블렌드용 임시 버퍼를 만든다 (bitmap이 NULL이면 실패)
+	HRESULT setup(HDC hdc, HBITMAP bitmap, int width, int height, int blendWidth, int blendHeight);
+	// 파일에서 읽기 (frameX가 0이면 프레임 없는 한 장짜리)
+	HRESULT loadFile(const char* fileName, int width, int height, int frameX, int frameY,
+		BOOL trans, COLORREF transColor);
+	// 원본의 (sourX, sourY)부터 width x height 만큼을 hdc의 (destX, destY)에 (투명색이면 빼고) 복사
+	void blit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY);
+	// 위와 같은데 반투명으로
+	void alphaBlit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY, BYTE alpha);
+
 public:
 
 	image();

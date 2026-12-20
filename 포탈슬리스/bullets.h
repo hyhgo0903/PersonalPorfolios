@@ -8,7 +8,8 @@
 class bullets :	public gameNode
 {
 protected:
-	int _ID;				// 총알의 종류
+	int _ID;			// 총알의 종류
+	image* _image;		// 종류에 맞는 이미지 (생성할 때 한 번 찾아 둔다)
 	RECT _rc;			// 충돌용 사각형
 	RECT _prevRc;		// 직전 틱의 _rc (렌더 보간용)
 	float _x, _y;		// x,y좌표
@@ -17,7 +18,6 @@ protected:
 	bool _isFire;		// 
 	int _duration;		// 너무 오래있으면 알아서 사라지게하려고
 	int _frameX;		// 프레임 인덱스
-	int _frameCount;	// 프레임카운트용
 	float _damage;
 	float _wind;		// UI에서 갖고온걸 저장하도록...
 
@@ -33,7 +33,7 @@ public:
 	void setWind(float wind) { _wind = 0.15f * wind; } // 바람값을 계속 바꿔준다
 
 	int& getDuration() { return _duration; } // duration을 갖고오고 설정도 하기 위해 참조자로..
-	float getID() { return _ID; } // 유도탄 종류인지 판별하려고 추가
+	int getID() const { return _ID; } // 유도탄 종류인지 판별하려고 추가
 
 	virtual HRESULT init();
 	virtual void release();
@@ -41,4 +41,3 @@ public:
 	virtual void render();
 
 };
-

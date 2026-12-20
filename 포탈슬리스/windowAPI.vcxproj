@@ -160,7 +160,7 @@
     <ClInclude Include="enemyManager.h" />
     <ClInclude Include="flyingEnemy.h" />
     <ClInclude Include="gameNode.h" />
-    <ClInclude Include="gameOverScene.h" />
+    <ClInclude Include="resultScene.h" />
     <ClInclude Include="groundEnemy.h" />
     <ClInclude Include="image.h" />
     <ClInclude Include="imageManager.h" />
@@ -180,11 +180,11 @@
     <ClInclude Include="targetver.h" />
     <ClInclude Include="timeManager.h" />
     <ClInclude Include="interpolation.h" />
+    <ClInclude Include="vectorUtil.h" />
     <ClInclude Include="timer.h" />
     <ClInclude Include="txtData.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="utils.h" />
-    <ClInclude Include="victoryScene.h" />
     <ClInclude Include="windowAPI.h" />
   </ItemGroup>
   <ItemGroup>
@@ -202,19 +202,17 @@
     <ClCompile Include="enemyManager.cpp" />
     <ClCompile Include="flyingEnemy.cpp" />
     <ClCompile Include="gameNode.cpp" />
-    <ClCompile Include="gameOverScene.cpp" />
-    <ClCompile Include="groundEnemy+stateRender.cpp" />
+    <ClCompile Include="resultScene.cpp" />
     <ClCompile Include="groundEnemy.cpp" />
     <ClCompile Include="image.cpp" />
     <ClCompile Include="imageManager.cpp" />
     <ClCompile Include="itemManager.cpp" />
     <ClCompile Include="keyManager.cpp" />
     <ClCompile Include="playerBullet.cpp" />
-    <ClCompile Include="playerManager+animationUpdate.cpp" />
+    <ClCompile Include="playerManager+animation.cpp" />
     <ClCompile Include="playerManager+fire.cpp" />
     <ClCompile Include="playerManager+interfaceRender.cpp" />
     <ClCompile Include="playerManager+keyInput.cpp" />
-    <ClCompile Include="playerManager+stateRender.cpp" />
     <ClCompile Include="playerManager.cpp" />
     <ClCompile Include="playGround+imageInit.cpp" />
     <ClCompile Include="playGround.cpp" />
@@ -234,7 +232,6 @@
     <ClCompile Include="txtData.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="utils.cpp" />
-    <ClCompile Include="victoryScene.cpp" />
     <ClCompile Include="winMain.cpp" />
   </ItemGroup>
   <ItemGroup>

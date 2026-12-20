@@ -2,11 +2,24 @@
 #include "image.h"
 
 #define GRAVITY 0.2f
-#define MAXWIND 1.0f
 #define SNOWMAX 25
 
-//백버퍼라는 빈 비트맵 이미지를 하나 생성해둔다
-static image* _backBuffer = IMAGEMANAGER->addImage("backBuffer", MAPSIZEX, MAPSIZEY);
+//백버퍼라는 빈 비트맵 이미지를 하나 생성해둔다 (정의는 gameNode.cpp 한 곳에만)
+extern image* _backBuffer;
+
+// 맵픽셀(충돌용 그림)의 색 : 마젠타 = 빈 공간, 초록 = 땅, 청록 = 벽
+#define PIXEL_EMPTY		RGB(255, 0, 255)
+#define PIXEL_GROUND	RGB(0, 255, 0)
+#define PIXEL_WALL		RGB(0, 255, 255)
+
+// 맵픽셀의 (x, y) 색을 읽는다 (맵 밖이면 CLR_INVALID)
+inline COLORREF getMapPixel(int x, int y)
+{
+	return GetPixel(FINDIMG("맵픽셀")->getMemDC(), x, y);
+}
+
+// 0~999 점수를 "숫자" 그림 세 자리로 그린다 (x는 첫 자리 왼쪽, 자리 간격 24)
+void drawScore3(HDC hdc, int x, int y, int score);
 
 class gameNode
 {

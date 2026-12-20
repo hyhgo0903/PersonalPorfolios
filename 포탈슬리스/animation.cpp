@@ -52,54 +52,14 @@ void animation::release()
 
 void animation::setDefPlayFrame(BOOL reverse, BOOL loop)
 {
+	// 처음부터 끝까지. reverse면 끝에서 다시 처음 쪽으로 돌아온다 (0,1,2,...,n-1,n-2,...,1)
 	_loop = loop;
 	_playList.clear();
 
+	for (int i = 0; i < _frameNum; ++i) _playList.push_back(i);
 	if (reverse)
 	{
-		if (_loop)
-		{
-			for (int i = 0; i < _frameNum; ++i)
-			{
-				_playList.push_back(i);
-			}
-
-			for (int i = _frameNum - 1; i > 0; --i)
-			{
-				_playList.push_back(i);
-			}
-		}
-		else
-		{
-			for (int i = 0; i < _frameNum; ++i)
-			{
-				_playList.push_back(i);
-			}
-
-			for (int i = _frameNum - 1; i > 0; --i)
-			{
-				_playList.push_back(i);
-			}
-		}
-	}
-	else
-	{
-		if (_loop)
-		{
-			for (int i = 0; i < _frameNum; ++i)
-			{
-				_playList.push_back(i);
-			}
-
-		}
-		else
-		{
-			for (int i = 0; i < _frameNum; ++i)
-			{
-				_playList.push_back(i);
-			}
-
-		}
+		for (int i = _frameNum - 1; i > 0; --i) _playList.push_back(i);
 	}
 }
 
@@ -117,112 +77,32 @@ void animation::setPlayFrame(int* playArr, int arrLen, BOOL loop)
 
 void animation::setPlayFrame(int start, int end, BOOL reverse, BOOL loop)
 {
+	// start부터 end 쪽으로 (start > end면 거꾸로). reverse면 다시 start 쪽으로 돌아온다
 	_loop = loop;
-
 	_playList.clear();
 
 	if (start == end)
 	{
-		_playList.clear();
 		stop();
 		return;
 	}
 
 	if (start > end)
-	{
+	{ // 내려가는 구간은 end까지 포함
+		for (int i = start; i >= end; --i) _playList.push_back(i);
 		if (reverse)
 		{
-			if (_loop)
-			{
-				for (int i = start; i >= end; --i)
-				{
-					_playList.push_back(i);
-				}
-
-				for (int i = end + 1; i < start; ++i)
-				{
-					_playList.push_back(i);
-				}
-			}
-			else
-			{
-				for (int i = start; i >= end; --i)
-				{
-					_playList.push_back(i);
-				}
-
-				for (int i = end + 1; i < start; ++i)
-				{
-					_playList.push_back(i);
-				}
-			}
-		}
-		else
-		{
-			if (_loop)
-			{
-				for (int i = start; i >= end; --i)
-				{
-					_playList.push_back(i);
-				}
-			}
-			else
-			{
-				for (int i = start; i >= end; --i)
-				{
-					_playList.push_back(i);
-				}
-			}
+			for (int i = end + 1; i < start; ++i) _playList.push_back(i);
 		}
 	}
 	else
-	{
+	{ // 올라가는 구간은 end 직전까지
+		for (int i = start; i < end; ++i) _playList.push_back(i);
 		if (reverse)
 		{
-			if (_loop)
-			{
-				for (int i = start; i < end; ++i)
-				{
-					_playList.push_back(i);
-				}
-
-				for (int i = end - 1; i > start; --i)
-				{
-					_playList.push_back(i);
-				}
-			}
-			else
-			{
-				for (int i = start; i < end; ++i)
-				{
-					_playList.push_back(i);
-				}
-
-				for (int i = end - 1; i > start; --i)
-				{
-					_playList.push_back(i);
-				}
-			}
-		}
-		else
-		{
-			if (_loop)
-			{
-				for (int i = start; i < end; ++i)
-				{
-					_playList.push_back(i);
-				}
-			}
-			else
-			{
-				for (int i = start; i < end; ++i)
-				{
-					_playList.push_back(i);
-				}
-			}
+			for (int i = end - 1; i > start; --i) _playList.push_back(i);
 		}
 	}
-
 }
 
 void animation::setFPS(int framePerSec)

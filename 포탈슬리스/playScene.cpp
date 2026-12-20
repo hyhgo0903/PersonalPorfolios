@@ -49,11 +49,11 @@ HRESULT playScene::init()
 
 void playScene::release()
 {
-	if (_pm) { _pm->release();  SAFE_RELEASE(_pm);	SAFE_DELETE(_pm);}
-	if (_um) { _um->release();  SAFE_RELEASE(_um);	SAFE_DELETE(_um); }
-	if (_im) { _im->release();  SAFE_RELEASE(_im);	SAFE_DELETE(_im); }
-	if (_bm) { _bm->release();  SAFE_RELEASE(_bm);	SAFE_DELETE(_bm); }
-	if (_em) { _em->release();  SAFE_RELEASE(_em);	SAFE_DELETE(_em); }
+	SAFE_RELEASE(_pm);	SAFE_DELETE(_pm);
+	SAFE_RELEASE(_um);	SAFE_DELETE(_um);
+	SAFE_RELEASE(_im);	SAFE_DELETE(_im);
+	SAFE_RELEASE(_bm);	SAFE_DELETE(_bm);
+	SAFE_RELEASE(_em);	SAFE_DELETE(_em);
 }
 
 void playScene::update()
@@ -106,6 +106,7 @@ void playScene::update()
 	_im->update();
 	_bm->update();
 	_em->update();
+	EFFECTMANAGER->update(); // 폭발·교체·획득 이펙트는 여기서 한 번만
 }
 
 void playScene::render()
@@ -113,7 +114,7 @@ void playScene::render()
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
 	if (_paused) TIMEMANAGER->setInterpolationAlpha(1.0f); // 멈춘 동안은 현재 위치 그대로
 	FINDIMG("맵")->render(getMemDC(), GETCAM, 0, GETCAM,0,WINSIZEX,WINSIZEY);
-		if (KEYMANAGER->isToggleKey(VK_TAB))
+	if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
 		FINDIMG("맵픽셀")->render(getMemDC(), GETCAM, 0, GETCAM, 0, WINSIZEX, WINSIZEY);
 		TIMEMANAGER->render(getMemDC()); // 맵픽셀 위에 그려야 보임
@@ -123,6 +124,7 @@ void playScene::render()
 	_em->render();
 	_pm->render();
 	_bm->render();
+	EFFECTMANAGER->render(); // 총알 위에
 	interfaceRender();
 	// 조작키 안내 : 인터페이스 위에 반투명으로 (마젠타는 투명색)
 	if (_showKeyHint)

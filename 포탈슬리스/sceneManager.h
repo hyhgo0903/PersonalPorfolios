@@ -2,6 +2,7 @@
 #include "singletonBase.h"
 #include <string>
 #include <map>
+#include <functional>
 
 class gameNode;
 
@@ -25,9 +26,13 @@ public:
 	//씬추가 함수
 	gameNode* addScene(string sceneName, gameNode* scene);
 
-	//씬 변경 함수
+	//씬 변경 함수 (data는 init(int)로 넘어간다)
 	HRESULT changeScene(string sceneName);
 	HRESULT changeScene(string sceneName, int data);
+
+private:
+	HRESULT changeSceneWith(const string& sceneName, const function<HRESULT(gameNode*)>& initScene);
+public:
 
 	sceneManager() {};
 	~sceneManager() {};

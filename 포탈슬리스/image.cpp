@@ -7,7 +7,8 @@ image::image()
 	: _imageInfo(NULL),
 	_fileName(NULL),
 	_trans(false),
-	_transColor(RGB(0,0,0))
+	_transColor(RGB(0,0,0)),
+	_blendImage(NULL)
 {
 }
 
@@ -16,203 +17,94 @@ image::~image()
 {
 }
 
+HRESULT image::setup(HDC hdc, HBITMAP bitmap, int width, int height, int blendWidth, int blendHeight)
+{
+	_imageInfo = new IMAGE_INFO;
+	_imageInfo->hMemDC = CreateCompatibleDC(hdc);
+	_imageInfo->hBit = bitmap;
+	_imageInfo->hOBit = (HBITMAP)SelectObject(_imageInfo->hMemDC, _imageInfo->hBit);
+	_imageInfo->width = width;
+	_imageInfo->height = height;
+
+	//알파블렌드 설정
+	_blendFunc.BlendFlags = 0;
+	_blendFunc.AlphaFormat = 0;
+	_blendFunc.BlendOp = AC_SRC_OVER;
+
+	// 알파블렌드할 때 바탕을 잠깐 옮겨 둘 버퍼
+	_blendImage = new IMAGE_INFO;
+	_blendImage->loadType = LOAD_EMPTY;
+	_blendImage->hMemDC = CreateCompatibleDC(hdc);
+	_blendImage->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, blendWidth, blendHeight);
+	_blendImage->hOBit = (HBITMAP)SelectObject(_blendImage->hMemDC, _blendImage->hBit);
+	_blendImage->width = blendWidth;
+	_blendImage->height = blendHeight;
+
+	if (_imageInfo->hBit == NULL)
+	{
+		release();
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+// 빈 비트맵 (백버퍼 등)
 HRESULT image::init(int width, int height)
 {
 	if (_imageInfo != NULL) release();
 
 	HDC hdc = GetDC(_hWnd);
+	HRESULT result = setup(hdc, CreateCompatibleBitmap(hdc, width, height), width, height, WINSIZEX, WINSIZEY);
+	ReleaseDC(_hWnd, hdc);
+	return result;
+}
 
-	_imageInfo = new IMAGE_INFO;
-	_imageInfo->hMemDC = CreateCompatibleDC(hdc);
-	_imageInfo->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, width, height);
-	_imageInfo->hOBit = (HBITMAP)SelectObject(_imageInfo->hMemDC, _imageInfo->hBit);
-	_imageInfo->width = width;
-	_imageInfo->height = height;
+HRESULT image::loadFile(const char* fileName, int width, int height, int frameX, int frameY,
+	BOOL trans, COLORREF transColor)
+{
+	if (_imageInfo != NULL) release();
 
-	//알파블렌드 설정
-	_blendFunc.BlendFlags = 0;
-	_blendFunc.AlphaFormat = 0;
-	_blendFunc.BlendOp = AC_SRC_OVER;
+	HDC hdc = GetDC(_hWnd);
+	HBITMAP bitmap = (HBITMAP)LoadImage(_hInstance, fileName, IMAGE_BITMAP, width, height, LR_LOADFROMFILE);
+	HRESULT result = setup(hdc, bitmap, width, height, width, height);
+	ReleaseDC(_hWnd, hdc);
+	if (FAILED(result)) return result;
 
-	_blendImage = new IMAGE_INFO;
-	_blendImage->loadType = LOAD_EMPTY;
-	_blendImage->resID = 0;
-	_blendImage->hMemDC = CreateCompatibleDC(hdc);
-	_blendImage->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, WINSIZEX, WINSIZEY);
-	_blendImage->hOBit = (HBITMAP)SelectObject(_blendImage->hMemDC, _blendImage->hBit);
-	_blendImage->width = WINSIZEX;
-	_blendImage->height = WINSIZEY;
-	
-	if (_imageInfo == NULL)
+	_imageInfo->loadType = LOAD_FILE;
+	if (frameX > 0)
 	{
-		release();
-
-		return E_FAIL;
+		_imageInfo->frameWidth = width / frameX;
+		_imageInfo->frameHeight = height / frameY;
+		_imageInfo->maxFrameX = frameX - 1;
+		_imageInfo->maxFrameY = frameY - 1;
 	}
 
+	size_t len = strlen(fileName);
+	_fileName = new CHAR[len + 1];
+	strcpy_s(_fileName, len + 1, fileName);
 
-
-	ReleaseDC(_hWnd, hdc);
-
-
+	_trans = trans;				//특정 칼라값을 날릴지 여부
+	_transColor = transColor;	//그 날릴 칼라값
 	return S_OK;
 }
 
 HRESULT image::init(const char * fileName, int width, int height, BOOL trans, COLORREF transColor)
 {
-	if (_imageInfo != NULL) release();
-
-	HDC hdc = GetDC(_hWnd);
-
-	_imageInfo = new IMAGE_INFO;
-	_imageInfo->loadType = LOAD_FILE;
-	_imageInfo->resID = 0;
-	_imageInfo->hMemDC = CreateCompatibleDC(hdc);
-	_imageInfo->hBit = (HBITMAP)LoadImage(_hInstance, fileName, IMAGE_BITMAP, width, height, LR_LOADFROMFILE);
-	_imageInfo->hOBit = (HBITMAP)SelectObject(_imageInfo->hMemDC, _imageInfo->hBit);
-	_imageInfo->width = width;
-	_imageInfo->height = height;
-
-	int len = strlen(fileName);
-
-	_fileName = new CHAR[len + 1];
-	strcpy_s(_fileName, len + 1, fileName);
-
-	_trans = trans;				//특정 칼라값을 날릴지 여부
-	_transColor = transColor;	//그 날릴 칼라값
-
-	//알파블렌드 설정
-	_blendFunc.BlendFlags = 0;
-	_blendFunc.AlphaFormat = 0;
-	_blendFunc.BlendOp = AC_SRC_OVER;
-
-	_blendImage = new IMAGE_INFO;
-	_blendImage->loadType = LOAD_EMPTY;
-	_blendImage->resID = 0;
-	_blendImage->hMemDC = CreateCompatibleDC(hdc);
-	_blendImage->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, width, height);
-	_blendImage->hOBit = (HBITMAP)SelectObject(_blendImage->hMemDC, _blendImage->hBit);
-	_blendImage->width = width;
-	_blendImage->height = height;
-
-	if (_imageInfo->hBit == NULL)
-	{
-		release();
-
-		return E_FAIL;
-	}
-
-	ReleaseDC(_hWnd, hdc);
-
-	return S_OK;
+	return loadFile(fileName, width, height, 0, 0, trans, transColor);
 }
 
 HRESULT image::init(const char * fileName, float x, float y, int width, int height, int frameX, int frameY, BOOL trans, COLORREF transColor)
 {
-	if (_imageInfo != NULL) release();
-
-	HDC hdc = GetDC(_hWnd);
-
-	_imageInfo = new IMAGE_INFO;
-	_imageInfo->loadType = LOAD_FILE;
-	_imageInfo->resID = 0;
-	_imageInfo->hMemDC = CreateCompatibleDC(hdc);
-	_imageInfo->hBit = (HBITMAP)LoadImage(_hInstance, fileName, IMAGE_BITMAP, width, height, LR_LOADFROMFILE);
-	_imageInfo->hOBit = (HBITMAP)SelectObject(_imageInfo->hMemDC, _imageInfo->hBit);
-	_imageInfo->x = x - (width / 2);
+	HRESULT result = loadFile(fileName, width, height, frameX, frameY, trans, transColor);
+	if (FAILED(result)) return result;
+	_imageInfo->x = x - (width / 2);	// 중점 기준
 	_imageInfo->y = y - (height / 2);
-	_imageInfo->width = width;
-	_imageInfo->height = height;
-	_imageInfo->frameWidth = width / frameX;
-	_imageInfo->frameHeight = height / frameY;
-	_imageInfo->maxFrameX = frameX - 1;
-	_imageInfo->maxFrameY = frameY - 1;
-
-	int len = strlen(fileName);
-
-	_fileName = new CHAR[len + 1];
-	strcpy_s(_fileName, len + 1, fileName);
-
-	_trans = trans;				//특정 칼라값을 날릴지 여부
-	_transColor = transColor;	//그 날릴 칼라값
-
-	//알파블렌드 설정
-	_blendFunc.BlendFlags = 0;
-	_blendFunc.AlphaFormat = 0;
-	_blendFunc.BlendOp = AC_SRC_OVER;
-
-	_blendImage = new IMAGE_INFO;
-	_blendImage->loadType = LOAD_EMPTY;
-	_blendImage->resID = 0;
-	_blendImage->hMemDC = CreateCompatibleDC(hdc);
-	_blendImage->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, width, height);
-	_blendImage->hOBit = (HBITMAP)SelectObject(_blendImage->hMemDC, _blendImage->hBit);
-	_blendImage->width = width;
-	_blendImage->height = height;
-
-	if (_imageInfo->hBit == NULL)
-	{
-		release();
-
-		return E_FAIL;
-	}
-
-	ReleaseDC(_hWnd, hdc);
-
 	return S_OK;
 }
 
 HRESULT image::init(const char * fileName, int width, int height, int frameX, int frameY, BOOL trans, COLORREF transColor)
 {
-	if (_imageInfo != NULL) release();
-
-	HDC hdc = GetDC(_hWnd);
-
-	_imageInfo = new IMAGE_INFO;
-	_imageInfo->loadType = LOAD_FILE;
-	_imageInfo->resID = 0;
-	_imageInfo->hMemDC = CreateCompatibleDC(hdc);
-	_imageInfo->hBit = (HBITMAP)LoadImage(_hInstance, fileName, IMAGE_BITMAP, width, height, LR_LOADFROMFILE);
-	_imageInfo->hOBit = (HBITMAP)SelectObject(_imageInfo->hMemDC, _imageInfo->hBit);
-	_imageInfo->width = width;
-	_imageInfo->height = height;
-	_imageInfo->frameWidth = width / frameX;
-	_imageInfo->frameHeight = height / frameY;
-	_imageInfo->maxFrameX = frameX - 1;
-	_imageInfo->maxFrameY = frameY - 1;
-
-	int len = strlen(fileName);
-
-	_fileName = new CHAR[len + 1];
-	strcpy_s(_fileName, len + 1, fileName);
-
-	_trans = trans;				//특정 칼라값을 날릴지 여부
-	_transColor = transColor;	//그 날릴 칼라값
-
-	//알파블렌드 설정
-	_blendFunc.BlendFlags = 0;
-	_blendFunc.AlphaFormat = 0;
-	_blendFunc.BlendOp = AC_SRC_OVER;
-
-	_blendImage = new IMAGE_INFO;
-	_blendImage->loadType = LOAD_EMPTY;
-	_blendImage->resID = 0;
-	_blendImage->hMemDC = CreateCompatibleDC(hdc);
-	_blendImage->hBit = (HBITMAP)CreateCompatibleBitmap(hdc, width, height);
-	_blendImage->hOBit = (HBITMAP)SelectObject(_blendImage->hMemDC, _blendImage->hBit);
-	_blendImage->width = width;
-	_blendImage->height = height;
-
-	if (_imageInfo->hBit == NULL)
-	{
-		release();
-
-		return E_FAIL;
-	}
-
-	ReleaseDC(_hWnd, hdc);
-
-	return S_OK;
+	return loadFile(fileName, width, height, frameX, frameY, trans, transColor);
 }
 
 void image::release()
@@ -228,7 +120,8 @@ void image::release()
 		DeleteDC(_blendImage->hMemDC);
 
 		SAFE_DELETE(_imageInfo);
-		SAFE_DELETE(_fileName);
+		delete[] _fileName;	// new CHAR[] 로 만들었으니 delete[]
+		_fileName = NULL;
 		SAFE_DELETE(_blendImage);
 
 		_trans = false;
@@ -241,318 +134,96 @@ void image::setTransColor(BOOL trans, COLORREF transColor)
 {
 	_trans = trans;				//특정 칼라값을 날릴지 여부
 	_transColor = transColor;	//그 날릴 칼라값
+}
 
-	//어떠한 색 반전을 주고싶다거나 할떄 쓰면 되는데... 음..
-	//안쓰더라구
+void image::blit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY)
+{
+	if (_trans)
+	{ // 투명색(_transColor)은 빼고 복사
+		GdiTransparentBlt(hdc, destX, destY, width, height,
+			_imageInfo->hMemDC, sourX, sourY, width, height, _transColor);
+	}
+	else
+	{ // DC영역 간의 고속복사, 변형없이
+		BitBlt(hdc, destX, destY, width, height, _imageInfo->hMemDC, sourX, sourY, SRCCOPY);
+	}
+}
+
+void image::alphaBlit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY, BYTE alpha)
+{
+	_blendFunc.SourceConstantAlpha = alpha; // 투명도 0 ~ 255
+
+	if (_trans)
+	{ // 바탕을 임시 버퍼로 옮기고 -> 그 위에 투명색 빼고 그린 다음 -> 통째로 반투명하게 덮는다
+		BitBlt(_blendImage->hMemDC, 0, 0, width, height, hdc, destX, destY, SRCCOPY);
+		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, width, height,
+			_imageInfo->hMemDC, sourX, sourY, width, height, _transColor);
+		AlphaBlend(hdc, destX, destY, width, height, _blendImage->hMemDC, 0, 0, width, height, _blendFunc);
+	}
+	else
+	{
+		AlphaBlend(hdc, destX, destY, width, height, _imageInfo->hMemDC, sourX, sourY, width, height, _blendFunc);
+	}
 }
 
 void image::render(HDC hdc)
 {
-	if (_trans)
-	{
-		GdiTransparentBlt(
-			hdc,					//복사될 영역의  DC
-			0,						//복사될 좌표 X
-			0,						//복사될 좌표 Y
-			_imageInfo->width,		//복사될 크기 (가로)
-			_imageInfo->height,		//복사될 크기 (세로)
-			_imageInfo->hMemDC,		//복사해올 DC
-			0, 0,					//복사해올 좌표 X, Y
-			_imageInfo->width,		//복사할 가로크기
-			_imageInfo->height,		//복사할 세로크기
-			_transColor
-		);
-	}
-	else
-	{
-		//얘가 그것입니다 DC영역 간의 고속복사를 해주는 함수
-		BitBlt(hdc,					//복사할 DC
-			0,						//복사할 좌표 X (left)
-			0,						//복사할 좌표 Y (top)
-			_imageInfo->width,		//복사할 크기
-			_imageInfo->height,
-			_imageInfo->hMemDC,		//복사될 DC
-			0, 0,					//복사될 기준점 (left, top)
-			SRCCOPY);				//변형없이 복사할거임
-	}
+	blit(hdc, 0, 0, _imageInfo->width, _imageInfo->height, 0, 0);
 }
 
+//렌더함수(뿌릴DC, left, top)
 void image::render(HDC hdc, int destX, int destY)
 {
-	//
-	if (_trans)
-	{
-		GdiTransparentBlt(
-			hdc,					//복사될 영역의  DC
-			destX,					//복사될 좌표 X
-			destY,					//복사될 좌표 Y
-			_imageInfo->width,		//복사될 크기 (가로)
-			_imageInfo->height,		//복사될 크기 (세로)
-			_imageInfo->hMemDC,		//복사해올 DC
-			0, 0,					//복사해올 좌표 X, Y
-			_imageInfo->width,		//복사할 가로크기
-			_imageInfo->height,		//복사할 세로크기
-			_transColor
-		);
-	}
-	else
-	{
-		//얘가 그것입니다 DC영역 간의 고속복사를 해주는 함수
-		BitBlt(hdc,					//복사할 DC
-			destX,					//복사할 좌표 X (left)
-			destY,					//복사할 좌표 Y (top)
-			_imageInfo->width,		//복사할 크기
-			_imageInfo->height,
-			_imageInfo->hMemDC,		//복사될 DC
-			0, 0,					//복사될 기준점 (left, top)
-			SRCCOPY);				//변형없이 복사할거임
-	}
-
-
+	blit(hdc, destX, destY, _imageInfo->width, _imageInfo->height, 0, 0);
 }
 
 void image::render(HDC hdc, int destX, int destY, int sourX, int sourY, int sourWidth, int sourHeight)
 {
-	if (_trans)
-	{
-		GdiTransparentBlt(
-			hdc,					//복사될 영역의  DC
-			destX,					//복사될 좌표 X
-			destY,					//복사될 좌표 Y
-			sourWidth,				//복사될 크기 (가로)
-			sourHeight,				//복사될 크기 (세로)
-			_imageInfo->hMemDC,		//복사해올 DC
-			sourX, sourY,			//복사해올 좌표 X, Y
-			sourWidth,				//복사할 가로크기
-			sourHeight,				//복사할 세로크기
-			_transColor
-		);
-	}
-	else
-	{
-		//얘가 그것입니다 DC영역 간의 고속복사를 해주는 함수
-		BitBlt(hdc,					//복사할 DC
-			destX,					//복사할 좌표 X (left)
-			destY,					//복사할 좌표 Y (top)
-			sourWidth,				//복사할 크기
-			sourHeight,
-			_imageInfo->hMemDC,		//복사될 DC
-			sourX, sourY,			//복사될 기준점 (left, top)
-			SRCCOPY);				//변형없이 복사할거임
-	}
+	blit(hdc, destX, destY, sourWidth, sourHeight, sourX, sourY);
 }
 
 void image::frameRender(HDC hdc, int destX, int destY)
 {
-	if (_trans)
-	{
-		GdiTransparentBlt(
-			hdc,						//복사될 영역의  DC
-			destX,						//복사될 좌표 X
-			destY,						//복사될 좌표 Y
-			_imageInfo->frameWidth,		//복사될 크기 (가로)
-			_imageInfo->frameHeight,	//복사될 크기 (세로)
-			_imageInfo->hMemDC,		//복사해올 DC
-			_imageInfo->currentFrameX * _imageInfo->frameWidth, 
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,					
-			_imageInfo->frameWidth,		//복사할 가로크기
-			_imageInfo->frameHeight,	//복사할 세로크기
-			_transColor
-		);
-	}
-	else
-	{
-		//얘가 그것입니다 DC영역 간의 고속복사를 해주는 함수
-		BitBlt(hdc,						//복사할 DC
-			destX,						//복사할 좌표 X (left)
-			destY,						//복사할 좌표 Y (top)
-			_imageInfo->frameWidth,			//복사할 크기
-			_imageInfo->frameHeight,	
-			_imageInfo->hMemDC,			//복사될 DC
-			_imageInfo->currentFrameX * _imageInfo->frameWidth, 
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,	//복사될 기준점 (left, top)
-			SRCCOPY);					//변형없이 복사할거임
-	}
+	blit(hdc, destX, destY, _imageInfo->frameWidth, _imageInfo->frameHeight,
+		_imageInfo->currentFrameX * _imageInfo->frameWidth,
+		_imageInfo->currentFrameY * _imageInfo->frameHeight);
 }
 
 void image::frameRender(HDC hdc, int destX, int destY, int currentFrameX, int currentFrameY)
 {
 	_imageInfo->currentFrameX = currentFrameX;
 	_imageInfo->currentFrameY = currentFrameY;
-
-	if (_trans)
-	{
-		GdiTransparentBlt(
-			hdc,						//복사될 영역의  DC
-			destX,						//복사될 좌표 X
-			destY,						//복사될 좌표 Y
-			_imageInfo->frameWidth,		//복사될 크기 (가로)
-			_imageInfo->frameHeight,	//복사될 크기 (세로)
-			_imageInfo->hMemDC,			//복사해올 DC
-			_imageInfo->currentFrameX * _imageInfo->frameWidth,
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,
-			_imageInfo->frameWidth,		//복사할 가로크기
-			_imageInfo->frameHeight,	//복사할 세로크기
-			_transColor
-		);
-	}
-	else
-	{
-		//얘가 그것입니다 DC영역 간의 고속복사를 해주는 함수
-		BitBlt(hdc,						//복사할 DC
-			destX,						//복사할 좌표 X (left)
-			destY,						//복사할 좌표 Y (top)
-			_imageInfo->frameWidth,			//복사할 크기
-			_imageInfo->frameHeight,
-			_imageInfo->hMemDC,			//복사될 DC
-			_imageInfo->currentFrameX * _imageInfo->frameWidth,
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,	//복사될 기준점 (left, top)
-			SRCCOPY);					//변형없이 복사할거임
-	}
+	frameRender(hdc, destX, destY);
 }
 
 void image::alphaRender(HDC hdc, BYTE alpha)
 {
-	//실제 이미지 소스에 알파블렌드를 적용 시켜주는 함수 BYTE == 투명도 0 ~ 255
-	_blendFunc.SourceConstantAlpha = alpha;
-
-	if (_trans)
-	{
-		BitBlt(_blendImage->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height,
-			hdc, _imageInfo->x, _imageInfo->y, SRCCOPY);
-
-		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, _imageInfo->width,
-			_imageInfo->height, _imageInfo->hMemDC, 0, 0, _imageInfo->width,
-			_imageInfo->height, _transColor);
-
-		AlphaBlend(hdc, _imageInfo->x, _imageInfo->y, _imageInfo->width,
-			_imageInfo->height, _blendImage->hMemDC, 0, 0,
-			_imageInfo->width, _imageInfo->height, _blendFunc);
-	}
-	else
-	{
-		AlphaBlend(hdc, _imageInfo->x, _imageInfo->y, _imageInfo->width,
-			_imageInfo->height, _imageInfo->hMemDC, 0, 0,
-			_imageInfo->width, _imageInfo->height, _blendFunc);
-	}
+	alphaBlit(hdc, _imageInfo->x, _imageInfo->y, _imageInfo->width, _imageInfo->height, 0, 0, alpha);
 }
 
 void image::alphaRender(HDC hdc, int destX, int destY, BYTE alpha)
 {
-	//실제 이미지 소스에 알파블렌드를 적용 시켜주는 함수 BYTE == 투명도 0 ~ 255
-	_blendFunc.SourceConstantAlpha = alpha;
-
-	if (_trans)
-	{
-		BitBlt(_blendImage->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height,
-			hdc, destX, destY, SRCCOPY);
-
-		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, _imageInfo->width,
-			_imageInfo->height, _imageInfo->hMemDC, 0, 0, _imageInfo->width,
-			_imageInfo->height, _transColor);
-
-		AlphaBlend(hdc, destX, destY, _imageInfo->width,
-			_imageInfo->height, _blendImage->hMemDC, 0, 0,
-			_imageInfo->width, _imageInfo->height, _blendFunc);
-	}
-	else
-	{
-		AlphaBlend(hdc, destX, destY, _imageInfo->width,
-			_imageInfo->height, _imageInfo->hMemDC, 0, 0,
-			_imageInfo->width, _imageInfo->height, _blendFunc);
-	}
+	alphaBlit(hdc, destX, destY, _imageInfo->width, _imageInfo->height, 0, 0, alpha);
 }
 
 void image::alphaRender(HDC hdc, int destX, int destY, int sourX, int sourY, int sourWidth, int sourHeight, BYTE alpha)
 {
-	//여기는 여러분이 한 번 채워보세요~ *^^*
-	//한 번 공부해보라고~
-
-	_blendFunc.SourceConstantAlpha = alpha;
-
-	if (_trans)
-	{
-		BitBlt(_blendImage->hMemDC, 0, 0,
-			sourWidth, sourHeight,
-			hdc,
-			destX, destY, SRCCOPY);
-
-		GdiTransparentBlt(_blendImage->hMemDC, 0, 0,
-			sourWidth, sourHeight,
-			_imageInfo->hMemDC,
-			sourX, sourY,
-			sourWidth, sourHeight, _transColor); // 위 둘에서 sour할 만큼만 그려줌
-
-		AlphaBlend(hdc, destX, destY, sourWidth,
-			sourHeight, _blendImage->hMemDC,
-			0, 0, // 이미 hMemDC의 0,0에 그렸으므로 여기는 그냥 0,0 으로 갖고오면 되는 거였음
-			sourWidth, sourHeight, _blendFunc);
-	}
-	else
-	{
-		AlphaBlend(hdc, destX, destY, sourWidth,
-			sourHeight, _blendImage->hMemDC,
-			0, 0,
-			sourWidth, sourHeight, _blendFunc);
-	}
+	alphaBlit(hdc, destX, destY, sourWidth, sourHeight, sourX, sourY, alpha);
 }
 
-
-// 활용예: enemy.cpp랑 bullets.cpp의 렉트 미사일 렌더
+// 활용예: 적, 탱크, 떨어진 아이템처럼 사라지거나 깜빡이는 애니메이션
 void image::alphaFrameRender(HDC hdc, int destX, int destY, BYTE alpha)
 {
-	_blendFunc.SourceConstantAlpha = alpha;
-
-	if (_trans)
-	{
-		BitBlt(_blendImage->hMemDC, 0, 0, _imageInfo->frameWidth, _imageInfo->frameHeight,
-			hdc, destX, destY, SRCCOPY);
-
-		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _imageInfo->hMemDC, _imageInfo->currentFrameX * _imageInfo->frameWidth,
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,
-			_imageInfo->frameWidth,
-			_imageInfo->frameHeight, _transColor);
-
-		AlphaBlend(hdc, destX, destY, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _blendImage->hMemDC, 0, 0,
-			_imageInfo->frameWidth, _imageInfo->frameHeight, _blendFunc);
-	}
-	else
-	{
-		AlphaBlend(hdc, destX, destY, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _blendImage->hMemDC, 0, 0,
-			_imageInfo->frameWidth, _imageInfo->frameHeight, _blendFunc);
-	}
+	alphaBlit(hdc, destX, destY, _imageInfo->frameWidth, _imageInfo->frameHeight,
+		_imageInfo->currentFrameX * _imageInfo->frameWidth,
+		_imageInfo->currentFrameY * _imageInfo->frameHeight, alpha);
 }
 
 void image::alphaFrameRender(HDC hdc, int destX, int destY, int currentFrameX, int currentFrameY, BYTE alpha)
 {
 	_imageInfo->currentFrameX = currentFrameX;
 	_imageInfo->currentFrameY = currentFrameY;
-	_blendFunc.SourceConstantAlpha = alpha;
-
-	if (_trans)
-	{
-		BitBlt(_blendImage->hMemDC, 0, 0, _imageInfo->frameWidth, _imageInfo->frameHeight,
-			hdc, destX, destY, SRCCOPY);
-
-		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _imageInfo->hMemDC, _imageInfo->currentFrameX * _imageInfo->frameWidth,
-			_imageInfo->currentFrameY * _imageInfo->frameHeight,
-			_imageInfo->frameWidth,
-			_imageInfo->frameHeight, _transColor);
-
-		AlphaBlend(hdc, destX, destY, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _blendImage->hMemDC, 0, 0,
-			_imageInfo->frameWidth, _imageInfo->frameHeight, _blendFunc);
-	}
-	else
-	{
-		AlphaBlend(hdc, destX, destY, _imageInfo->frameWidth,
-			_imageInfo->frameHeight, _blendImage->hMemDC, 0, 0,
-			_imageInfo->frameWidth, _imageInfo->frameHeight, _blendFunc);
-	}
+	alphaFrameRender(hdc, destX, destY, alpha);
 }
 
 //애니메이션 렌더용 함수
@@ -561,8 +232,6 @@ void image::aniRender(HDC hdc, int destX, int destY, animation * ani)
 	render(hdc, destX, destY, ani->getFramePos().x, ani->getFramePos().y,
 		ani->getFrameWidth(), ani->getFrameHeight());
 }
-
-
 
 void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 {
@@ -623,38 +292,18 @@ void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 				rcSour.bottom - rcSour.top);
 		}
 	}
-
-
 }
 
 void image::resizedRender(HDC hdc, int destX, int destY, int sourWidth, int sourHeight)
-{
+{ // 크기를 바꿔서 (원본 전체를 sourWidth x sourHeight 로)
 	if (_trans)
-	{
-		TransparentBlt( // 찾아보니 요건 투명이랑 크기조정을 같이 해준다고 함
-			hdc,					// 출력할 위치의 핸들
-			destX,					// 출력할 위치XY
-			destY,
-			sourWidth,				// 출력할 너비, 높이
-			sourHeight,
-			_imageInfo->hMemDC,		// 이미지의 핸들
-			0, 0,					//복사해올 좌표 X, Y
-			_imageInfo->width,		//복사할 가로크기
-			_imageInfo->height,		//복사할 세로크기
-			_transColor);
+	{ // 투명이랑 크기조정을 같이 해준다
+		TransparentBlt(hdc, destX, destY, sourWidth, sourHeight,
+			_imageInfo->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height, _transColor);
 	}
 	else
-	{
-		StretchBlt( // 요건 크기조정만 가능
-			hdc,					// 출력할 위치의 핸들
-			destX,					// 출력할 위치XY
-			destY,
-			sourWidth,				// 출력할 너비, 높이
-			sourHeight,
-			_imageInfo->hMemDC,		// 이미지의 핸들
-			0, 0,					//복사해올 좌표 X, Y
-			_imageInfo->width,		//복사할 가로크기
-			_imageInfo->height,		//복사할 세로크기
-			SRCCOPY);
+	{ // 크기조정만
+		StretchBlt(hdc, destX, destY, sourWidth, sourHeight,
+			_imageInfo->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height, SRCCOPY);
 	}
 }

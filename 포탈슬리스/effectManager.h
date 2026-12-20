@@ -1,25 +1,22 @@
 #pragma once
 #include "singletonBase.h"
 #include <vector>
-#include <map>
+#include <string>
 
 class effect;
 
+// 이펙트 풀 : 이름마다 effect를 미리 만들어 두고, play하면 쉬고 있는 걸 골라 재생한다
 class effectManager : public singletonBase<effectManager>
 {
 private:
-	//생산
-	typedef vector<effect*> arrEffects;
-	typedef vector<effect*>::iterator iterEffects;
-	//가공
-	typedef map<string, arrEffects> arrEffect;
-	typedef map<string, arrEffects>::iterator iterEffect;
-	//포장
-	typedef vector<map<string, arrEffects>> arrTotalEffect;
-	typedef vector<map<string, arrEffects>>::iterator iterTotalEffect;
+	struct effectPool
+	{
+		string name;
+		vector<effect*> effects;
+	};
+	vector<effectPool> _pools; // 등록한 순서대로 갱신하고 그린다
 
-private:
-	arrTotalEffect _vTotalEffects;
+	effectPool* findPool(const string& effectName);
 
 public:
 	effectManager();
@@ -30,9 +27,9 @@ public:
 	void update();
 	void render();
 
+	// 같은 이름이 이미 있으면 무시. elapsedTime은 update 한 번(한 틱)에 애니메이션이 진행하는 양
 	void addEffect(string effectName, const char* imageName, int imageWidth, int imageHeight,
 		int effectWidth, int effectHeight, int fps, float elapsedTime, int buffer);
 
-	void play(string effectName, int x, int y);
+	void play(const string& effectName, int x, int y);
 };
-

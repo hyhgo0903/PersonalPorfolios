@@ -8,22 +8,22 @@
 
 class bulletManager;
 
-#define ENEMYTABLE 10 // 적 등장 몇번할건지?
-
 class enemyManager : public gameNode
 {
 private:
 	vector<groundEnemy*> _vGEnemy;
-	vector<groundEnemy*>::iterator _viGEnemy;
 	vector<flyingEnemy*> _vFEnemy;
-	vector<flyingEnemy*>::iterator _viFEnemy;
 
 	bulletManager* _bm;
 	itemManager* _im;
 	playerManager* _pm;
-	bool _enemyTable[ENEMYTABLE];
+	vector<bool> _waveSpawned; // 웨이브(적 등장 묶음)마다 이미 나왔는지
 	bool _isVictory; // 보스판정을 여기서 하는게 쉬우므로..
 	// 보스 피가 0이하가 되면 이게 켜지고 플레이씬에서 씬전환
+
+	void spawnGround(int ID, float x, float y);
+	void spawnFlying(int ID, float x, float y);
+	void dropItemAt(const RECT& rc); // 죽은 자리에 33% 확률로 상태템
 
 public:
 	enemyManager() {};
@@ -38,10 +38,8 @@ public:
 	void createEnemy();
 	void enemyFire();
 
-	vector<groundEnemy*> getVGEnemy() { return _vGEnemy; }
-	vector<groundEnemy*>::iterator getViGEnemy() { return _viGEnemy; }
-	vector<flyingEnemy*> getVFEnemy() { return _vFEnemy; }
-	vector<flyingEnemy*>::iterator getViFEnemy() { return _viFEnemy; }
+	const vector<groundEnemy*>& getVGEnemy() const { return _vGEnemy; }
+	const vector<flyingEnemy*>& getVFEnemy() const { return _vFEnemy; }
 	bool getIsVictory() { return _isVictory; }
 	
 	void test();	
@@ -50,4 +48,3 @@ public:
 	void setImMemoryAddressLink(itemManager* im) { _im = im; }
 	void setPmMemoryAddressLink(playerManager* pm) { _pm = pm; }
 };
-

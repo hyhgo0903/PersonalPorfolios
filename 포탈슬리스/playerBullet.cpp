@@ -1,28 +1,44 @@
 #include "stdafx.h"
 #include "playerBullet.h"
 
+namespace
+{
+	// 포탄 종류별 설정. ID = 2 * 탱크종류 + (특수탄이면 1)
+	struct playerBulletSpec
+	{
+		const char* imageKey;
+		int width, height;
+		float damage;
+		int hits;		// 몇 번 때리고 사라지는지
+	};
+	const playerBulletSpec BULLET_SPEC[] =
+	{
+		{ "캐논일반", 23, 23, 45, 1 },	// 0 캐논 기본
+		{ "캐논특수", 12, 12, 70, 1 },	// 1 캐논 특수
+		{ "미탱일반", 27, 27, 10, 4 },	// 2 미사일 기본
+		{ "미탱특수", 30, 30, 10, 4 },	// 3 미사일 특수 (유도)
+		{ "멀탱일반", 29, 29, 12, 1 },	// 4 멀티 기본 (3발)
+		{ "멀탱특수", 18, 18,  8, 1 },	// 5 멀티 특수 (9발)
+		{ "슈탱일반", 33, 33, 10, 4 },	// 6 슈퍼 기본 (3발)
+		{ "슈탱특수", 18, 19,  8, 1 },	// 7 슈퍼 특수 (9발, 유도)
+	};
+}
+
 HRESULT playerBullet::init(int ID, float x, float y,
 	float angle, float power, float damageCoefficient)
 { // 종류, 위치x, y, 각도, 파워, 데미지계수
-	_ID = ID;	_x = x;	_y = y;	_hits = 1;
-	switch (_ID)
-	{ // 검콩 빨콩 미탱 유도 3발 9발 슈탱기본 슈탱9발순
-	case 0: _width = 23; _height = 23; _damage = 45; break;
-	case 1: _width = 12; _height = 12; _damage = 70; break;
-	case 2: _width = 27; _height = 27; _damage = 10; _hits = 4; break;
-	case 3: _width = 30; _height = 30; _damage = 10; _hits = 4; break;
-	case 4: _width = 29; _height = 29; _damage = 12; break;
-	case 5: _width = 18; _height = 18; _damage = 8; break;
-	case 6: _width = 33; _height = 33; _damage = 10; _hits = 4; break;
-	case 7: _width = 18; _height = 19; _damage = 8; break;
-	}
-	_damage *= damageCoefficient;
+	const playerBulletSpec& spec = BULLET_SPEC[ID];
+	_ID = ID;	_x = x;	_y = y;
+	_image = IMAGEMANAGER->findImage(spec.imageKey);
+	_width = spec.width;	_height = spec.height;
+	_damage = spec.damage * damageCoefficient;
+	_hits = spec.hits;
 	_rc = RectMakeCenter(_x, _y, _width, _height);
 	_prevRc = _rc;
 	_xSpd = power * cosf(angle);
 	_ySpd = power * -sinf(angle);
 	_isFire = true;
-	_duration = _frameX = _frameCount = 0;
+	_duration = _frameX = 0;
 	_chase = false; // 유도탄이면 쫓아가고 있는지
 
 	return S_OK;
@@ -58,7 +74,6 @@ void playerBullet::update()
 		if (_duration % 3 == 0) ++_frameX;
 		if (_frameX > 3) _frameX = 0;
 	}
-	if (_hits == 0) _isFire = false;
 }
 
 void playerBullet::render()
@@ -66,16 +81,6 @@ void playerBullet::render()
 	RECT rc = renderRect(_prevRc, _rc);
 
 	if (KEYMANAGER->isToggleKey(VK_TAB))	{Rectangle(getMemDC(), rc);}
-	switch (_ID)
-	{
-	case 0: FINDIMG("캐논일반")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 1: FINDIMG("캐논특수")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 2: FINDIMG("미탱일반")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 3: FINDIMG("미탱특수")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 4: FINDIMG("멀탱일반")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 5: FINDIMG("멀탱특수")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 6: FINDIMG("슈탱일반")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	case 7: FINDIMG("슈탱특수")->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0); break;
-	}
+	_image->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0);
 	if (_chase) FINDIMG("타겟")->resizedRender(getMemDC(), _targetRc.left, _targetRc.top, _targetRc.right - _targetRc.left, _targetRc.bottom - _targetRc.top);
 }

@@ -24,15 +24,16 @@ HRESULT droppedItem::init(bool stateType, float x, float y)
 		_ySpd = -5; // 상태타입이면 튀어오르기
 		_itemType = rand() % 3;
 		_frameX = _itemType;
-		_rc = RectMakeCenter(_x, _y, 45 ,39);
+		_width = 45;	_height = 39;
 	}
 	else // 사용타입이면 아이템박스
 	{
 		_itemType = -1;
 		_ySpd = 0;
 		_frameX= rand()%4;
-		_rc = RectMakeCenter(_x, _y, 36, 31);
+		_width = 36;	_height = 31;
 	}
+	_rc = RectMakeCenter(_x, _y, _width, _height);
 	_prevRc = _rc;
 	_durCount = 0;
 	_alphaValue = 255;
@@ -81,26 +82,15 @@ void droppedItem::move()
 		_y += _ySpd;
 		if (!_stateType) _x += 0.5f * _xSpd; // xspd(바람영향)은 아이템매니저에서 입력받습니다.
 		_ySpd += GRAVITY/2;
+		_rc = RectMakeCenter(_x, _y, _width, _height);
 
-		if (_stateType) _rc = RectMakeCenter(_x, _y, 45, 39);
-		else
-		{
-			_rc = RectMakeCenter(_x, _y, 36, 31);						
-		}
-
-		COLORREF color = GetPixel(FINDIMG("맵픽셀")->getMemDC(), _x, _rc.bottom+1);
-		int r = GetRValue(color); int g = GetGValue(color); int b = GetBValue(color);
-		if ((r == 0 && g == 255 && b == 0) && _ySpd > 0)
-		{
-			_landed = true;
-		}
-
+		// 떨어지다가 땅(초록)에 닿으면 착륙
+		if (getMapPixel(_x, _rc.bottom + 1) == PIXEL_GROUND && _ySpd > 0) _landed = true;
 	}
 	if (_landed) // 착륙했으면 제자리 둥실둥실
 	{
 		if (_durCount % 60 > 29) _y += 0.2f;
 		else _y -= 0.2f;
-		if (_stateType) _rc = RectMakeCenter(_x, _y, 45, 39);
-		else _rc = RectMakeCenter(_x, _y, 36, 31);
+		_rc = RectMakeCenter(_x, _y, _width, _height);
 	}
 }

@@ -57,23 +57,13 @@ void selectScene::update()
 		else if (!_manualPop && !_selectPhase && _cursor[0] == 2) PostQuitMessage(0); // 종료
 
 		// 난이도 선택은 10의 자리로 저장(쉬움0,보통10,하드20)
-		else if (_selectPhase && _cursor[0]==0 && !_selected)
-		{_selected = true;	_data = 0; _cursor[1] = 0;}
-		else if (_selectPhase && _cursor[0] == 1 && !_selected)
-		{_selected = true;	_data = 10; _cursor[1] = 0;}
-		else if (_selectPhase && _cursor[0] == 2 && !_selected)
-		{_selected = true;	_data = 20; _cursor[1] = 0;}
-		else if (_selectPhase && _cursor[1] == 0 && _selected)
-		{ // 초기탱크는 1의 자리로 저장(+0,+1,+2) 씬체인지
-			SCENEMANAGER->changeScene("플레이씬", _data);
-		} // 예를들어 하드난이도, 캐논탱을 고르면 _data는 20+0으로 저장
-		else if (_selectPhase && _cursor[1] == 1 && _selected)
+		else if (_selectPhase && !_selected)
+		{_selected = true;	_data = 10 * _cursor[0]; _cursor[1] = 0;}
+		// 초기탱크는 1의 자리로 저장(+0,+1,+2) 씬체인지
+		// 예를들어 하드난이도, 캐논탱을 고르면 _data는 20+0으로 저장
+		else if (_selectPhase && _selected)
 		{
-			SCENEMANAGER->changeScene("플레이씬", _data+1);
-		}
-		else if (_selectPhase && _cursor[1] == 2 && _selected)
-		{
-			SCENEMANAGER->changeScene("플레이씬", _data+2);
+			SCENEMANAGER->changeScene("플레이씬", _data + _cursor[1]);
 		}
 	}
 
@@ -82,32 +72,21 @@ void selectScene::update()
 
 void selectScene::render()
 {
+	// 커서 위치별 선택 상자 좌표
+	static const int MAIN_BOX_Y[3] = { 186, 275, 364 };		// 게임시작 / 매뉴얼 / 종료
+	static const int DIFFICULTY_BOX_X[3] = { 8, 275, 535 };	// 쉬움 / 보통 / 어려움
+	static const int TANK_BOX_X[3] = { 7, 280, 547 };		// 캐논 / 미사일 / 멀티
+
 	if (!_selectPhase)
 	{
 		FINDIMG("메인씬")->render(getMemDC());
-		switch (_cursor[0])
-		{
-		case 0: FINDIMG("초기선택박스")->render(getMemDC(), 575, 186);	break;
-		case 1: FINDIMG("초기선택박스")->render(getMemDC(), 575, 275);	break;
-		case 2: FINDIMG("초기선택박스")->render(getMemDC(), 575, 364);	break;
-		}
+		FINDIMG("초기선택박스")->render(getMemDC(), 575, MAIN_BOX_Y[_cursor[0]]);
 	}
 	if (_manualPop)	FINDIMG("매뉴얼")->render(getMemDC());
 	if (_selectPhase)
 	{
 		FINDIMG("셀렉트씬")->render(getMemDC());
-		switch (_cursor[0])
-		{
-		case 0:FINDIMG("난이도선택박스")->render(getMemDC(), 8, 80);	break;
-		case 1:FINDIMG("난이도선택박스")->render(getMemDC(), 275, 80);	break;
-		case 2:FINDIMG("난이도선택박스")->render(getMemDC(), 535, 80);	break;
-		}
-		switch (_cursor[1])
-		{
-		case -1:break;
-		case 0:FINDIMG("탱크선택박스")->render(getMemDC(), 7, 336);	break;
-		case 1:FINDIMG("탱크선택박스")->render(getMemDC(), 280, 336);	break;
-		case 2:FINDIMG("탱크선택박스")->render(getMemDC(), 547, 336);	break;
-		}
+		FINDIMG("난이도선택박스")->render(getMemDC(), DIFFICULTY_BOX_X[_cursor[0]], 80);
+		if (_cursor[1] >= 0) FINDIMG("탱크선택박스")->render(getMemDC(), TANK_BOX_X[_cursor[1]], 336);
 	}
 }

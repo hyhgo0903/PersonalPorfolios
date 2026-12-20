@@ -3,26 +3,26 @@
 #include <vector>
 #include "playerBullet.h"
 #include "enemyBullet.h"
-#include "effect.h"		// 맞춘건데 너무 심심해서 터지는 이펙트 있는걸로다가 넣었습니다
 
 class playerManager;
 class enemyManager;
+class enemy;
 #define BULLETMAX 1000 // 이 이상이면 더이상 객체를 만들지 않음
 
 class bulletManager : public gameNode
 {
 private:
 	vector<enemyBullet*> _vEBullet;
-	vector<enemyBullet*>::iterator _viEBullet;
 	vector<playerBullet*> _vPBullet;
-	vector<playerBullet*>::iterator _viPBullet;
 
-	effect* _explosionEffect;
 	int _bulletScore;
 	float _wind;
 
 	playerManager*	_pm;
 	enemyManager*	_em;
+
+	void hitEnemy(playerBullet* bullet, enemy* target);		// 내 포탄이 적에게 맞았으면 데미지/이펙트/점수
+	bool chaseEnemy(playerBullet* bullet, enemy* target);	// 유도탄 : 가까우면 그 적 쪽으로 꺾는다
 
 public:
 	bulletManager() {};
@@ -47,8 +47,6 @@ public:
 	int getScore() { return _bulletScore; }
 	void setWind(float wind) { _wind = wind; }
 
-	vector<enemyBullet*> getVEBullet() { return _vEBullet; }
-	vector<enemyBullet*>::iterator getViEBullet() { return _viEBullet; }
-	vector<playerBullet*> getVPBullet() { return _vPBullet; }
-	vector<playerBullet*>::iterator getViPBullet() { return _viPBullet; }
+	const vector<enemyBullet*>& getVEBullet() const { return _vEBullet; }
+	const vector<playerBullet*>& getVPBullet() const { return _vPBullet; }
 };

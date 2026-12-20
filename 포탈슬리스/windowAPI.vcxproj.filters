@@ -102,6 +102,9 @@
     <ClInclude Include="interpolation.h">
       <Filter>2DGameFramework\Utils</Filter>
     </ClInclude>
+    <ClInclude Include="vectorUtil.h">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClInclude>
     <ClInclude Include="imageManager.h">
       <Filter>2DGameFramework\Manager</Filter>
     </ClInclude>
@@ -177,10 +180,7 @@
     <ClInclude Include="selectScene.h">
       <Filter>playGround\scenes</Filter>
     </ClInclude>
-    <ClInclude Include="victoryScene.h">
-      <Filter>playGround\scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="gameOverScene.h">
+    <ClInclude Include="resultScene.h">
       <Filter>playGround\scenes</Filter>
     </ClInclude>
   </ItemGroup>
@@ -239,10 +239,7 @@
     <ClCompile Include="itemManager.cpp">
       <Filter>playGround\item</Filter>
     </ClCompile>
-    <ClCompile Include="playerManager+stateRender.cpp">
-      <Filter>playGround\player</Filter>
-    </ClCompile>
-    <ClCompile Include="playerManager+animationUpdate.cpp">
+    <ClCompile Include="playerManager+animation.cpp">
       <Filter>playGround\player</Filter>
     </ClCompile>
     <ClCompile Include="UIManager.cpp">
@@ -302,14 +299,8 @@
     <ClCompile Include="selectScene.cpp">
       <Filter>playGround\scenes</Filter>
     </ClCompile>
-    <ClCompile Include="victoryScene.cpp">
+    <ClCompile Include="resultScene.cpp">
       <Filter>playGround\scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="gameOverScene.cpp">
-      <Filter>playGround\scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="groundEnemy+stateRender.cpp">
-      <Filter>playGround\enemy</Filter>
     </ClCompile>
     <ClCompile Include="playScene+interfaceRender.cpp">
       <Filter>playGround\scenes</Filter>

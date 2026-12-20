@@ -1,83 +1,62 @@
 #include "stdafx.h"
 #include "playScene.h"
 
-void playScene::interfaceRender()
+namespace
 {
-	CAMERAMANAGER->minimap(getMemDC(), 645, 5, 150, 100, false);
-
-	RECT temp;
-
-	// 미니맵 추가 아군관련
-	HBRUSH brush = CreateSolidBrush(RGB(0, 255, 0));
-	HBRUSH oldBrush = (HBRUSH)SelectObject(getMemDC(), brush);
-	HPEN pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0));
-	HPEN oldPen = (HPEN)SelectObject(getMemDC(), pen);
-	for (int i = 0; i < _bm->getVPBullet().size(); ++i)
+	// 미니맵 점을 칠할 색 : 만들 때 붓을 고르고, 범위를 벗어나면 원래대로 돌려놓는다
+	class minimapPaint
 	{
-		temp = _bm->getVPBullet()[i]->getRect();
-		CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	}
-	temp = _pm->getRect();
-	CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	SelectObject(getMemDC(), oldBrush);	DeleteObject(brush);
-	SelectObject(getMemDC(), oldPen);	DeleteObject(pen);
-
-	// 미니맵 추가 적군관련
-	brush = CreateSolidBrush(RGB(255, 0, 0));
-	oldBrush = (HBRUSH)SelectObject(getMemDC(), brush);
-	pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0));
-	oldPen = (HPEN)SelectObject(getMemDC(), pen);
-	for (int i = 0; i < _em->getVFEnemy().size(); ++i)
-	{
-		temp = _em->getVFEnemy()[i]->getRect();
-		if (_em->getVFEnemy()[i]->getID() == 2)
-		{ // 보스는 충돌크기가 작으니 이미지에 맞게 그려주는것
-			temp = RectMake(temp.left - 98, temp.top - 35, 220, 170);
+		HDC _dc;
+		HBRUSH _brush, _oldBrush;
+		HPEN _pen, _oldPen;
+	public:
+		minimapPaint(HDC dc, COLORREF color) : _dc(dc)
+		{
+			_brush = CreateSolidBrush(color);
+			_oldBrush = (HBRUSH)SelectObject(_dc, _brush);
+			_pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0)); // 테두리 없이
+			_oldPen = (HPEN)SelectObject(_dc, _pen);
 		}
-		CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	}
-	for (int i = 0; i < _em->getVGEnemy().size(); ++i)
-	{
-		temp = _em->getVGEnemy()[i]->getRect();
-		CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	}
-	for (int i = 0; i < _bm->getVEBullet().size(); ++i)
-	{
-		temp = _bm->getVEBullet()[i]->getRect();
-		CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	}
-	SelectObject(getMemDC(), oldBrush);	DeleteObject(brush);
-	SelectObject(getMemDC(), oldPen);	DeleteObject(pen);
-
-	//미니맵 추가 아이템관련
-	brush = CreateSolidBrush(RGB(255, 255, 0));
-	oldBrush = (HBRUSH)SelectObject(getMemDC(), brush);
-	pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0));
-	oldPen = (HPEN)SelectObject(getMemDC(), pen);
-	for (int i = 0; i < _im->getVDroppedItem().size(); ++i)
-	{
-		temp = _im->getVDroppedItem()[i]->getRect();
-		CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	}
-	temp = _im->getRect();
-	CAMERAMANAGER->minimapObject(getMemDC(), temp);
-	SelectObject(getMemDC(), oldBrush);	DeleteObject(brush);
-	SelectObject(getMemDC(), oldPen);	DeleteObject(pen);
-
-
-	LineMake(getMemDC(), GETCAM + 645, 5, GETCAM + 795, 5);
-	LineMake(getMemDC(), GETCAM + 645, 5, GETCAM + 645, 85); // 미니맵을 파고들길래 마지막으로 미니맵좌상단만 덧그려줌
-	// 가끔 캐릭터가 인터페이스 창 위에 있어서 덧그리기
-	FINDIMG("인터페이스덧그리기")->render(getMemDC(), GETCAM, 399);
-
-	// _scoreSum 계산은 update에서 (렌더는 틱보다 드물게 돌 수 있으므로 읽기만)
-	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +714, WINSIZEY - 100, _scoreSum / 100 % 10, 0);
-	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +738, WINSIZEY - 100, _scoreSum / 10 % 10, 0);
-	FINDIMG("숫자")->frameRender(getMemDC(), GETCAM +762, WINSIZEY - 100, _scoreSum % 10, 0);
-
-	if (CAMERAMANAGER->getCameraLock() == false && _idleTime > 600)
-	{
-		FINDIMG("고")->frameRender(getMemDC(), GETCAM + 740, 200, _goFrameX, 0);
-	}
+		~minimapPaint()
+		{
+			SelectObject(_dc, _oldBrush);	DeleteObject(_brush);
+			SelectObject(_dc, _oldPen);		DeleteObject(_pen);
+		}
+	};
 }
 
+void playScene::interfaceRender()
+{
+	HDC dc = getMemDC();
+	CAMERAMANAGER->minimap(dc, 645, 5, 150, 100, false);
+
+	{ // 미니맵 : 아군 (초록)
+		minimapPaint paint(dc, RGB(0, 255, 0));
+		for (playerBullet* b : _bm->getVPBullet()) CAMERAMANAGER->minimapObject(dc, b->getRect());
+		CAMERAMANAGER->minimapObject(dc, _pm->getRect());
+	}
+	{ // 미니맵 : 적군 (빨강)
+		minimapPaint paint(dc, RGB(255, 0, 0));
+		for (flyingEnemy* e : _em->getVFEnemy()) CAMERAMANAGER->minimapObject(dc, e->getMinimapRect());
+		for (groundEnemy* e : _em->getVGEnemy()) CAMERAMANAGER->minimapObject(dc, e->getRect());
+		for (enemyBullet* b : _bm->getVEBullet()) CAMERAMANAGER->minimapObject(dc, b->getRect());
+	}
+	{ // 미니맵 : 아이템과 보급 헬기 (노랑)
+		minimapPaint paint(dc, RGB(255, 255, 0));
+		for (droppedItem* item : _im->getVDroppedItem()) CAMERAMANAGER->minimapObject(dc, item->getRect());
+		CAMERAMANAGER->minimapObject(dc, _im->getRect());
+	}
+
+	LineMake(dc, GETCAM + 645, 5, GETCAM + 795, 5);
+	LineMake(dc, GETCAM + 645, 5, GETCAM + 645, 85); // 미니맵을 파고들길래 마지막으로 미니맵좌상단만 덧그려줌
+	// 가끔 캐릭터가 인터페이스 창 위에 있어서 덧그리기
+	FINDIMG("인터페이스덧그리기")->render(dc, GETCAM, 399);
+
+	// _scoreSum 계산은 update에서 (렌더는 틱보다 드물게 돌 수 있으므로 읽기만)
+	drawScore3(dc, GETCAM + 714, WINSIZEY - 100, _scoreSum);
+
+	if (CAMERAMANAGER->getCameraLock() == false && _idleTime > 600)
+	{ // 한동안 앞으로 안 가면 재촉
+		FINDIMG("고")->frameRender(dc, GETCAM + 740, 200, _goFrameX, 0);
+	}
+}

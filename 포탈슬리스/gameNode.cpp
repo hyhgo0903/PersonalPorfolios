@@ -1,6 +1,15 @@
 #include "stdafx.h"
 #include "gameNode.h"
 
+image* _backBuffer = IMAGEMANAGER->addImage("backBuffer", MAPSIZEX, MAPSIZEY);
+
+void drawScore3(HDC hdc, int x, int y, int score)
+{
+	FINDIMG("숫자")->frameRender(hdc, x, y, score / 100 % 10, 0);
+	FINDIMG("숫자")->frameRender(hdc, x + 24, y, score / 10 % 10, 0);
+	FINDIMG("숫자")->frameRender(hdc, x + 48, y, score % 10, 0);
+}
+
 
 gameNode::gameNode()
 {
@@ -22,11 +31,7 @@ HRESULT gameNode::init()
 
 HRESULT gameNode::init(int x)
 {
-	_hdc = GetDC(_hWnd);
-	_managerInit = false;
-
-
-	return S_OK;
+	return init(); // 데이터를 받는 씬(playScene)은 자기 init(int)로 덮어쓴다
 }
 
 HRESULT gameNode::init(bool managerInit)
@@ -84,34 +89,20 @@ void gameNode::render()
 
 LRESULT gameNode::MainProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lParam)
 {
-	
-	PAINTSTRUCT ps;
-	HDC			hdc;	//<-- 얘 진짜 중요함
-
+	// 키 입력은 keyManager가 GetAsyncKeyState로 읽는다 (ESC도 각 씬에서 처리)
 	switch (iMessage)
 	{
-		
-		case WM_MOUSEMOVE:
-		_ptMouse.x = static_cast<float>(LOWORD(lParam));
-		_ptMouse.y = static_cast<float>(HIWORD(lParam));
-
+	case WM_MOUSEMOVE:
+		_ptMouse.x = LOWORD(lParam);
+		_ptMouse.y = HIWORD(lParam);
 		break;
 
-
-		case WM_KEYDOWN:
-			switch (wParam)
-			{
-
-				// ESC는 이제 각 씬에서 처리한다 (게임 중 = 일시정지 메뉴, 타이틀 = 뒤로/종료)
-			}
+	case WM_EXITSIZEMOVE: // 창 드래그 동안 멈춰있던 시간은 버림
+		TIMEMANAGER->resetFrameTime();
 		break;
 
-		case WM_EXITSIZEMOVE: // 창 드래그 동안 멈춰있던 시간은 버림
-			TIMEMANAGER->resetFrameTime();
-		break;
-
-		case WM_DESTROY:
-			PostQuitMessage(0);
+	case WM_DESTROY:
+		PostQuitMessage(0);
 		break;
 	}
 

@@ -2,8 +2,7 @@
 #include "gameNode.h"
 #include "playScene.h"
 #include "selectScene.h"
-#include "gameOverScene.h"
-#include "victoryScene.h"
+#include "resultScene.h"
 
 class playGround : public gameNode
 {
@@ -20,6 +19,5 @@ public:
 	virtual void render();	//그리기 전용
 
 	void imageInit();
-	void saveRecord(); // 기록을 저장(현재점수, 최대점수 갱신)
 };
 

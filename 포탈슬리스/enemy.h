@@ -23,7 +23,7 @@ protected:
 	int _fireReady;		// 준비가 되면 파이어하고 이걸 하나씩 줄여줌
 
 public:
-	enemy() {};
+	enemy() : _hpBar(nullptr) {};
 	~enemy() {};
 
 	virtual HRESULT init();
@@ -31,7 +31,7 @@ public:
 	virtual void update();
 	virtual void render();
 
-	void commomInit();
+	void commonInit();
 	void commonUpdate();
 	void commonRender(const RECT& rc);
 	inline void dealDamage(float x) { _currentHP -= x; }
@@ -41,4 +41,3 @@ public:
 	inline int& getFireReady() { return _fireReady; }
 	inline int getID() { return _ID; }
 };
-

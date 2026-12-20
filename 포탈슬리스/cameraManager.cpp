@@ -78,7 +78,7 @@ void cameraManager::minimap(HDC hdc, int x, int y, int width, int height, bool s
 }
 
 // 기존의 미니맵에 오브젝트를 추가 minimapObject(hdc, RECT)
-int cameraManager::minimapObject(HDC hdc, RECT & rc)
+int cameraManager::minimapObject(HDC hdc, const RECT& rc)
 {
 	if (minimapHeight == 0 || minimapWidth == 0) return 0; // 틀이 안 만들어졌다면 연산안함
 	

@@ -31,10 +31,7 @@ public:
 	//키가 토글되면(?) 
 	bool isToggleKey(int key);
 
-	bitset<KEYMAX> getKeyUp() { return _keyUp; }
-	bitset<KEYMAX> getKeyDown() { return _keyDown; }
-
-	void setKeyDown(int key, bool state) { _keyDown.set(key, state); }
-	void setKeyUp(int key, bool state) { _keyUp.set(key, state); }
+	const bitset<KEYMAX>& getKeyUp() const { return _keyUp; }
+	const bitset<KEYMAX>& getKeyDown() const { return _keyDown; }
 };
 

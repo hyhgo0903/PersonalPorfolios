@@ -24,6 +24,7 @@
 #include "cameraManager.h"
 #include "utils.h"
 #include "txtData.h"
+#include "vectorUtil.h"
 
 using namespace std;
 using namespace TFIVE_UTIL;

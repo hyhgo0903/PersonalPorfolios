@@ -45,7 +45,7 @@ inline void RectangleMakeCenter(HDC hdc, int x, int y, int width, int height)
 	Rectangle(hdc, x - (width / 2), y - (height / 2), x + (width / 2), y + (height / 2));
 }
 
-inline void Rectangle(HDC hdc, RECT& rc)
+inline void Rectangle(HDC hdc, const RECT& rc)
 {
 	Rectangle(hdc, rc.left, rc.top, rc.right, rc.bottom);
 }
@@ -62,7 +62,7 @@ inline void EllipseMakeCenter(HDC hdc, int x, int y, int width, int height)
 }
 
 
-inline void Ellipse(HDC hdc, RECT& rc)
+inline void Ellipse(HDC hdc, const RECT& rc)
 {
 	Ellipse(hdc, rc.left, rc.top, rc.right, rc.bottom);
 }

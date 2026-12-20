@@ -17,8 +17,8 @@ HRESULT playGround::init()
 	TIMEMANAGER->resetFrameTime(); // ÀÌ¹ÌÁö ·Îµù¿¡ °É¸° ½Ã°£Àº °ÔÀÓ ½Ã°£À¸·Î Ä¡Áö ¾ÊÀ½	
 	SCENEMANAGER->addScene("¼¿·ºÆ®¾À", new selectScene);
 	SCENEMANAGER->addScene("ÇÃ·¹ÀÌ¾À", new playScene);
-	SCENEMANAGER->addScene("°ÔÀÓ¿À¹ö¾À", new gameOverScene);
-	SCENEMANAGER->addScene("½Â¸®¾À", new victoryScene);
+	SCENEMANAGER->addScene("°ÔÀÓ¿À¹ö¾À", new resultScene("°ÔÀÓ¿À¹ö¾À"));
+	SCENEMANAGER->addScene("½Â¸®¾À", new resultScene("½Â¸®¾À"));
 	SCENEMANAGER->changeScene("¼¿·ºÆ®¾À");
 	return S_OK;
 }

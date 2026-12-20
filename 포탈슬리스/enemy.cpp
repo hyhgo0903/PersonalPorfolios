@@ -8,6 +8,7 @@ HRESULT enemy::init()
 
 void enemy::release()
 {
+	SAFE_DELETE(_hpBar);
 }
 
 void enemy::update()
@@ -18,7 +19,7 @@ void enemy::render()
 {
 }
 
-void enemy::commomInit()
+void enemy::commonInit()
 {
 	_frameX = _frameCount = _fireReady = 0;
 	_duration = -100 + rand() % 200;
@@ -50,8 +51,5 @@ void enemy::commonRender(const RECT& rc)
 	_hpBar->update();
 	_hpBar->render();
 
-	RECT box = rc;
-	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), box);
-	
-
+	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), rc);
 }

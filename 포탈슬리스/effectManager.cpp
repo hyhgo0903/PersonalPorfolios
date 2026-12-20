@@ -20,116 +20,60 @@ HRESULT effectManager::init()
 
 void effectManager::release()
 {
-	iterTotalEffect vIter;
-	iterEffect mIter;
-
-	for (vIter = _vTotalEffects.begin(); vIter != _vTotalEffects.end(); ++vIter)
-	{
-		for (mIter = vIter->begin(); mIter != vIter->end();)
-		{
-			if (mIter->second.size() != 0)
-			{
-				// erase 후 ++ 하면 하나씩 건너뛰며 절반만 지워지므로 전부 지운 뒤 clear
-				for (effect* e : mIter->second)
-				{
-					e->release();
-					delete e;
-				}
-				mIter->second.clear();
-			}
-			else mIter++;
-		}
-	}
+	for (effectPool& pool : _pools) releaseAndDeleteAll(pool.effects);
+	_pools.clear();
 }
 
 void effectManager::update()
 {
-	iterTotalEffect vIter;
-	iterEffect mIter;
-
-	for (vIter = _vTotalEffects.begin(); vIter != _vTotalEffects.end(); ++vIter)
-	{
-		for (mIter = vIter->begin(); mIter != vIter->end(); ++mIter)
-		{
-			iterEffects vArrIter;
-			for (vArrIter = mIter->second.begin(); vArrIter != mIter->second.end(); ++vArrIter)
-			{
-				(*vArrIter)->update();
-			}
-		}
-	}
+	for (effectPool& pool : _pools)
+		for (effect* e : pool.effects) e->update();
 }
 
 void effectManager::render()
 {
-	iterTotalEffect vIter;
-	iterEffect mIter;
-
-	for (vIter = _vTotalEffects.begin(); vIter != _vTotalEffects.end(); ++vIter)
-	{
-		for (mIter = vIter->begin(); mIter != vIter->end(); ++mIter)
-		{
-			iterEffects vArrIter;
-			for (vArrIter = mIter->second.begin(); vArrIter != mIter->second.end(); ++vArrIter)
-			{
-				(*vArrIter)->render();
-			}
-		}
-	}
+	for (effectPool& pool : _pools)
+		for (effect* e : pool.effects) e->render();
 }
 
+effectManager::effectPool* effectManager::findPool(const string& effectName)
+{
+	for (effectPool& pool : _pools)
+	{
+		if (pool.name == effectName) return &pool;
+	}
+	return nullptr;
+}
 
 void effectManager::addEffect(string effectName, const char* imageName, int imageWidth, int imageHeight, int effectWidth, int effectHeight, int fps, float elapsedTime, int buffer)
 {
 	// 이미 등록된 이펙트면 무시 (플레이씬을 다시 시작할 때 중복 등록 방지)
-	for (auto& m : _vTotalEffects) if (m.find(effectName) != m.end()) return;
+	if (findPool(effectName)) return;
 
-	image* img;
-	arrEffects vEffectBuffer;
-	arrEffect mArrEffect;
+	image* img = IMAGEMANAGER->findImage(imageName);
+	if (!img) img = IMAGEMANAGER->addImage(imageName, imageName, imageWidth, imageHeight, true, RGB(255, 0, 255));
 
-	if (IMAGEMANAGER->findImage(imageName))
-	{
-		img = IMAGEMANAGER->findImage(imageName);
-	}
-	else
-	{
-		img = IMAGEMANAGER->addImage(imageName, imageName, imageWidth, imageHeight, true, RGB(255, 0, 255));
-	}
-
+	effectPool pool;
+	pool.name = effectName;
 	for (int i = 0; i < buffer; i++)
 	{
-		vEffectBuffer.push_back(new effect);
-		vEffectBuffer[i]->init(img, effectWidth, effectHeight, fps, elapsedTime);
+		effect* e = new effect;
+		e->init(img, effectWidth, effectHeight, fps, elapsedTime);
+		pool.effects.push_back(e);
 	}
-
-	mArrEffect.insert(pair<string, arrEffects>(effectName, vEffectBuffer));
-
-	_vTotalEffects.push_back(mArrEffect);
-
+	_pools.push_back(pool);
 }
 
 
-void effectManager::play(string effectName, int x, int y)
+void effectManager::play(const string& effectName, int x, int y)
 {
-	iterTotalEffect vIter;
-	iterEffect mIter;
+	effectPool* pool = findPool(effectName);
+	if (!pool) return;
 
-	for (vIter = _vTotalEffects.begin(); vIter != _vTotalEffects.end(); ++vIter)
+	for (effect* e : pool->effects)
 	{
-		for (mIter = vIter->begin(); mIter != vIter->end(); ++mIter)
-		{
-			if (!(mIter->first == effectName)) break;
-
-			iterEffects vArrIter;
-			for (vArrIter = mIter->second.begin(); vArrIter != mIter->second.end(); ++vArrIter)
-			{
-				if ((*vArrIter)->getIsRunning()) continue;
-
-				(*vArrIter)->startEffect(x, y);
-				return;
-			}
-
-		}
+		if (e->getIsRunning()) continue;
+		e->startEffect(x, y); // 쉬고 있는 첫 번째 것
+		return;
 	}
 }

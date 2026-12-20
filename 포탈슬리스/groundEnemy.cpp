@@ -1,32 +1,54 @@
 #include "stdafx.h"
 #include "groundEnemy.h"
 
+namespace
+{
+	// 지상 적 종류별 설정. [상태]는 IDLE, WALK, ATTACK / [방향]은 0 오른쪽, 1 왼쪽
+	// 시트는 윗줄이 오른쪽, 아랫줄이 왼쪽 그림이다
+	struct groundEnemySpec
+	{
+		const char* imageKey[3];
+		int frames[3];		// 상태별 프레임 수
+		int offX[3][2];		// 그림 위치 보정 [상태][방향]
+		int offY[3];		// 그림 위치 보정 [상태]
+		int fireFrame[2];	// 공격 모션 중 탄이 나가는 프레임 [방향]
+		int width, height;	// 충돌 크기
+		float hp;
+	};
+	const groundEnemySpec ENEMY_SPEC[] =
+	{
+		{ // 0 루돌프포로 : 직사
+			{ "적1대기", "적1이동", "적1공격" }, { 10, 12, 21 },
+			{ { 0, 0 }, { 0, 0 }, { -5, -49 } }, { -2, -3, 0 },
+			{ 12, 7 }, 37, 46, 100
+		},
+		{ // 1 산타에리 : 곡사 3발
+			{ "적2대기", "적2이동", "적2공격" }, { 4, 12, 9 },
+			{ { 0, 0 }, { -2, -5 }, { -3, -25 } }, { 0, -4, -3 },
+			{ 5, 4 }, 29, 38, 100
+		},
+	};
+}
+
 HRESULT groundEnemy::init(int ID, float x, float y)
 {
-	commomInit();
+	const groundEnemySpec& spec = ENEMY_SPEC[ID];
+	commonInit();
 	_arrived = _offGround = true;
 	_state = IDLE;
 	_ID = ID;		// 적의 종류
 	_x = x; _y = y; _destX = GETCAM + 100 + rand()%650;
 	_left = 1;
 	_ySpd = 0.f;
-	switch (_ID)
-	{ // 0은 루돌프포로 1은 산타에리
-	case 0: _currentHP = _maxHP = 100;	_width = 37; _height = 46; 	break;
-	case 1: _currentHP = _maxHP = 100;	_width = 29; _height = 38; 	break;
-	}
+	_currentHP = _maxHP = spec.hp;
+	_width = spec.width;	_height = spec.height;
+	for (int i = 0; i < 3; ++i) _image[i] = IMAGEMANAGER->findImage(spec.imageKey[i]);
 	_rc = RectMakeCenter(_x, _y, _width, _height);
 	_prevRc = _rc;
 	_hpBar = new progressBar;
 	_hpBar->init(_width+20, 10);
 
-
 	return S_OK;
-}
-
-void groundEnemy::release()
-{
-	SAFE_DELETE(_hpBar);
 }
 
 void groundEnemy::update()
@@ -50,20 +72,17 @@ void groundEnemy::render()
 void groundEnemy::pixelCollision()
 {
 	if (_alphaValue < 255) return;
-	_probeY = _rc.bottom;
-	for (int i = _probeY - 4; i < _probeY + 8; ++i)
+	const int probeY = _rc.bottom;
+	for (int i = probeY - 4; i < probeY + 8; ++i)
 	{
-		COLORREF color = GetPixel(FINDIMG("맵픽셀")->getMemDC(), _x, i);
-		int r = GetRValue(color); int g = GetGValue(color); int b = GetBValue(color);
-
-		if (!(r == 255 && g == 0 && b == 255) && _y > 0) // 착지한 상태면
+		if (getMapPixel(_x, i) != PIXEL_EMPTY && _y > 0) // 착지한 상태면
 		{	//Y축은 해당 픽셀값에서 높이만큼 뺀다
 			_offGround = false;
 			_ySpd = 0;
 			_y = i - _height / 2;
 			break;
 		}
-		if (_probeY + 7 == i) // 끝까지 갔는데 안착지한거
+		if (probeY + 7 == i) // 끝까지 갔는데 안착지한거
 		{
 			_ySpd -= GRAVITY;
 		}
@@ -81,114 +100,43 @@ void groundEnemy::frameXUpdate()
 		if (_left <1) ++_frameX;
 		else --_frameX;
 	}
-	if (_ID == 0 && _left < 1) // 0이고 오른쪽 -> 프레임이 올라간다 0으로 초기화
+	const int frames = ENEMY_SPEC[_ID].frames[_state];
+	if (_left < 1) // 오른쪽 -> 프레임이 올라간다. 끝을 넘으면 처음으로 (공격은 한 번 하고 대기로)
 	{
-		switch (_state)
+		if (_frameX >= frames)
 		{
-		case IDLE: if (_frameX > 9) _frameX = 0;	break; // 프레임10개
-		case WALK: if (_frameX > 11) _frameX = 0;	break;
-		case ATTACK:
-			if (_frameX > 20)
-			{
-				_state = IDLE;
-				stateChange();
-			}
-			break;
+			if (_state == ATTACK) { _state = IDLE; stateChange(); }
+			else _frameX = 0;
 		}
 	}
-	else if (_ID == 1 && _left < 1) // 1이고 오른쪽 -> 프레임이 올라간다 0으로 초기화
+	else if (_frameX < 0) // 왼쪽 -> 프레임이 내려간다. 처음을 넘으면 끝으로
 	{
-		switch (_state)
-		{
-		case IDLE:if (_frameX > 3) _frameX = 0;	break; // 프레임10개
-		case WALK: if (_frameX > 11) _frameX = 0;	break;
-		case ATTACK:
-			if (_frameX > 8)
-			{
-				_state = IDLE;
-				stateChange();
-			}
-			break;
-		}
-	}
-	else if (_ID == 0 && _left > 0 && _frameX < 0) // 0이고 왼쪽 ->프레임이 내려간다 알맞게 초기화
-	{
-		switch (_state)
-		{
-		case IDLE: _frameX = 9;		break;
-		case WALK:_frameX = 11;		break;
-		case ATTACK:_state = IDLE; stateChange();	break;
-		}
-	}
-	else if (_ID == 1 && _left > 0 && _frameX < 0)
-	{
-		switch (_state)
-		{
-		case IDLE: _frameX = 3;		break;
-		case WALK:_frameX = 11;		break;
-		case ATTACK:_state = IDLE; stateChange();	break;
-		}
+		if (_state == ATTACK) { _state = IDLE; stateChange(); }
+		else _frameX = frames - 1;
 	}
 }
 
 // 상태 바뀔때마다 소환할 것. 상태 바꿀때 초기 프레임 맞춰주는 함수
 void groundEnemy::stateChange()
 {
-	if (_left < 1)
-	{
-		_frameX = 0;
-		return;
-	}
-	switch (_ID)
-	{
-	case 0:
-		switch (_state)
-		{		
-		case IDLE:			_frameX = 9;	break;
-		case WALK:		_frameX = 11;	break;
-		case ATTACK:			_frameX = 20;	break;
-		}
-		break;
-	case 1:
-		switch (_state)
-		{
-		case IDLE:		_frameX = 3;	break;
-		case WALK:		_frameX = 11;	break;
-		case ATTACK:	_frameX = 8;	break;
-		}
-		break;
-	}
+	_frameX = (_left < 1) ? 0 : ENEMY_SPEC[_ID].frames[_state] - 1;
 }
 
+void groundEnemy::stateRender(const RECT& rc)
+{
+	const groundEnemySpec& spec = ENEMY_SPEC[_ID];
+	const int dir = (_left > 0) ? 1 : 0;
+	_image[_state]->alphaFrameRender(getMemDC(), rc.left + spec.offX[_state][dir], rc.top + spec.offY[_state],
+		_frameX, dir, _alphaValue);
+}
 
 void groundEnemy::fireReady() // 공격자세의 특정프레임에 도달했을때에 준비가 됨
 {
-	switch (_ID)
+	const int dir = (_left > 0) ? 1 : 0;
+	if (_duration > 10 && _state == ATTACK && _frameX == ENEMY_SPEC[_ID].fireFrame[dir])
 	{
-	case 0:
-		if (_duration > 10 && _state == ATTACK && _left < 1 && _frameX == 12)
-		{
-			_duration = 0;
-			++_fireReady;
-		}
-		if (_duration > 10 && _state == ATTACK && _left > 0 && _frameX == 7)
-		{
-			_duration = 0;
-			++_fireReady;
-		}
-		break;
-	case 1:
-		if (_duration > 10 && _state == ATTACK && _left<1 && _frameX == 5)
-		{
-			_duration = 0;
-			++_fireReady;
-		}
-		if (_duration > 10 && _state == ATTACK && _left > 0 && _frameX == 4)
-		{
-			_duration = 0;
-			++_fireReady;
-		}
-		break;
+		_duration = 0;
+		++_fireReady;
 	}
 }
 
@@ -205,7 +153,7 @@ void groundEnemy::groundMove()
 
 	if (_duration < 200 && _state != ATTACK &&
 		(_destX - _x >= 10 || _destX - _x <= -10))
-	{
+	{ // 목적지로 걸어간다
 		if (_destX < _x) _left = 1;
 		else _left = 0;
 		if (_state != WALK)
@@ -218,7 +166,7 @@ void groundEnemy::groundMove()
 	}
 	if (_duration < 200 && _state != ATTACK &&
 		(_destX - _x < 10 && _destX - _x > -10))
-	{
+	{ // 도착했으면 플레이어를 보고 대기
 		if (_playerX < _x) _left = 1;
 		else _left = 0;
 		if (_state != IDLE)
@@ -228,7 +176,7 @@ void groundEnemy::groundMove()
 		}
 	}
 	if (_duration >= 200)
-	{
+	{ // 때가 되면 공격하고 다음 목적지를 정한다
 		if (_playerX < _x) _left = 1;
 		else _left = 0;
 		if (_state != ATTACK)
