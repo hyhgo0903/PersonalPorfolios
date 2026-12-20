@@ -32,11 +32,11 @@ void progressBar::render()
 {
 	if (!_needToBeResized) // 크기 조정할 필요가 없다면 원래 그리던 것처럼 그립니다.
 	{
-		IMAGEMANAGER->render("backBar", getMemDC(),
+		_progressBarBack->render(getMemDC(),
 			_rcProgress.left, _rcProgress.top, 0, 0,
 			_width, _height);
 
-		IMAGEMANAGER->render("frontBar", getMemDC(),
+		_progressBarFront->render(getMemDC(),
 			_rcProgress.left, _rcProgress.top, 0, 0,
 			_currentHPWidth, _height);
 	}
@@ -45,10 +45,10 @@ void progressBar::render()
 	// 사이즈 변경도 지원되는 TransparentBlt으로 렌더링합니다.
 	// 잡소리 : 애초에 그냥 저걸로 하면 되지않나 생각도 했는데
 	// 기능이 많다 -> 느리다고 하신게 마음에 걸려서그만..
-		IMAGEMANAGER->resizedRender("backBar", getMemDC(),
+		_progressBarBack->resizedRender(getMemDC(),
 			_rcProgress.left, _rcProgress.top, _width, _height);
 
-		IMAGEMANAGER->resizedRender("frontBar", getMemDC(),
+		_progressBarFront->resizedRender(getMemDC(),
 			_rcProgress.left, _rcProgress.top, _currentHPWidth, _height);
 	}
 }

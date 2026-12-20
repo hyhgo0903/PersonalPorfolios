@@ -109,7 +109,7 @@ image * imageManager::addFrameImage(string strKey, const char * fileName, int wi
 	return img;
 }
 
-image* imageManager::findImage(string strKey)
+image* imageManager::findImage(const string& strKey)
 {
 	mapImageIter key = _mImageList.find(strKey);
 
@@ -131,6 +131,7 @@ BOOL imageManager::deleteImage(string strKey)
 		key->second->release();
 		SAFE_DELETE(key->second);
 		_mImageList.erase(key);
+		++_generation;
 
 		return true;
 	}
@@ -154,6 +155,7 @@ BOOL imageManager::deleteAll()
 	}
 
 	_mImageList.clear();
+	++_generation;
 
 	return 0;
 }

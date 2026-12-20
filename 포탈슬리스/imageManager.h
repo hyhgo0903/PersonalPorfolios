@@ -11,6 +11,7 @@ private:
 
 private:
 	mapImageList _mImageList;
+	unsigned int _generation = 0;	// 이미지가 지워질 때마다 증가 -> FINDIMG 캐시 무효화
 
 public:
 	imageManager();
@@ -30,7 +31,8 @@ public:
 		BOOL trans, COLORREF transColor);
 
 
-	image* findImage(string strKey);
+	image* findImage(const string& strKey);
+	unsigned int getGeneration() const { return _generation; }
 
 	BOOL deleteImage(string strKey);
 
