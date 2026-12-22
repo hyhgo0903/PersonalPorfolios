@@ -1,22 +1,22 @@
 #pragma once
 #include "gameNode.h"
 
-#define ITEMDURMAX 800 // ÃÖ´ë Áö¼Ó½Ã°£
+#define ITEMDURMAX 800 // ìµœëŒ€ ì§€ì†ì‹œê°„
 
 class droppedItem : public gameNode
 {
-private: //»ó¼ÓÇÒ°Å¸é protected·Î
-	bool _stateType; // »óÅÂÅÛÀÎÁö?
-	bool _landed;	// Âø·úÇß´ÂÁö?
-	int _frameX;	// »óÀÚ¸é ÇÁ·¹ÀÓµ¹À½
-	int _itemType;	// »óÅÂÅÛ : 0 Ä³³í, 1 ¹Ì»çÀÏ, 2 ¸ÖÆ¼ / ¾ÆÀÌÅÛ »óÀÚ : -1
+private: //ìƒì†í• ê±°ë©´ protectedë¡œ
+	bool _stateType; // ìƒíƒœí…œì¸ì§€?
+	bool _landed;	// ì°©ë¥™í–ˆëŠ”ì§€?
+	int _frameX;	// ìƒìë©´ í”„ë ˆì„ëŒìŒ
+	int _itemType;	// ìƒíƒœí…œ : 0 ìºë…¼, 1 ë¯¸ì‚¬ì¼, 2 ë©€í‹° / ì•„ì´í…œ ìƒì : -1
 	bool _disappear;
 	RECT _rc;
-	RECT _prevRc; // Á÷Àü Æ½ÀÇ _rc (·»´õ º¸°£¿ë)
-	float _x, _y, _xSpd, _ySpd; // x,yÁßÁ¡°ú ¼Óµµ
+	RECT _prevRc; // ì§ì „ í‹±ì˜ _rc (ë Œë” ë³´ê°„ìš©)
+	float _x, _y, _xSpd, _ySpd; // x,yì¤‘ì ê³¼ ì†ë„
 	int _width, _height;
-	int _durCount; // Áö¼Ó½Ã°£ (Áö³ª¸é Èå·ÁÁö°í »ç¶óÁü) »óÀÚ¸é ÇÁ·¹ÀÓÄ«¿îÆ®¿ëÀ¸·Îµµ È°¿ë
-	int _alphaValue; // Èå·ÁÁø´Ù¾Ñ
+	int _durCount; // ì§€ì†ì‹œê°„ (ì§€ë‚˜ë©´ íë ¤ì§€ê³  ì‚¬ë¼ì§) ìƒìë©´ í”„ë ˆì„ì¹´ìš´íŠ¸ìš©ìœ¼ë¡œë„ í™œìš©
+	int _alphaValue; // íë ¤ì§„ë‹¤ì•—
 
 public:
 	droppedItem();
@@ -29,9 +29,9 @@ public:
 
 	void move();
 
-	//È£ÀÕ!
-	inline const RECT& getRect() const { return _rc; } // ÇÃ·¹ÀÌ¾î¿Í Ãæµ¹(?)¿ë
-	bool& getDisappear() { return _disappear; } // »ç¶óÁú°Å¸é »ç¶óÁø´Ù°í ¾Ë·ÁÁÜ
-	float& getXSpd() {	return _xSpd;} // ¹Ù¶÷¿¡ µû¶ó ¹Ù²ãÁÙ °ª
+	//í˜¸ì‡!
+	inline const RECT& getRect() const { return _rc; } // í”Œë ˆì´ì–´ì™€ ì¶©ëŒ(?)ìš©
+	bool& getDisappear() { return _disappear; } // ì‚¬ë¼ì§ˆê±°ë©´ ì‚¬ë¼ì§„ë‹¤ê³  ì•Œë ¤ì¤Œ
+	float& getXSpd() {	return _xSpd;} // ë°”ëŒì— ë”°ë¼ ë°”ê¿”ì¤„ ê°’
 	int getItemType() { return _itemType; }
 };

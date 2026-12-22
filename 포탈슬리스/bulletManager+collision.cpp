@@ -5,20 +5,20 @@
 
 void bulletManager::hitEnemy(playerBullet* bullet, enemy* target)
 {
-	if (target->getAlpha() < 255) return; // »ç¶óÁö´Â ÁßÀÎ°Ç ¾È¶§¸°´Ù
+	if (target->getAlpha() < 255) return; // ì‚¬ë¼ì§€ëŠ” ì¤‘ì¸ê±´ ì•ˆë•Œë¦°ë‹¤
 	RECT temp;
-	// duration 0 ÀÌ»ó Á¶°ÇÀº À½¼öÀÏ¶© ¾È ¸Âµµ·Ï ÇÏ±â À§ÇØ¼­(4¹ßÅº ÀÚÃ¼ ÄðÅ¸ÀÓ)
+	// duration 0 ì´ìƒ ì¡°ê±´ì€ ìŒìˆ˜ì¼ë• ì•ˆ ë§žë„ë¡ í•˜ê¸° ìœ„í•´ì„œ(4ë°œíƒ„ ìžì²´ ì¿¨íƒ€ìž„)
 	if (!IntersectRect(&temp, &target->getRect(), &bullet->getRect()) || bullet->getDuration() < 0) return;
 
-	--bullet->getHits();			// 0ÀÌµÇ¸é isfire°¡ ²¨Áö°Ô µÅ ÀÖÀ½
-	bullet->getDuration() = -3;		// (4¹ßÅº) ÅÍÁøÈÄ ÀÚÃ¼ ÄðÀ» ºÎ¿©(0.05ÃÊ°£ ¾ÈÅÍÁü)
+	--bullet->getHits();			// 0ì´ë˜ë©´ isfireê°€ êº¼ì§€ê²Œ ë¼ ìžˆìŒ
+	bullet->getDuration() = -3;		// (4ë°œíƒ„) í„°ì§„í›„ ìžì²´ ì¿¨ì„ ë¶€ì—¬(0.05ì´ˆê°„ ì•ˆí„°ì§)
 	target->dealDamage(bullet->getDamage());
-	EFFECTMANAGER->play("explosion", temp.left, temp.top - 31); // ÀÓÆÑÆ®ÀÖ´Â ÀÌÆåÆ®
+	EFFECTMANAGER->play("explosion", temp.left, temp.top - 31); // ìž„íŒ©íŠ¸ìžˆëŠ” ì´íŽ™íŠ¸
 	++_bulletScore;
 }
 
 void bulletManager::pBulletCollision()
-{ // ³» Æ÷ÅºÀÌ Àû(Æ÷¹®µ¹¸²)¿¡°Ô ¸Â¾Ò´Ù : ºñÇà -> Áö»ó ¼ø¼­·Î °Ë»ç
+{ // ë‚´ í¬íƒ„ì´ ì (í¬ë¬¸ëŒë¦¼)ì—ê²Œ ë§žì•˜ë‹¤ : ë¹„í–‰ -> ì§€ìƒ ìˆœì„œë¡œ ê²€ì‚¬
 	for (playerBullet* bullet : _vPBullet)
 	{
 		for (flyingEnemy* e : _em->getVFEnemy()) hitEnemy(bullet, e);
@@ -27,37 +27,37 @@ void bulletManager::pBulletCollision()
 }
 
 void bulletManager::eBulletCollision()
-{ // ÀûÆ÷Åº¿¡ ¸Â¾Ò´Ù
+{ // ì í¬íƒ„ì— ë§žì•˜ë‹¤
 	RECT temp;
 	for (enemyBullet* bullet : _vEBullet)
 	{
 		if (!IntersectRect(&temp, &_pm->getRect(), &bullet->getRect())) continue;
 
 		bullet->getIsFire() = false;
-		if (!_pm->getIsInvincible()) // ¹«Àû»óÅÂ¿´À¸¸é µ¥¹ÌÁö ¹«½ÃÇÏ°í ÆÄÀÌ¾î¸¸ ²¨ÁÝ´Ï´Ù
+		if (!_pm->getIsInvincible()) // ë¬´ì ìƒíƒœì˜€ìœ¼ë©´ ë°ë¯¸ì§€ ë¬´ì‹œí•˜ê³  íŒŒì´ì–´ë§Œ êº¼ì¤ë‹ˆë‹¤
 		{
 			_pm->dealDamage(bullet->getDamage());
 			EFFECTMANAGER->play("explosion", temp.left, temp.top - 31);
 			_pm->setIsBlink();
 		}
-		break; // ÇÃ·¹ÀÌ¾î´Â ÇÑ¹ø¿¡ ÇÏ³ª¾¿¸¸ ¸Â´Â´Ù
+		break; // í”Œë ˆì´ì–´ëŠ” í•œë²ˆì— í•˜ë‚˜ì”©ë§Œ ë§žëŠ”ë‹¤
 	}
 }
 
 bool bulletManager::chaseEnemy(playerBullet* bullet, enemy* target)
 {
-	if (target->getAlpha() < 255) return false; // »ç¶óÁö´Â ÁßÀÎ°Ç(Á×´Â ¾Ö´Ï¸ÞÀÌ¼Ç Áß) ¾ÈÂÑ´Â´Ù
+	if (target->getAlpha() < 255) return false; // ì‚¬ë¼ì§€ëŠ” ì¤‘ì¸ê±´(ì£½ëŠ” ì• ë‹ˆë©”ì´ì…˜ ì¤‘) ì•ˆì«“ëŠ”ë‹¤
 	const RECT& rc1 = bullet->getRect();
 	const RECT& rc2 = target->getRect();
 	const int x1 = (rc1.left + rc1.right) / 2, y1 = (rc1.top + rc1.bottom) / 2;
 	const int x2 = (rc2.left + rc2.right) / 2, y2 = (rc2.top + rc2.bottom) / 2;
-	if (getDistance(x1, y1, x2, y2) >= 120) return false; // 120 °Å¸® ¾È¿¡ ÀÖ¾î¾ß ÂÑ´Â´Ù
+	if (getDistance(x1, y1, x2, y2) >= 120) return false; // 120 ê±°ë¦¬ ì•ˆì— ìžˆì–´ì•¼ ì«“ëŠ”ë‹¤
 
 	const float angle = getAngle(x1, y1, x2, y2);
-	bullet->getChase() = true; // ÃßÀûÁßÀÓÀ» ÄÑÁÜ
+	bullet->getChase() = true; // ì¶”ì ì¤‘ìž„ì„ ì¼œì¤Œ
 	bullet->setXSpd(8 * cosf(angle));
 	bullet->setYSpd(8 * -sinf(angle));
-	bullet->setTargetRc(rc2);	// ÂÑ´Â ´ë»ó¿¡ Á¶ÁØ Ç¥½Ã
+	bullet->setTargetRc(rc2);	// ì«“ëŠ” ëŒ€ìƒì— ì¡°ì¤€ í‘œì‹œ
 	return true;
 }
 
@@ -65,9 +65,9 @@ void bulletManager::guidedMissile()
 {
 	for (playerBullet* bullet : _vPBullet)
 	{
-		// À¯µµÅº Á¾·ù(¹ÌÅÊÆ¯¼ö 3, ½´ÅÊÆ¯¼ö 7)°¡ ¾Æ´Ï°Å³ª ¸· ½ð ÂüÀÌ¸é ÆÐ½º
+		// ìœ ë„íƒ„ ì¢…ë¥˜(ë¯¸íƒ±íŠ¹ìˆ˜ 3, ìŠˆíƒ±íŠ¹ìˆ˜ 7)ê°€ ì•„ë‹ˆê±°ë‚˜ ë§‰ ìœ ì°¸ì´ë©´ íŒ¨ìŠ¤
 		if ((bullet->getID() != 3 && bullet->getID() != 7) || bullet->getDuration() < 10) continue;
-		bullet->getChase() = false; // ¾Æ¹«µµ ¸ø Ã£À¸¸é false·Î ³²´Â´Ù
+		bullet->getChase() = false; // ì•„ë¬´ë„ ëª» ì°¾ìœ¼ë©´ falseë¡œ ë‚¨ëŠ”ë‹¤
 
 		bool found = false;
 		for (flyingEnemy* e : _em->getVFEnemy())

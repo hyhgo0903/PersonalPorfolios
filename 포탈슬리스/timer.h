@@ -2,12 +2,12 @@
 class timer
 {
 private:
-	float _timeScale;			//ÃÑ °æ°ú½Ã°£
-	float _timeElapsed;			//Tick (¹Ğ¸®¼¼ÄÁ)
+	float _timeScale;			//ì´ ê²½ê³¼ì‹œê°„
+	float _timeElapsed;			//Tick (ë°€ë¦¬ì„¸ì»¨)
 
-	__int64 _curTime;			//ÇöÀç ½Ã°£
-	__int64 _lastTime;			//¸¶Áö¸· ½Ã°£
-	__int64 _periodFrequency;	//ºóµµ ¼ö
+	__int64 _curTime;			//í˜„ì¬ ì‹œê°„
+	__int64 _lastTime;			//ë§ˆì§€ë§‰ ì‹œê°„
+	__int64 _periodFrequency;	//ë¹ˆë„ ìˆ˜
 
 	unsigned long _frameRate;
 	unsigned long _FPSFrameCount;
@@ -20,7 +20,7 @@ public:
 
 	HRESULT init();
 	void tick(float lockFPS = 0.0f);
-	void resetLastTime() { QueryPerformanceCounter((LARGE_INTEGER*)&_lastTime); } // ¸ØÃçÀÖ´ø ½Ã°£À» ¹ö¸²
+	void resetLastTime() { QueryPerformanceCounter((LARGE_INTEGER*)&_lastTime); } // ë©ˆì¶°ìˆë˜ ì‹œê°„ì„ ë²„ë¦¼
 	unsigned long getFrameRate(char* str = NULL) const;
 
 	inline float getElapsedTime() const { return _timeElapsed; }

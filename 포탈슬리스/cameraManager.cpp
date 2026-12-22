@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "cameraManager.h"
 
-// °³ÀÎÀûÀ¸·Î ¸¸µé¾îµÎ¾ú´ø Ä«¸Ş¶ó ¸Å´ÏÀú¿¡¼­
-// yÃà ½ºÅ©·Ñ ±â´ÉÀ» »« »óÅÂ·Î °¡Á®¿È
+// ê°œì¸ì ìœ¼ë¡œ ë§Œë“¤ì–´ë‘ì—ˆë˜ ì¹´ë©”ë¼ ë§¤ë‹ˆì €ì—ì„œ
+// yì¶• ìŠ¤í¬ë¡¤ ê¸°ëŠ¥ì„ ëº€ ìƒíƒœë¡œ ê°€ì ¸ì˜´
 
 
 cameraManager::cameraManager()
@@ -28,16 +28,16 @@ void cameraManager::release()
 {
 }
 
-// Ä«¸Ş¶ó x(Á¢±ÙÀÚ)
+// ì¹´ë©”ë¼ x(ì ‘ê·¼ì)
 long cameraManager::getCameraX(){return isRendering ? renderLocation.x : cameraLocation.x;}
 
-// Ä«¸Ş¶ó y(Á¢±ÙÀÚ)
+// ì¹´ë©”ë¼ y(ì ‘ê·¼ì)
 long cameraManager::getCameraY(){return isRendering ? renderLocation.y : cameraLocation.y;}
 
-// (ÇÊ¿ä½Ã ¾µ °Í) Ä«¸Ş¶ó x¸¦ ¹Ù²ãÁÜ(¼³Á¤ÀÚ)
-// ¾À ÀüÈ¯ µî ¼ø°£ÀÌµ¿ÀÌ¹Ç·Î Á÷Àü À§Ä¡µµ °°ÀÌ ¸ÂÃç¼­ º¸°£µÇÁö ¾Ê°Ô ÇÑ´Ù
+// (í•„ìš”ì‹œ ì“¸ ê²ƒ) ì¹´ë©”ë¼ xë¥¼ ë°”ê¿”ì¤Œ(ì„¤ì •ì)
+// ì”¬ ì „í™˜ ë“± ìˆœê°„ì´ë™ì´ë¯€ë¡œ ì§ì „ ìœ„ì¹˜ë„ ê°™ì´ ë§ì¶°ì„œ ë³´ê°„ë˜ì§€ ì•Šê²Œ í•œë‹¤
 void cameraManager::setCameraX(long x) { cameraLocation.x = prevLocation.x = x; }
-// (ÇÊ¿ä½Ã ¾µ °Í) Ä«¸Ş¶ó y¸¦ ¹Ù²ãÁÜ(¼³Á¤ÀÚ)
+// (í•„ìš”ì‹œ ì“¸ ê²ƒ) ì¹´ë©”ë¼ yë¥¼ ë°”ê¿”ì¤Œ(ì„¤ì •ì)
 void cameraManager::setCameraY(long y) { cameraLocation.y = prevLocation.y = y; }
 
 void cameraManager::beginRender(float alpha)
@@ -47,25 +47,25 @@ void cameraManager::beginRender(float alpha)
 	isRendering = true;
 }
 
-// focusOnRect(RECT, xÈ­¸éÀÇ nºĞÀÇ1 ÁöÁ¡±îÁö ¿Í¾ß ½ºÅ©·ÑÇÒÁö, yÈ­¸éÀÇ nºĞÀÇ1 ÁöÁ¡±îÁö ¿Í¾ß ½ºÅ©·ÑÇÒÁö)
+// focusOnRect(RECT, xí™”ë©´ì˜ në¶„ì˜1 ì§€ì ê¹Œì§€ ì™€ì•¼ ìŠ¤í¬ë¡¤í• ì§€, yí™”ë©´ì˜ në¶„ì˜1 ì§€ì ê¹Œì§€ ì™€ì•¼ ìŠ¤í¬ë¡¤í• ì§€)
 void cameraManager::focusOnRect(RECT & rc, int x)
 {
-	if (x < 2) x = 2; // ÀûÀıÇÏÁö ¾ÊÀº °ª ³Ö¾úÀ¸¸é ¾Ë¾Æ¼­ 2·Î ¹Ù²ãÁÜ
-	// rcÀÇ xÁßÁ¡ÀÌ Ä«¸Ş¶ó+(x-1)*À©»çÀÌÁî/xº¸´Ù Å«°æ¿ì ¿À¸¥ÂÊÀ¸·Î Ä«¸Ş¶ó ÀÌµ¿
+	if (x < 2) x = 2; // ì ì ˆí•˜ì§€ ì•Šì€ ê°’ ë„£ì—ˆìœ¼ë©´ ì•Œì•„ì„œ 2ë¡œ ë°”ê¿”ì¤Œ
+	// rcì˜ xì¤‘ì ì´ ì¹´ë©”ë¼+(x-1)*ìœˆì‚¬ì´ì¦ˆ/xë³´ë‹¤ í°ê²½ìš° ì˜¤ë¥¸ìª½ìœ¼ë¡œ ì¹´ë©”ë¼ ì´ë™
 	if ((rc.left + rc.right) / 2 >= cameraLocation.x + WINSIZEX - WINSIZEX / x && !cameraLock)
 	{
 		if ((rc.left + rc.right) / 2 - (cameraLocation.x + WINSIZEX - WINSIZEX / x) <10) cameraLocation.x = (rc.left + rc.right) / 2 - WINSIZEX + WINSIZEX / x;
-		// °¡±îÀÌ ÀÖ´Â°Å¸é µü ºÙ¿©ÁÜ
-		else cameraLocation.x += 10; // ¸Ö¸® ¶³¾îÁø°Å¸é ½º¹«½ºÇÏ°Ô ÀÌµ¿
+		// ê°€ê¹Œì´ ìˆëŠ”ê±°ë©´ ë”± ë¶™ì—¬ì¤Œ
+		else cameraLocation.x += 10; // ë©€ë¦¬ ë–¨ì–´ì§„ê±°ë©´ ìŠ¤ë¬´ìŠ¤í•˜ê²Œ ì´ë™
 	}
 	if (cameraLocation.x < rangeX1) cameraLocation.x = rangeX1;
 	if (cameraLocation.y < rangeY1) cameraLocation.y = rangeY1;
 	if (cameraLocation.x > rangeX2 - WINSIZEX) cameraLocation.x = rangeX2 - WINSIZEX;
-	if (cameraLocation.y > rangeY2 - WINSIZEY) cameraLocation.y = rangeY2 - WINSIZEY; // ¿¹¿ÜÃ³¸®
+	if (cameraLocation.y > rangeY2 - WINSIZEY) cameraLocation.y = rangeY2 - WINSIZEY; // ì˜ˆì™¸ì²˜ë¦¬
 }
 
 
-// ¹Ì´Ï¸Ê Æ²À» ±×¸®´Â ÇÔ¼ö minimap(hdc, »ı¼ºÇÒ xÁÂÇ¥, yÁÂÇ¥, Æø, ³ôÀÌ)
+// ë¯¸ë‹ˆë§µ í‹€ì„ ê·¸ë¦¬ëŠ” í•¨ìˆ˜ minimap(hdc, ìƒì„±í•  xì¢Œí‘œ, yì¢Œí‘œ, í­, ë†’ì´)
 void cameraManager::minimap(HDC hdc, int x, int y, int width, int height, bool standardMap)
 {
 	minimapX = getCameraX() + x;
@@ -77,15 +77,15 @@ void cameraManager::minimap(HDC hdc, int x, int y, int width, int height, bool s
 	minimapBaseOnTotalMap = standardMap;
 }
 
-// ±âÁ¸ÀÇ ¹Ì´Ï¸Ê¿¡ ¿ÀºêÁ§Æ®¸¦ Ãß°¡ minimapObject(hdc, RECT)
+// ê¸°ì¡´ì˜ ë¯¸ë‹ˆë§µì— ì˜¤ë¸Œì íŠ¸ë¥¼ ì¶”ê°€ minimapObject(hdc, RECT)
 int cameraManager::minimapObject(HDC hdc, const RECT& rc)
 {
-	if (minimapHeight == 0 || minimapWidth == 0) return 0; // Æ²ÀÌ ¾È ¸¸µé¾îÁ³´Ù¸é ¿¬»ê¾ÈÇÔ
+	if (minimapHeight == 0 || minimapWidth == 0) return 0; // í‹€ì´ ì•ˆ ë§Œë“¤ì–´ì¡Œë‹¤ë©´ ì—°ì‚°ì•ˆí•¨
 	
-	const long camX = getCameraX(), camY = getCameraY(); // ·»´õ Áß¿¡´Â º¸°£µÈ À§Ä¡
+	const long camX = getCameraX(), camY = getCameraY(); // ë Œë” ì¤‘ì—ëŠ” ë³´ê°„ëœ ìœ„ì¹˜
 	if (rc.left < camX || rc.right > camX + WINSIZEX ||
-		rc.top < camY || rc.bottom > camY + WINSIZEY) return 0; // ¸Ê¹Û ¹ş¾î³ª¸é ¾È ±×·ÁÁÜ
-	//º¸ÀÌ´Â ¸Ê ¹ÛÀÌ¹Ç·Î ¿¬»ê ¾ÈÇÔ
+		rc.top < camY || rc.bottom > camY + WINSIZEY) return 0; // ë§µë°– ë²—ì–´ë‚˜ë©´ ì•ˆ ê·¸ë ¤ì¤Œ
+	//ë³´ì´ëŠ” ë§µ ë°–ì´ë¯€ë¡œ ì—°ì‚° ì•ˆí•¨
 	Rectangle(hdc, minimapX + (rc.left - camX)*minimapWidth / WINSIZEX,
 		minimapY + (rc.top - camY)*minimapHeight / WINSIZEY,
 		minimapX + (rc.right - camX)*minimapWidth / WINSIZEX,
@@ -93,10 +93,10 @@ int cameraManager::minimapObject(HDC hdc, const RECT& rc)
 	return 1;
 }
 
-// vibrate(±Ô¸ğ)
+// vibrate(ê·œëª¨)
 void cameraManager::vibrate(int magnitude)
 {
-	cameraLocation.x += rand() % (2 * magnitude + 1) - magnitude; // -mag~+mag±îÁö ·£´ıÇÏ°Ô ÀÌµ¿
+	cameraLocation.x += rand() % (2 * magnitude + 1) - magnitude; // -mag~+magê¹Œì§€ ëœë¤í•˜ê²Œ ì´ë™
 	if (cameraLocation.x < 0) cameraLocation.x = 0;
 	if (cameraLocation.x > rangeX2-WINSIZEX) cameraLocation.x = rangeX2 - WINSIZEX;
 }

@@ -14,37 +14,37 @@ HRESULT playGround::init()
 {
 	gameNode::init(true);
 	imageInit();
-	TIMEMANAGER->resetFrameTime(); // ÀÌ¹ÌÁö ·Îµù¿¡ °É¸° ½Ã°£Àº °ÔÀÓ ½Ã°£À¸·Î Ä¡Áö ¾ÊÀ½	
-	SCENEMANAGER->addScene("¼¿·ºÆ®¾À", new selectScene);
-	SCENEMANAGER->addScene("ÇÃ·¹ÀÌ¾À", new playScene);
-	SCENEMANAGER->addScene("°ÔÀÓ¿À¹ö¾À", new resultScene("°ÔÀÓ¿À¹ö¾À"));
-	SCENEMANAGER->addScene("½Â¸®¾À", new resultScene("½Â¸®¾À"));
-	SCENEMANAGER->changeScene("¼¿·ºÆ®¾À");
+	TIMEMANAGER->resetFrameTime(); // ì´ë¯¸ì§€ ë¡œë”©ì— ê±¸ë¦° ì‹œê°„ì€ ê²Œì„ ì‹œê°„ìœ¼ë¡œ ì¹˜ì§€ ì•ŠìŒ	
+	SCENEMANAGER->addScene("ì…€ë ‰íŠ¸ì”¬", new selectScene);
+	SCENEMANAGER->addScene("í”Œë ˆì´ì”¬", new playScene);
+	SCENEMANAGER->addScene("ê²Œì„ì˜¤ë²„ì”¬", new resultScene("ê²Œì„ì˜¤ë²„ì”¬"));
+	SCENEMANAGER->addScene("ìŠ¹ë¦¬ì”¬", new resultScene("ìŠ¹ë¦¬ì”¬"));
+	SCENEMANAGER->changeScene("ì…€ë ‰íŠ¸ì”¬");
 	return S_OK;
 }
 
 
 void playGround::release()
 {
-	gameNode::release(); // ¾À ¸Å´ÏÀú ÇØÁ¦µµ ¿©±â¼­ ÇÔ (´Ù½Ã ºÎ¸£¸é ºó ½Ì±ÛÅæÀÌ »õ·Î »ı±è)
+	gameNode::release(); // ì”¬ ë§¤ë‹ˆì € í•´ì œë„ ì—¬ê¸°ì„œ í•¨ (ë‹¤ì‹œ ë¶€ë¥´ë©´ ë¹ˆ ì‹±ê¸€í†¤ì´ ìƒˆë¡œ ìƒê¹€)
 }
 
 void playGround::update()
 {
 	gameNode::update();
-	CAMERAMANAGER->savePrevious(); // ·»´õ º¸°£¿ë : ÀÌ¹ø Æ½ ½ÃÀÛ ½ÃÁ¡ Ä«¸Ş¶ó À§Ä¡
+	CAMERAMANAGER->savePrevious(); // ë Œë” ë³´ê°„ìš© : ì´ë²ˆ í‹± ì‹œì‘ ì‹œì  ì¹´ë©”ë¼ ìœ„ì¹˜
 	SCENEMANAGER->update();
 }
 
 
 void playGround::render()
 {
-	// ·»´õ µ¿¾È GETCAMÀº Á÷Àü Æ½~ÇöÀç Æ½ »çÀÌ·Î º¸°£µÈ Ä«¸Ş¶ó À§Ä¡°¡ µÈ´Ù
+	// ë Œë” ë™ì•ˆ GETCAMì€ ì§ì „ í‹±~í˜„ì¬ í‹± ì‚¬ì´ë¡œ ë³´ê°„ëœ ì¹´ë©”ë¼ ìœ„ì¹˜ê°€ ëœë‹¤
 	CAMERAMANAGER->beginRender(TIMEMANAGER->getInterpolationAlpha());
 	PatBlt(getMemDC(), 0, 0, GETCAM+WINSIZEX, WINSIZEY, WHITENESS);
-	//================ À§¿¡ °ÇµéÁö ¸¶¶ó ==============================
+	//================ ìœ„ì— ê±´ë“¤ì§€ ë§ˆë¼ ==============================
 	SCENEMANAGER->render();
-	//================= ¾Æ·¡µµ °ÇµéÁö ¸¶¶ó ==============================
+	//================= ì•„ë˜ë„ ê±´ë“¤ì§€ ë§ˆë¼ ==============================
 	_backBuffer->render(getHDC(), 0, 0, GETCAM, CAMERAMANAGER->getCameraY(), WINSIZEX, WINSIZEY);
 	CAMERAMANAGER->endRender();
 }

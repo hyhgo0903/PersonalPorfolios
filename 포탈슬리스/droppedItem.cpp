@@ -19,14 +19,14 @@ HRESULT droppedItem::init(bool stateType, float x, float y)
 	_landed = _disappear = false;
 	_xSpd = 0;
 	
-	if (_stateType) // »óÅÂÅ¸ÀÔÀÌ¸é
+	if (_stateType) // ìƒíƒœíƒ€ì…ì´ë©´
 	{
-		_ySpd = -5; // »óÅÂÅ¸ÀÔÀÌ¸é Æ¢¾î¿À¸£±â
+		_ySpd = -5; // ìƒíƒœíƒ€ì…ì´ë©´ íŠ€ì–´ì˜¤ë¥´ê¸°
 		_itemType = rand() % 3;
 		_frameX = _itemType;
 		_width = 45;	_height = 39;
 	}
-	else // »ç¿ëÅ¸ÀÔÀÌ¸é ¾ÆÀÌÅÛ¹Ú½º
+	else // ì‚¬ìš©íƒ€ì…ì´ë©´ ì•„ì´í…œë°•ìŠ¤
 	{
 		_itemType = -1;
 		_ySpd = 0;
@@ -47,14 +47,14 @@ void droppedItem::release()
 
 void droppedItem::update()
 {
-	_prevRc = _rc;	// ·»´õ º¸°£¿ë
+	_prevRc = _rc;	// ë Œë” ë³´ê°„ìš©
 	if (_durCount < ITEMDURMAX) _durCount++;
 	else _disappear = true;
-	if (_durCount > ITEMDURMAX - 50) _alphaValue -= 5; // »ç¶óÁø´Ù¾Æ¾Ì
+	if (_durCount > ITEMDURMAX - 50) _alphaValue -= 5; // ì‚¬ë¼ì§„ë‹¤ì•„ì•
 	
 	if (_rc.right < GETCAM) _disappear = true;
 
-	if (!_stateType && _durCount % 5 == 0 && !_landed) // µµÂø¾ÈÇÑ»óÅÂ¸é »óÀÚ°¡ ºù±Ûºù±Û µ¹¾Æ
+	if (!_stateType && _durCount % 5 == 0 && !_landed) // ë„ì°©ì•ˆí•œìƒíƒœë©´ ìƒìê°€ ë¹™ê¸€ë¹™ê¸€ ëŒì•„
 	{
 		_frameX++;
 		if (_frameX > 3) _frameX = 0;
@@ -66,8 +66,8 @@ void droppedItem::update()
 void droppedItem::render()
 {
 	RECT rc = renderRect(_prevRc, _rc);
-	if (_stateType)	FINDIMG("»óÅÂÅÛ")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX, 0, _alphaValue);
-	else	FINDIMG("¾ÆÀÌÅÛ»óÀÚ")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX,0, _alphaValue);
+	if (_stateType)	FINDIMG("ìƒíƒœí…œ")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX, 0, _alphaValue);
+	else	FINDIMG("ì•„ì´í…œìƒì")->alphaFrameRender(getMemDC(), rc.left, rc.top, _frameX,0, _alphaValue);
 	
 	if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
@@ -80,14 +80,14 @@ void droppedItem::move()
 	if (!_landed)
 	{
 		_y += _ySpd;
-		if (!_stateType) _x += 0.5f * _xSpd; // xspd(¹Ù¶÷¿µÇâ)Àº ¾ÆÀÌÅÛ¸Å´ÏÀú¿¡¼­ ÀÔ·Â¹Ş½À´Ï´Ù.
+		if (!_stateType) _x += 0.5f * _xSpd; // xspd(ë°”ëŒì˜í–¥)ì€ ì•„ì´í…œë§¤ë‹ˆì €ì—ì„œ ì…ë ¥ë°›ìŠµë‹ˆë‹¤.
 		_ySpd += GRAVITY/2;
 		_rc = RectMakeCenter(_x, _y, _width, _height);
 
-		// ¶³¾îÁö´Ù°¡ ¶¥(ÃÊ·Ï)¿¡ ´êÀ¸¸é Âø·ú
+		// ë–¨ì–´ì§€ë‹¤ê°€ ë•…(ì´ˆë¡)ì— ë‹¿ìœ¼ë©´ ì°©ë¥™
 		if (getMapPixel(_x, _rc.bottom + 1) == PIXEL_GROUND && _ySpd > 0) _landed = true;
 	}
-	if (_landed) // Âø·úÇßÀ¸¸é Á¦ÀÚ¸® µÕ½ÇµÕ½Ç
+	if (_landed) // ì°©ë¥™í–ˆìœ¼ë©´ ì œìë¦¬ ë‘¥ì‹¤ë‘¥ì‹¤
 	{
 		if (_durCount % 60 > 29) _y += 0.2f;
 		else _y -= 0.2f;

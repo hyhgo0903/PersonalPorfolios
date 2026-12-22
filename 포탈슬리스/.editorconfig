@@ -1,0 +1,6 @@
+root = true
+
+# 소스는 UTF-8(BOM 없음). 컴파일러는 /source-charset:utf-8 로 읽고
+# 실행 파일 안의 문자열은 /execution-charset:.949 (CP949)로 넣는다.
+[*.{h,cpp,rc}]
+charset = utf-8

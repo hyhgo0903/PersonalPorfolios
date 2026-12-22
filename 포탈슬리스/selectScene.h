@@ -6,19 +6,19 @@
 class selectScene :	public gameNode
 {
 private:
-	bool _manualPop;		//¸Å´º¾ó ³ª¿À´Â ÁßÀÌ´Ï?
-	bool _selectPhase;		//¼±ÅÃÆäÀÌÁî·Î ÁøÀÔÇß´Ï?
-	bool _selected;			//³­ÀÌµµ¸¦ ¼±ÅÃÇß´Ï? (ÅÊÅ©¼±ÅÃÀ¸·Î ÁøÀÔ)
-	int _data;//¼±ÅÃµÈ ³­ÀÌµµ(ÀúÀåÇÒ°Í)	//¼±ÅÃµÈ ÅÊÅ©(ÀúÀåÇÒ°Í)
-	int _cursor[2];			//Ä¿¼­
+	bool _manualPop;		//ë§¤ë‰´ì–¼ ë‚˜ì˜¤ëŠ” ì¤‘ì´ë‹ˆ?
+	bool _selectPhase;		//ì„ íƒí˜ì´ì¦ˆë¡œ ì§„ì…í–ˆë‹ˆ?
+	bool _selected;			//ë‚œì´ë„ë¥¼ ì„ íƒí–ˆë‹ˆ? (íƒ±í¬ì„ íƒìœ¼ë¡œ ì§„ì…)
+	int _data;//ì„ íƒëœ ë‚œì´ë„(ì €ì¥í• ê²ƒ)	//ì„ íƒëœ íƒ±í¬(ì €ì¥í• ê²ƒ)
+	int _cursor[2];			//ì»¤ì„œ
 public:
 	selectScene();
 	~selectScene();
 
 
-	virtual HRESULT init();	//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
-	virtual void release();	//¸Ş¸ğ¸® ÇØÁ¦ ÇÔ¼ö
-	virtual void update();	//¿¬»ê Àü¿ë
-	virtual void render();	//±×¸®±â Àü¿ë
+	virtual HRESULT init();	//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
+	virtual void release();	//ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜
+	virtual void update();	//ì—°ì‚° ì „ìš©
+	virtual void render();	//ê·¸ë¦¬ê¸° ì „ìš©
 };
 

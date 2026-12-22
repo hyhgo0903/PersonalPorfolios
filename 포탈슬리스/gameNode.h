@@ -4,39 +4,39 @@
 #define GRAVITY 0.2f
 #define SNOWMAX 25
 
-//¹é¹öÆÛ¶ó´Â ºó ºñÆ®¸Ê ÀÌ¹ÌÁö¸¦ ÇÏ³ª »ý¼ºÇØµÐ´Ù (Á¤ÀÇ´Â gameNode.cpp ÇÑ °÷¿¡¸¸)
+//ë°±ë²„í¼ë¼ëŠ” ë¹ˆ ë¹„íŠ¸ë§µ ì´ë¯¸ì§€ë¥¼ í•˜ë‚˜ ìƒì„±í•´ë‘”ë‹¤ (ì •ì˜ëŠ” gameNode.cpp í•œ ê³³ì—ë§Œ)
 extern image* _backBuffer;
 
-// ¸ÊÇÈ¼¿(Ãæµ¹¿ë ±×¸²)ÀÇ »ö : ¸¶Á¨Å¸ = ºó °ø°£, ÃÊ·Ï = ¶¥, Ã»·Ï = º®
+// ë§µí”½ì…€(ì¶©ëŒìš© ê·¸ë¦¼)ì˜ ìƒ‰ : ë§ˆì  íƒ€ = ë¹ˆ ê³µê°„, ì´ˆë¡ = ë•…, ì²­ë¡ = ë²½
 #define PIXEL_EMPTY		RGB(255, 0, 255)
 #define PIXEL_GROUND	RGB(0, 255, 0)
 #define PIXEL_WALL		RGB(0, 255, 255)
 
-// ¸ÊÇÈ¼¿ÀÇ (x, y) »öÀ» ÀÐ´Â´Ù (¸Ê ¹ÛÀÌ¸é CLR_INVALID)
+// ë§µí”½ì…€ì˜ (x, y) ìƒ‰ì„ ì½ëŠ”ë‹¤ (ë§µ ë°–ì´ë©´ CLR_INVALID)
 inline COLORREF getMapPixel(int x, int y)
 {
-	return GetPixel(FINDIMG("¸ÊÇÈ¼¿")->getMemDC(), x, y);
+	return GetPixel(FINDIMG("ë§µí”½ì…€")->getMemDC(), x, y);
 }
 
-// 0~999 Á¡¼ö¸¦ "¼ýÀÚ" ±×¸² ¼¼ ÀÚ¸®·Î ±×¸°´Ù (x´Â Ã¹ ÀÚ¸® ¿ÞÂÊ, ÀÚ¸® °£°Ý 24)
+// 0~999 ì ìˆ˜ë¥¼ "ìˆ«ìž" ê·¸ë¦¼ ì„¸ ìžë¦¬ë¡œ ê·¸ë¦°ë‹¤ (xëŠ” ì²« ìžë¦¬ ì™¼ìª½, ìžë¦¬ ê°„ê²© 24)
 void drawScore3(HDC hdc, int x, int y, int score);
 
 class gameNode
 {
 private:
 	HDC _hdc;
-	bool _managerInit;		//¸Å´ÏÀú ÃÊ±âÈ­ ÇÒ²«Áö À¯¹«
+	bool _managerInit;		//ë§¤ë‹ˆì € ì´ˆê¸°í™” í• ê»€ì§€ ìœ ë¬´
 
 public:
 	gameNode();
 	virtual ~gameNode();
 
-	virtual HRESULT init();			//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
+	virtual HRESULT init();			//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
 	virtual HRESULT init(bool managerInit);
-	virtual HRESULT init(int x);    //¿©±â¼­ ¸¸µé¾îÁà¾ßÇÏ´Â±¸³ª..
-	virtual void release();			//¸Þ¸ð¸® ÇØÁ¦ ÇÔ¼ö
-	virtual void update();			//¿¬»ê Àü¿ë
-	virtual void render();			//±×¸®±â Àü¿ë
+	virtual HRESULT init(int x);    //ì—¬ê¸°ì„œ ë§Œë“¤ì–´ì¤˜ì•¼í•˜ëŠ”êµ¬ë‚˜..
+	virtual void release();			//ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜
+	virtual void update();			//ì—°ì‚° ì „ìš©
+	virtual void render();			//ê·¸ë¦¬ê¸° ì „ìš©
 
 	
 	HDC getMemDC() { return _backBuffer->getMemDC(); }

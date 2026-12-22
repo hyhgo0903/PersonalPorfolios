@@ -6,7 +6,7 @@
 HRESULT enemyManager::init()
 {
 	_isVictory = false;
-	_waveSpawned.clear(); // createEnemy°¡ ¿şÀÌºê ¼ö¿¡ ¸ÂÃç Ã¤¿î´Ù
+	_waveSpawned.clear(); // createEnemyê°€ ì›¨ì´ë¸Œ ìˆ˜ì— ë§ì¶° ì±„ìš´ë‹¤
 	return S_OK;
 }
 
@@ -56,10 +56,10 @@ void enemyManager::enemyUpdate()
 	for (groundEnemy* e : _vGEnemy)
 	{
 		e->update();
-		CAMERAMANAGER->cameraLockOn(); // ÀûÀÌ ÀÖ´Â°Å¸é Ä«¸Ş¶óÀá±İ
-		e->setPlayerX(playerX); // ¶¥¿¡ ÀÖ´Â ³ğÀÌ¸é ÇÃ·¹ÀÌ¾î À§Ä¡¸¦ ÀÔ·Â¹Ş´Â´Ù
+		CAMERAMANAGER->cameraLockOn(); // ì ì´ ìˆëŠ”ê±°ë©´ ì¹´ë©”ë¼ì ê¸ˆ
+		e->setPlayerX(playerX); // ë•…ì— ìˆëŠ” ë†ˆì´ë©´ í”Œë ˆì´ì–´ ìœ„ì¹˜ë¥¼ ì…ë ¥ë°›ëŠ”ë‹¤
 	}
-	// ´Ù »ç¶óÁø(Á×´Â ¿¬ÃâÀÌ ³¡³­) ÀûÀº 33%·Î ¾ÆÀÌÅÛ ¶³±¸°í »èÁ¦
+	// ë‹¤ ì‚¬ë¼ì§„(ì£½ëŠ” ì—°ì¶œì´ ëë‚œ) ì ì€ 33%ë¡œ ì•„ì´í…œ ë–¨êµ¬ê³  ì‚­ì œ
 	releaseAndDeleteIf(_vGEnemy, [this](groundEnemy* e) {
 		if (e->getAppear()) return false;
 		dropItemAt(e->getRect());
@@ -69,12 +69,12 @@ void enemyManager::enemyUpdate()
 	for (flyingEnemy* e : _vFEnemy)
 	{
 		e->update();
-		CAMERAMANAGER->cameraLockOn(); // ÀûÀÌ ÀÖ´Â°Å¸é Ä«¸Ş¶óÀá±İ
+		CAMERAMANAGER->cameraLockOn(); // ì ì´ ìˆëŠ”ê±°ë©´ ì¹´ë©”ë¼ì ê¸ˆ
 	}
 	releaseAndDeleteIf(_vFEnemy, [this](flyingEnemy* e) {
 		if (e->getAppear()) return false;
 		if (e->getID() == 2)
-		{ // º¸½º¸¦ Àâ¾ÒÀ¸¸é ºòÅä¸® (º¸½º´Â Áö¿ìÁö ¾Ê°í ³²°ÜµĞ´Ù)
+		{ // ë³´ìŠ¤ë¥¼ ì¡ì•˜ìœ¼ë©´ ë¹…í† ë¦¬ (ë³´ìŠ¤ëŠ” ì§€ìš°ì§€ ì•Šê³  ë‚¨ê²¨ë‘”ë‹¤)
 			_isVictory = true;
 			return false;
 		}
@@ -91,19 +91,19 @@ void enemyManager::enemyFire()
 		e->getFireReady() = 0;
 		const RECT& rc = e->getRect();
 		switch (e->getID())
-		{ // 0Àº ·çµ¹ÇÁÆ÷·Î 1Àº »êÅ¸¿¡¸®
-		case 0: // ¾ë ±×³É Á÷¼±À¸·Î ½ğ´Ù.
+		{ // 0ì€ ë£¨ëŒí”„í¬ë¡œ 1ì€ ì‚°íƒ€ì—ë¦¬
+		case 0: // ì–œ ê·¸ëƒ¥ ì§ì„ ìœ¼ë¡œ ìœë‹¤.
 			_bm->enemyFire(0, rc.right - e->getLeft() * 37, (rc.top+rc.bottom)/2, e->getLeft(), 0);
 			break;
 		case 1:
-			for (int j = 0; j < 3; j++) // 3¹ßÀ» Æ÷¹°¼±À¸·Î ½ğ´Ù
+			for (int j = 0; j < 3; j++) // 3ë°œì„ í¬ë¬¼ì„ ìœ¼ë¡œ ìœë‹¤
 			{
 				_bm->enemyFire(1, rc.right - e->getLeft() * 29, rc.top, e->getLeft(), PI/4.f+ j * PI/10.f);
 			}
 			break;
 		}
 	}
-	// ¾Æ·¡¿¡¼­ Å« UFO°¡ ¿Ü°èÀÎÀ» ¼ÒÈ¯ÇÏ¸é º¤ÅÍ°¡ Ä¿Áö¹Ç·Î ÀÎµ¦½º·Î µ·´Ù
+	// ì•„ë˜ì—ì„œ í° UFOê°€ ì™¸ê³„ì¸ì„ ì†Œí™˜í•˜ë©´ ë²¡í„°ê°€ ì»¤ì§€ë¯€ë¡œ ì¸ë±ìŠ¤ë¡œ ëˆë‹¤
 	for (size_t i = 0; i < _vFEnemy.size(); ++i)
 	{
 		flyingEnemy* e = _vFEnemy[i];
@@ -114,11 +114,11 @@ void enemyManager::enemyFire()
 		const int playerX = (rc2.left + rc2.right) / 2, playerY = (rc2.top + rc2.bottom) / 2;
 		const int centerX = (rc1.left + rc1.right) / 2, centerY = (rc1.top + rc1.bottom) / 2;
 		switch (e->getID())
-		{ // 0Àº À¯¿¡ÇÁ¿À 1Áßº¸ 2º¸½º
-		case 0:  // ¾ê´Â ÇÃ·¹ÀÌ¾î À§Ä¡·Î ½ğ´Ù
+		{ // 0ì€ ìœ ì—í”„ì˜¤ 1ì¤‘ë³´ 2ë³´ìŠ¤
+		case 0:  // ì–˜ëŠ” í”Œë ˆì´ì–´ ìœ„ì¹˜ë¡œ ìœë‹¤
 			_bm->enemyFire(2, centerX, rc1.bottom, 0, getAngle(centerX, centerY, playerX, playerY));
 			break;
-		case 1: // »ç¹æÀ¸·Î 16¹ß, ¼¼ ¹ø¿¡ ÇÑ ¹øÀº ¿Ü°èÀÎ ¼ÒÈ¯
+		case 1: // ì‚¬ë°©ìœ¼ë¡œ 16ë°œ, ì„¸ ë²ˆì— í•œ ë²ˆì€ ì™¸ê³„ì¸ ì†Œí™˜
 			++e->getPhase();
 			for (int j = 0; j < 16; j++)
 			{
@@ -130,7 +130,7 @@ void enemyManager::enemyFire()
 				spawnFlying(0, centerX, rc1.bottom);
 			}
 			break;
-		case 2: // º¸½º : 0ÆäÀÌÁî´Â ¾Æ¹« ¹æÇâ ³­»ç, ³ª¸ÓÁö´Â ¸ö ÁÖº¯¿¡¼­ ÇÃ·¹ÀÌ¾î Á¶ÁØÅº 8¹ß
+		case 2: // ë³´ìŠ¤ : 0í˜ì´ì¦ˆëŠ” ì•„ë¬´ ë°©í–¥ ë‚œì‚¬, ë‚˜ë¨¸ì§€ëŠ” ëª¸ ì£¼ë³€ì—ì„œ í”Œë ˆì´ì–´ ì¡°ì¤€íƒ„ 8ë°œ
 			if (e->getPhase() == 0)
 			{
 				_bm->enemyFire(5, centerX, centerY, 0, 0.1f * (rand() % 63));
@@ -151,7 +151,7 @@ void enemyManager::enemyFire()
 	}
 }
 
-void enemyManager::test() // Å×½ºÆ®¿ë Àû ¼ÒÈ¯ Ä¡Æ®Å° (Debug ºôµå¿¡¼­¸¸)
+void enemyManager::test() // í…ŒìŠ¤íŠ¸ìš© ì  ì†Œí™˜ ì¹˜íŠ¸í‚¤ (Debug ë¹Œë“œì—ì„œë§Œ)
 {
 #ifdef _DEBUG
 	if (KEYMANAGER->isOnceKeyDown(VK_NUMPAD9)) spawnFlying(2, GETCAM + 400, -170);

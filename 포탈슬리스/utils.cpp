@@ -11,7 +11,7 @@ namespace TFIVE_UTIL
 		return sqrtf(x * x + y * y);
 	}
 
-	// getAngle(½ÃÀÛÁ¡ÀÇ x, yÁÂÇ¥, ³¡Á¡ÀÇ x, yÁÂÇ¥)
+	// getAngle(ì‹œì‘ì ì˜ x, yì¢Œí‘œ, ëì ì˜ x, yì¢Œí‘œ)
 	float getAngle(float x1, float y1, float x2, float y2)
 	{
 		float x = x2 - x1;

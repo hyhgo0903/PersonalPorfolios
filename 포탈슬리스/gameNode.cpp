@@ -5,9 +5,9 @@ image* _backBuffer = IMAGEMANAGER->addImage("backBuffer", MAPSIZEX, MAPSIZEY);
 
 void drawScore3(HDC hdc, int x, int y, int score)
 {
-	FINDIMG("¼ýÀÚ")->frameRender(hdc, x, y, score / 100 % 10, 0);
-	FINDIMG("¼ýÀÚ")->frameRender(hdc, x + 24, y, score / 10 % 10, 0);
-	FINDIMG("¼ýÀÚ")->frameRender(hdc, x + 48, y, score % 10, 0);
+	FINDIMG("ìˆ«ìž")->frameRender(hdc, x, y, score / 100 % 10, 0);
+	FINDIMG("ìˆ«ìž")->frameRender(hdc, x + 24, y, score / 10 % 10, 0);
+	FINDIMG("ìˆ«ìž")->frameRender(hdc, x + 48, y, score % 10, 0);
 }
 
 
@@ -31,7 +31,7 @@ HRESULT gameNode::init()
 
 HRESULT gameNode::init(int x)
 {
-	return init(); // µ¥ÀÌÅÍ¸¦ ¹Þ´Â ¾À(playScene)Àº ÀÚ±â init(int)·Î µ¤¾î¾´´Ù
+	return init(); // ë°ì´í„°ë¥¼ ë°›ëŠ” ì”¬(playScene)ì€ ìžê¸° init(int)ë¡œ ë®ì–´ì“´ë‹¤
 }
 
 HRESULT gameNode::init(bool managerInit)
@@ -89,7 +89,7 @@ void gameNode::render()
 
 LRESULT gameNode::MainProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lParam)
 {
-	// Å° ÀÔ·ÂÀº keyManager°¡ GetAsyncKeyState·Î ÀÐ´Â´Ù (ESCµµ °¢ ¾À¿¡¼­ Ã³¸®)
+	// í‚¤ ìž…ë ¥ì€ keyManagerê°€ GetAsyncKeyStateë¡œ ì½ëŠ”ë‹¤ (ESCë„ ê° ì”¬ì—ì„œ ì²˜ë¦¬)
 	switch (iMessage)
 	{
 	case WM_MOUSEMOVE:
@@ -97,7 +97,7 @@ LRESULT gameNode::MainProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lPara
 		_ptMouse.y = HIWORD(lParam);
 		break;
 
-	case WM_EXITSIZEMOVE: // Ã¢ µå·¡±× µ¿¾È ¸ØÃçÀÖ´ø ½Ã°£Àº ¹ö¸²
+	case WM_EXITSIZEMOVE: // ì°½ ë“œëž˜ê·¸ ë™ì•ˆ ë©ˆì¶°ìžˆë˜ ì‹œê°„ì€ ë²„ë¦¼
 		TIMEMANAGER->resetFrameTime();
 		break;
 

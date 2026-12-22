@@ -1,11 +1,11 @@
 #pragma once
 #include "gameNode.h"
 
-// °ÔÀÓ¿À¹ö / ½Â¸® È­¸é : ¹è°æ¸¸ ´Ù¸£°í ³ª¸ÓÁö(Á¡¼ö Ç¥½Ã, Å°)´Â °°´Ù
+// ê²Œì„ì˜¤ë²„ / ìŠ¹ë¦¬ í™”ë©´ : ë°°ê²½ë§Œ ë‹¤ë¥´ê³  ë‚˜ë¨¸ì§€(ì ìˆ˜ í‘œì‹œ, í‚¤)ëŠ” ê°™ë‹¤
 class resultScene :	public gameNode
 {
 private:
-	const char* _backgroundKey;	// ¹è°æ ÀÌ¹ÌÁö Å°
+	const char* _backgroundKey;	// ë°°ê²½ ì´ë¯¸ì§€ í‚¤
 	image* _background;
 	int _score;
 	int _highScore;
@@ -14,8 +14,8 @@ public:
 	explicit resultScene(const char* backgroundKey);
 	~resultScene();
 
-	virtual HRESULT init();	//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
-	virtual void release();	//¸Ş¸ğ¸® ÇØÁ¦ ÇÔ¼ö
-	virtual void update();	//¿¬»ê Àü¿ë
-	virtual void render();	//±×¸®±â Àü¿ë
+	virtual HRESULT init();	//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
+	virtual void release();	//ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜
+	virtual void update();	//ì—°ì‚° ì „ìš©
+	virtual void render();	//ê·¸ë¦¬ê¸° ì „ìš©
 };

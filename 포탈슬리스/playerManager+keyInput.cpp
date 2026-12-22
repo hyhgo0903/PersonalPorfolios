@@ -2,12 +2,12 @@
 #include "playerManager.h"
 #include "itemManager.h"
 
-// Å° ÀÔ·ÂÀº ¿©±â¿¡
+// í‚¤ ì…ë ¥ì€ ì—¬ê¸°ì—
 void playerManager::keyInput()
 {
-	// ÁÂ¿ì ÀÌµ¿ (¿À¸¥ÂÊÀº Ã»·Ï º®, ¿ŞÂÊÀº ÃÊ·Ï ¶¥¿¡ ¸·Èù´Ù)
+	// ì¢Œìš° ì´ë™ (ì˜¤ë¥¸ìª½ì€ ì²­ë¡ ë²½, ì™¼ìª½ì€ ì´ˆë¡ ë•…ì— ë§‰íŒë‹¤)
 	if (KEYMANAGER->isStayKeyDown(VK_RIGHT)
-		&& _tank.rc.right <= MAPSIZEX && _tank.rc.right <= GETCAM + WINSIZEX) // Ä«¸Ş¶ó °íÁ¤ÇßÀ»‹šµµ ¹Û¿¡ ¾È³ª¿À°Ô
+		&& _tank.rc.right <= MAPSIZEX && _tank.rc.right <= GETCAM + WINSIZEX) // ì¹´ë©”ë¼ ê³ ì •í–ˆì„ë–„ë„ ë°–ì— ì•ˆë‚˜ì˜¤ê²Œ
 	{
 		if (getMapPixel(_tank.rc.right + 1, _tank.y) != PIXEL_WALL)
 		{
@@ -24,7 +24,7 @@ void playerManager::keyInput()
 		{
 			runToward(false);
 			_tank.x -= moveSpeed();
-			if (_tank.x < GETCAM + TANKWIDTH / 2) _tank.x = GETCAM + TANKWIDTH / 2; // È­¸é ¹ÛÀ¸·Î´Â ¸ø ³ª°¨
+			if (_tank.x < GETCAM + TANKWIDTH / 2) _tank.x = GETCAM + TANKWIDTH / 2; // í™”ë©´ ë°–ìœ¼ë¡œëŠ” ëª» ë‚˜ê°
 			_tank.rc = RectMakeCenter(_tank.x, _tank.y, TANKWIDTH, TANKHEIGHT);
 		}
 	}
@@ -32,16 +32,16 @@ void playerManager::keyInput()
 	if (KEYMANAGER->isOnceKeyUp(VK_LEFT) && _tank.state == LEFTRUN)		{ _tank.state = LEFTIDLE;	stateChange(); }
 	if (KEYMANAGER->isOnceKeyUp(VK_RIGHT) && _tank.state == RIGHTRUN)	{ _tank.state = RIGHTIDLE;	stateChange(); }
 
-	// Á¡ÇÁ
+	// ì í”„
 	if (KEYMANAGER->isStayKeyDown(VK_UP) && !_tank.isJump)
 	{
 		_tank.isJump = true;
-		_tank.jumpPower = _im->getStateSlot(1) ? 6.5f : 6.f; // ¹ÌÅÊ º¸À¯½Ã ´õ ³ôÀÌ
+		_tank.jumpPower = _im->getStateSlot(1) ? 6.5f : 6.f; // ë¯¸íƒ± ë³´ìœ ì‹œ ë” ë†’ì´
 	}
 
-	// ÆÄ¿öÁ¶Àı
+	// íŒŒì›Œì¡°ì ˆ
 	if (KEYMANAGER->isStayKeyDown('A')
-		&& _tank.currentPower > 10) // ÃÖ¼Ò ÆÄ¿ö°ª
+		&& _tank.currentPower > 10) // ìµœì†Œ íŒŒì›Œê°’
 	{
 		_tank.currentPower -= 1;
 	}
@@ -52,14 +52,14 @@ void playerManager::keyInput()
 		if (_tank.currentPower > 100) _tank.currentPower = 100;
 	}
 
-	// ¹ß»ç´Â ¿ÀÅäÆÄÀÌ¾î(Q)°Å³ª ½ºÆäÀÌ½º ´©¸¥ »óÅÂ¸é
+	// ë°œì‚¬ëŠ” ì˜¤í† íŒŒì´ì–´(Q)ê±°ë‚˜ ìŠ¤í˜ì´ìŠ¤ ëˆ„ë¥¸ ìƒíƒœë©´
 	if ((KEYMANAGER->isToggleKey('Q') || KEYMANAGER->isStayKeyDown(VK_SPACE))
 		&& _tank.currentDelay <= 0)
 	{
 		fire();
 	}
 
-	// °¢µµÁ¶Àı : W´Â À§·Î(80µµ/100µµ±îÁö), S´Â ¾Æ·¡·Î(10µµ/170µµ±îÁö)
+	// ê°ë„ì¡°ì ˆ : WëŠ” ìœ„ë¡œ(80ë„/100ë„ê¹Œì§€), SëŠ” ì•„ë˜ë¡œ(10ë„/170ë„ê¹Œì§€)
 	if (KEYMANAGER->isStayKeyDown('W'))
 	{
 		if (_tank.angle < ANGLE_80)
@@ -87,7 +87,7 @@ void playerManager::keyInput()
 		}
 	}
 
-	// ÅÊÅ©±³Ã¼ : F1~F3Àº ¸ğÀº ÅÊÅ©·Î, F4(½´ÆÛ)´Â Ã³À½ °¡´ÉÇØÁö¸é ¾Ë¾Æ¼­ ¹Ù²ï´Ù
+	// íƒ±í¬êµì²´ : F1~F3ì€ ëª¨ì€ íƒ±í¬ë¡œ, F4(ìŠˆí¼)ëŠ” ì²˜ìŒ ê°€ëŠ¥í•´ì§€ë©´ ì•Œì•„ì„œ ë°”ë€ë‹¤
 	static const int TANK_KEY[3] = { VK_F1, VK_F2, VK_F3 };
 	for (int t = CANNON; t <= MULTI; ++t)
 	{
@@ -95,12 +95,12 @@ void playerManager::keyInput()
 			changeTank(static_cast<type>(t));
 	}
 	if (((KEYMANAGER->isOnceKeyDown(VK_F4) && _tank.type != SUPER) || !_autoChanged) && _im->getStateSlot(3))
-	{ // °¡´ÉÇÑ»óÅÂ¿¡¼­(½½·Ô¿¡ ÀÖÀ»¶§) && ½´ÆÛ°¡ ¾Æ´Ò¶§ F4¸¦ ´©¸£°Å³ª ¿ÀÅäÃ¼ÀÎÁö°¡ ²¨Á®ÀÖ´Ù¸é
+	{ // ê°€ëŠ¥í•œìƒíƒœì—ì„œ(ìŠ¬ë¡¯ì— ìˆì„ë•Œ) && ìŠˆí¼ê°€ ì•„ë‹ë•Œ F4ë¥¼ ëˆ„ë¥´ê±°ë‚˜ ì˜¤í† ì²´ì¸ì§€ê°€ êº¼ì ¸ìˆë‹¤ë©´
 		_autoChanged = true;
 		changeTank(SUPER);
 	}
 
-	// ÅÛ »ç¿ë : 1~4 Å° = »ç¿ëÅÛ ½½·Ô (½½·Ô °ªÀÌ °ğ _usingItem ¹øÈ£)
+	// í…œ ì‚¬ìš© : 1~4 í‚¤ = ì‚¬ìš©í…œ ìŠ¬ë¡¯ (ìŠ¬ë¡¯ ê°’ì´ ê³§ _usingItem ë²ˆí˜¸)
 	for (int slot = 0; slot < 4; ++slot)
 	{
 		usingItemSlot& item = _im->getUsingSlot(slot);
@@ -116,13 +116,13 @@ void playerManager::runToward(bool right)
 {
 	const bool facingRight = (_tank.state == RIGHTIDLE || _tank.state == RIGHTRUN || _tank.state == RIGHTATTACK);
 	if (facingRight != right)
-	{ // ¹İ´ë¸¦ º¸°í ÀÖ¾úÀ¸¸é µ¹¾Æ¼­°í °¢µµµµ ÁÂ¿ì·Î µÚÁı´Â´Ù
+	{ // ë°˜ëŒ€ë¥¼ ë³´ê³  ìˆì—ˆìœ¼ë©´ ëŒì•„ì„œê³  ê°ë„ë„ ì¢Œìš°ë¡œ ë’¤ì§‘ëŠ”ë‹¤
 		_tank.state = right ? RIGHTRUN : LEFTRUN;
 		_tank.angle = PI - _tank.angle;
 		stateChange();
 	}
 	else if (_tank.state == (right ? RIGHTIDLE : LEFTIDLE))
-	{ // ¼­ ÀÖ¾úÀ¸¸é ´Ş¸®±â·Î (°ø°İ ¸ğ¼Ç ÁßÀÌ¸é ±×´ë·Î)
+	{ // ì„œ ìˆì—ˆìœ¼ë©´ ë‹¬ë¦¬ê¸°ë¡œ (ê³µê²© ëª¨ì…˜ ì¤‘ì´ë©´ ê·¸ëŒ€ë¡œ)
 		_tank.state = right ? RIGHTRUN : LEFTRUN;
 		stateChange();
 	}
@@ -130,14 +130,14 @@ void playerManager::runToward(bool right)
 
 float playerManager::moveSpeed()
 {
-	return _im->getStateSlot(1) ? 4.5f : 3.f; // ¹ÌÅÊ º¸À¯½Ã ºü¸£°Ô
+	return _im->getStateSlot(1) ? 4.5f : 3.f; // ë¯¸íƒ± ë³´ìœ ì‹œ ë¹ ë¥´ê²Œ
 }
 
 void playerManager::changeTank(type newType)
 {
 	EFFECTMANAGER->play("change", _tank.x, _tank.y);
 	_tank.type = newType;
-	if (_tank.state == RIGHTATTACK) _tank.state = RIGHTIDLE; // °ø°İ ¸ğ¼Ç ÁßÀÌ¾úÀ¸¸é ´ë±â·Î
+	if (_tank.state == RIGHTATTACK) _tank.state = RIGHTIDLE; // ê³µê²© ëª¨ì…˜ ì¤‘ì´ì—ˆìœ¼ë©´ ëŒ€ê¸°ë¡œ
 	else if (_tank.state == LEFTATTACK) _tank.state = LEFTIDLE;
 	stateChange();
 }

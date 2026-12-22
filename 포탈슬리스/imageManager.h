@@ -11,7 +11,7 @@ private:
 
 private:
 	mapImageList _mImageList;
-	unsigned int _generation = 0;	// ÀÌ¹ÌÁö°¡ Áö¿öÁú ¶§¸¶´Ù Áõ°¡ -> FINDIMG Ä³½Ã ¹«È¿È­
+	unsigned int _generation = 0;	// ì´ë¯¸ì§€ê°€ ì§€ì›Œì§ˆ ë•Œë§ˆë‹¤ ì¦ê°€ -> FINDIMG ìºì‹œ ë¬´íš¨í™”
 
 public:
 	imageManager();
@@ -20,10 +20,10 @@ public:
 	HRESULT init();
 	void release();
 
-	//´ÜÀÏ ÀÌ¹ÌÁö
+	//ë‹¨ì¼ ì´ë¯¸ì§€
 	image* addImage(string strKey, int width, int height);
 	image* addImage(string strKey, const char* fileName, int width, int height, bool trans, COLORREF transColor);
-	//ÇÁ·¹ÀÓ ÀÌ¹ÌÁö
+	//í”„ë ˆì„ ì´ë¯¸ì§€
 	image* addFrameImage(string strKey, const char* fileName, float x, float y, int width, int height, int frameX, int frameY,
 		BOOL trans, COLORREF transColor);
 

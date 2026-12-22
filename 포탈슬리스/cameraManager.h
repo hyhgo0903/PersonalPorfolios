@@ -4,13 +4,13 @@
 class cameraManager : public singletonBase<cameraManager>
 {
 private:
-	POINT cameraLocation;		// ·ÎÁ÷(Æ½) ±âÁØ Ä«¸Ş¶ó À§Ä¡
-	POINT prevLocation;			// Á÷Àü Æ½ÀÇ Ä«¸Ş¶ó À§Ä¡ (·»´õ º¸°£¿ë)
-	POINT renderLocation;		// ÀÌ¹ø ÇÁ·¹ÀÓ¿¡ ±×¸± ¶§ ¾²´Â º¸°£µÈ À§Ä¡
-	bool isRendering;			// beginRender ~ endRender »çÀÌÀÎÁö
+	POINT cameraLocation;		// ë¡œì§(í‹±) ê¸°ì¤€ ì¹´ë©”ë¼ ìœ„ì¹˜
+	POINT prevLocation;			// ì§ì „ í‹±ì˜ ì¹´ë©”ë¼ ìœ„ì¹˜ (ë Œë” ë³´ê°„ìš©)
+	POINT renderLocation;		// ì´ë²ˆ í”„ë ˆì„ì— ê·¸ë¦´ ë•Œ ì“°ëŠ” ë³´ê°„ëœ ìœ„ì¹˜
+	bool isRendering;			// beginRender ~ endRender ì‚¬ì´ì¸ì§€
 
 	bool minimapBaseOnTotalMap;
-	// ¹Ì´Ï¸ÊÀÌ ÀüÃ¼¸Ê±âÁØÀ¸·ÎÇÏ¸é true, À©µµ¿ìÃ¢ ±âÁØÀ¸·Î ÇÏ¸é false(minimapÇÔ¼ö¿¡¼­ ¾²ÀÓ)
+	// ë¯¸ë‹ˆë§µì´ ì „ì²´ë§µê¸°ì¤€ìœ¼ë¡œí•˜ë©´ true, ìœˆë„ìš°ì°½ ê¸°ì¤€ìœ¼ë¡œ í•˜ë©´ false(minimapí•¨ìˆ˜ì—ì„œ ì“°ì„)
 
 	int vibrationCount;
 	int count;
@@ -34,33 +34,33 @@ public:
 	HRESULT init();
 	void release();
 
-	// Ä«¸Ş¶ó x¸¦ ºÒ·¯¿È (Á¢±ÙÀÚ)
+	// ì¹´ë©”ë¼ xë¥¼ ë¶ˆëŸ¬ì˜´ (ì ‘ê·¼ì)
 	long getCameraX();
-	// Ä«¸Ş¶ó y¸¦ ºÒ·¯¿È (Á¢±ÙÀÚ)
+	// ì¹´ë©”ë¼ yë¥¼ ë¶ˆëŸ¬ì˜´ (ì ‘ê·¼ì)
 	long getCameraY();
 
-	// (ÇÊ¿ä½Ã ¾µ °Í) Ä«¸Ş¶ó x¸¦ ¹Ù²ãÁÜ(¼³Á¤ÀÚ)
+	// (í•„ìš”ì‹œ ì“¸ ê²ƒ) ì¹´ë©”ë¼ xë¥¼ ë°”ê¿”ì¤Œ(ì„¤ì •ì)
 	void setCameraX(long x);
 
-	// (ÇÊ¿ä½Ã ¾µ °Í) Ä«¸Ş¶ó y¸¦ ¹Ù²ãÁÜ(¼³Á¤ÀÚ)
+	// (í•„ìš”ì‹œ ì“¸ ê²ƒ) ì¹´ë©”ë¼ yë¥¼ ë°”ê¿”ì¤Œ(ì„¤ì •ì)
 	void setCameraY(long y);
 	
 
-	// focusOnRect(RECT, xÈ­¸éÀÇ nºĞÀÇ1 ÁöÁ¡±îÁö ¿Í¾ß ½ºÅ©·ÑÇÒÁö, yÈ­¸éÀÇ nºĞÀÇ1 ÁöÁ¡±îÁö ¿Í¾ß ½ºÅ©·ÑÇÒÁö)
+	// focusOnRect(RECT, xí™”ë©´ì˜ në¶„ì˜1 ì§€ì ê¹Œì§€ ì™€ì•¼ ìŠ¤í¬ë¡¤í• ì§€, yí™”ë©´ì˜ në¶„ì˜1 ì§€ì ê¹Œì§€ ì™€ì•¼ ìŠ¤í¬ë¡¤í• ì§€)
 	void focusOnRect(RECT &rc, int x = 2);
 	
-	// ¹Ì´Ï¸Ê ÀÚÃ¼¸¦ ±×¸®´Â ÇÔ¼ö minimap(hdc, »ı¼ºÇÒ xÁÂÇ¥, yÁÂÇ¥, Æø, ³ôÀÌ, ÀüÃ¼¸Ê±âÁØÀ¸·Î ÇÒÁö ¿©ºÎ ¾Æ´Ï¸é À©µµ¿ìÃ¢±âÁØ)
+	// ë¯¸ë‹ˆë§µ ìì²´ë¥¼ ê·¸ë¦¬ëŠ” í•¨ìˆ˜ minimap(hdc, ìƒì„±í•  xì¢Œí‘œ, yì¢Œí‘œ, í­, ë†’ì´, ì „ì²´ë§µê¸°ì¤€ìœ¼ë¡œ í• ì§€ ì—¬ë¶€ ì•„ë‹ˆë©´ ìœˆë„ìš°ì°½ê¸°ì¤€)
 	void minimap(HDC hdc, int x, int y, int width, int height, bool standardMap = false);
 
-	// ±âÁ¸ÀÇ ¹Ì´Ï¸Ê¿¡ º¸¿©ÁÙ ¿ÀºêÁ§Æ®¸¦ Ãß°¡ minimapObject(hdc, RECT)
+	// ê¸°ì¡´ì˜ ë¯¸ë‹ˆë§µì— ë³´ì—¬ì¤„ ì˜¤ë¸Œì íŠ¸ë¥¼ ì¶”ê°€ minimapObject(hdc, RECT)
 	int minimapObject(HDC hdc, const RECT& rc);
 
-	// vibrate(±Ô¸ğ) ±Ô¸ğ ¼³Á¤ ¾ÈÇØµµ µÊ(±âº»°ª10)
+	// vibrate(ê·œëª¨) ê·œëª¨ ì„¤ì • ì•ˆí•´ë„ ë¨(ê¸°ë³¸ê°’10)
 	void vibrate(int magnitude = 10);
 
-	// ¸Å Æ½ ½ÃÀÛ ½Ã È£Ãâ : Á÷Àü À§Ä¡¸¦ ±â¾ïÇØµĞ´Ù
+	// ë§¤ í‹± ì‹œì‘ ì‹œ í˜¸ì¶œ : ì§ì „ ìœ„ì¹˜ë¥¼ ê¸°ì–µí•´ë‘”ë‹¤
 	void savePrevious() { prevLocation = cameraLocation; }
-	// ·»´õ ±¸°£ µ¿¾È¿¡´Â getCameraX/Y(GETCAM)°¡ º¸°£µÈ À§Ä¡¸¦ µ¹·ÁÁØ´Ù
+	// ë Œë” êµ¬ê°„ ë™ì•ˆì—ëŠ” getCameraX/Y(GETCAM)ê°€ ë³´ê°„ëœ ìœ„ì¹˜ë¥¼ ëŒë ¤ì¤€ë‹¤
 	void beginRender(float alpha);
 	void endRender() { isRendering = false; }
 

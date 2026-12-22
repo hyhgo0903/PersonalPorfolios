@@ -3,7 +3,7 @@
 
 namespace
 {
-	// ¹Ì´Ï¸Ê Á¡À» Ä¥ÇÒ »ö : ¸¸µé ¶§ º×À» °í¸£°í, ¹üÀ§¸¦ ¹þ¾î³ª¸é ¿ø·¡´ë·Î µ¹·Á³õ´Â´Ù
+	// ë¯¸ë‹ˆë§µ ì ì„ ì¹ í•  ìƒ‰ : ë§Œë“¤ ë•Œ ë¶“ì„ ê³ ë¥´ê³ , ë²”ìœ„ë¥¼ ë²—ì–´ë‚˜ë©´ ì›ëž˜ëŒ€ë¡œ ëŒë ¤ë†“ëŠ”ë‹¤
 	class minimapPaint
 	{
 		HDC _dc;
@@ -14,7 +14,7 @@ namespace
 		{
 			_brush = CreateSolidBrush(color);
 			_oldBrush = (HBRUSH)SelectObject(_dc, _brush);
-			_pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0)); // Å×µÎ¸® ¾øÀÌ
+			_pen = CreatePen(PS_NULL, 1, RGB(0, 0, 0)); // í…Œë‘ë¦¬ ì—†ì´
 			_oldPen = (HPEN)SelectObject(_dc, _pen);
 		}
 		~minimapPaint()
@@ -30,33 +30,33 @@ void playScene::interfaceRender()
 	HDC dc = getMemDC();
 	CAMERAMANAGER->minimap(dc, 645, 5, 150, 100, false);
 
-	{ // ¹Ì´Ï¸Ê : ¾Æ±º (ÃÊ·Ï)
+	{ // ë¯¸ë‹ˆë§µ : ì•„êµ° (ì´ˆë¡)
 		minimapPaint paint(dc, RGB(0, 255, 0));
 		for (playerBullet* b : _bm->getVPBullet()) CAMERAMANAGER->minimapObject(dc, b->getRect());
 		CAMERAMANAGER->minimapObject(dc, _pm->getRect());
 	}
-	{ // ¹Ì´Ï¸Ê : Àû±º (»¡°­)
+	{ // ë¯¸ë‹ˆë§µ : ì êµ° (ë¹¨ê°•)
 		minimapPaint paint(dc, RGB(255, 0, 0));
 		for (flyingEnemy* e : _em->getVFEnemy()) CAMERAMANAGER->minimapObject(dc, e->getMinimapRect());
 		for (groundEnemy* e : _em->getVGEnemy()) CAMERAMANAGER->minimapObject(dc, e->getRect());
 		for (enemyBullet* b : _bm->getVEBullet()) CAMERAMANAGER->minimapObject(dc, b->getRect());
 	}
-	{ // ¹Ì´Ï¸Ê : ¾ÆÀÌÅÛ°ú º¸±Þ Çï±â (³ë¶û)
+	{ // ë¯¸ë‹ˆë§µ : ì•„ì´í…œê³¼ ë³´ê¸‰ í—¬ê¸° (ë…¸ëž‘)
 		minimapPaint paint(dc, RGB(255, 255, 0));
 		for (droppedItem* item : _im->getVDroppedItem()) CAMERAMANAGER->minimapObject(dc, item->getRect());
 		CAMERAMANAGER->minimapObject(dc, _im->getRect());
 	}
 
 	LineMake(dc, GETCAM + 645, 5, GETCAM + 795, 5);
-	LineMake(dc, GETCAM + 645, 5, GETCAM + 645, 85); // ¹Ì´Ï¸ÊÀ» ÆÄ°íµé±æ·¡ ¸¶Áö¸·À¸·Î ¹Ì´Ï¸ÊÁÂ»ó´Ü¸¸ µ¡±×·ÁÁÜ
-	// °¡²û Ä³¸¯ÅÍ°¡ ÀÎÅÍÆäÀÌ½º Ã¢ À§¿¡ ÀÖ¾î¼­ µ¡±×¸®±â
-	FINDIMG("ÀÎÅÍÆäÀÌ½ºµ¡±×¸®±â")->render(dc, GETCAM, 399);
+	LineMake(dc, GETCAM + 645, 5, GETCAM + 645, 85); // ë¯¸ë‹ˆë§µì„ íŒŒê³ ë“¤ê¸¸ëž˜ ë§ˆì§€ë§‰ìœ¼ë¡œ ë¯¸ë‹ˆë§µì¢Œìƒë‹¨ë§Œ ë§ê·¸ë ¤ì¤Œ
+	// ê°€ë” ìºë¦­í„°ê°€ ì¸í„°íŽ˜ì´ìŠ¤ ì°½ ìœ„ì— ìžˆì–´ì„œ ë§ê·¸ë¦¬ê¸°
+	FINDIMG("ì¸í„°íŽ˜ì´ìŠ¤ë§ê·¸ë¦¬ê¸°")->render(dc, GETCAM, 399);
 
-	// _scoreSum °è»êÀº update¿¡¼­ (·»´õ´Â Æ½º¸´Ù µå¹°°Ô µ¹ ¼ö ÀÖÀ¸¹Ç·Î ÀÐ±â¸¸)
+	// _scoreSum ê³„ì‚°ì€ updateì—ì„œ (ë Œë”ëŠ” í‹±ë³´ë‹¤ ë“œë¬¼ê²Œ ëŒ ìˆ˜ ìžˆìœ¼ë¯€ë¡œ ì½ê¸°ë§Œ)
 	drawScore3(dc, GETCAM + 714, WINSIZEY - 100, _scoreSum);
 
 	if (CAMERAMANAGER->getCameraLock() == false && _idleTime > 600)
-	{ // ÇÑµ¿¾È ¾ÕÀ¸·Î ¾È °¡¸é ÀçÃË
-		FINDIMG("°í")->frameRender(dc, GETCAM + 740, 200, _goFrameX, 0);
+	{ // í•œë™ì•ˆ ì•žìœ¼ë¡œ ì•ˆ ê°€ë©´ ìž¬ì´‰
+		FINDIMG("ê³ ")->frameRender(dc, GETCAM + 740, 200, _goFrameX, 0);
 	}
 }

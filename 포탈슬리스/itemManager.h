@@ -3,51 +3,51 @@
 #include <vector>
 #include "droppedItem.h"
 
-class playerManager; // ÀÌ°Ç »óÈ£ÂüÁ¶À§ÇÑ Àü¹æ¼±¾ğ. Çì´õ´Â cppÆÄÀÏ¿¡ Ãß°¡µÅÀÖÀ½
+class playerManager; // ì´ê±´ ìƒí˜¸ì°¸ì¡°ìœ„í•œ ì „ë°©ì„ ì–¸. í—¤ë”ëŠ” cppíŒŒì¼ì— ì¶”ê°€ë¼ìˆìŒ
 
 enum usingItemSlot
 {
 	DOUBLEFIRE, POWERUP, SHIELD, REPAIR, EMPTY
 };
 
-#define HELI_INTERVAL 600	// Ä«¸Ş¶ó°¡ ÀÌ¸¸Å­ °¥ ¶§¸¶´Ù º¸±Ş Çï±â°¡ ÇÑ ¹ø ¿Â´Ù
+#define HELI_INTERVAL 600	// ì¹´ë©”ë¼ê°€ ì´ë§Œí¼ ê°ˆ ë•Œë§ˆë‹¤ ë³´ê¸‰ í—¬ê¸°ê°€ í•œ ë²ˆ ì˜¨ë‹¤
 
 class itemManager : public gameNode
 {
 private:
-	RECT _heliRC; // »óÅÂ¾ÆÀÌÅÛÀ» µå·ÓÇÏ´Â Çï±âÀ§Ä¡(ÇÏ³ª¸¸ ¿î¿ë)
-	RECT _prevHeliRC; // Á÷Àü Æ½ÀÇ _heliRC (·»´õ º¸°£¿ë)
-	bool _heliAppear; // Çï±â°¡ µîÀåÇÑ »óÅÂÀÎÁö
-	bool _heliUp;		// Çï±â°¡ ³»·Á¿Ã¸¸Å­ ³»·Á¿Ô´ÂÁö
-	bool _heliArr[MAPSIZEX / HELI_INTERVAL]; // ±¸°£¸¶´Ù Çï±â°¡ µîÀåÇß´ÂÁö
+	RECT _heliRC; // ìƒíƒœì•„ì´í…œì„ ë“œë¡­í•˜ëŠ” í—¬ê¸°ìœ„ì¹˜(í•˜ë‚˜ë§Œ ìš´ìš©)
+	RECT _prevHeliRC; // ì§ì „ í‹±ì˜ _heliRC (ë Œë” ë³´ê°„ìš©)
+	bool _heliAppear; // í—¬ê¸°ê°€ ë“±ì¥í•œ ìƒíƒœì¸ì§€
+	bool _heliUp;		// í—¬ê¸°ê°€ ë‚´ë ¤ì˜¬ë§Œí¼ ë‚´ë ¤ì™”ëŠ”ì§€
+	bool _heliArr[MAPSIZEX / HELI_INTERVAL]; // êµ¬ê°„ë§ˆë‹¤ í—¬ê¸°ê°€ ë“±ì¥í–ˆëŠ”ì§€
 	int _heliRegenCount;
 	float _wind;
 	
-	usingItemSlot _usingSlot[4];	// »ç¿ëÅÛ ½½·Ô (1~4 Å°)
-	bool _stateSlot[4];				// »óÅÂÅÛ º¸À¯ ¿©ºÎ (0 Ä³³í, 1 ¹Ì»çÀÏ, 2 ¸ÖÆ¼, 3 ½´ÆÛ = ¼Â ´Ù ¸ğÀ¸¸é)
+	usingItemSlot _usingSlot[4];	// ì‚¬ìš©í…œ ìŠ¬ë¡¯ (1~4 í‚¤)
+	bool _stateSlot[4];				// ìƒíƒœí…œ ë³´ìœ  ì—¬ë¶€ (0 ìºë…¼, 1 ë¯¸ì‚¬ì¼, 2 ë©€í‹°, 3 ìŠˆí¼ = ì…‹ ë‹¤ ëª¨ìœ¼ë©´)
 
-	vector<droppedItem*> _vDroppedItem; // ÇÊµåÀÇ ¾ÆÀÌÅÛ
+	vector<droppedItem*> _vDroppedItem; // í•„ë“œì˜ ì•„ì´í…œ
 
-	//ÀÌÇÏ´Â ÂüÁ¶¸¦ À§ÇØ
+	//ì´í•˜ëŠ” ì°¸ì¡°ë¥¼ ìœ„í•´
 	playerManager* _pm;
 	int _itemScore;
 
-	void collectStateItem(int type);			// »óÅÂÅÛÀ» ¸Ô¾úÀ» ¶§
-	void playEffectOnPlayer(const char* name);	// ÇÃ·¹ÀÌ¾î À§Ä¡¿¡ ÀÌÆåÆ®
+	void collectStateItem(int type);			// ìƒíƒœí…œì„ ë¨¹ì—ˆì„ ë•Œ
+	void playEffectOnPlayer(const char* name);	// í”Œë ˆì´ì–´ ìœ„ì¹˜ì— ì´í™íŠ¸
 
 public:
 	itemManager();
 	~itemManager();
 
-	virtual HRESULT init();	//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
-	virtual void release();	//¸Ş¸ğ¸® ÇØÁ¦ ÇÔ¼ö
-	virtual void update();	//¿¬»ê Àü¿ë
-	virtual void render();	//±×¸®±â Àü¿ë
+	virtual HRESULT init();	//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
+	virtual void release();	//ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜
+	virtual void update();	//ì—°ì‚° ì „ìš©
+	virtual void render();	//ê·¸ë¦¬ê¸° ì „ìš©
 
-	void generateUsingItem(); // È£Ãâ ¹ŞÀ¸¸é »ç¿ë¾ÆÀÌÅÛÀ» µå¶øÇÑ´Ù
-	void heliMove();		// Çï±â°¡ ÃÖÇÏÁ¡¿¡ µµ´ŞÇÏ¸é ¾ÆÀÌÅÛµå¶ø
+	void generateUsingItem(); // í˜¸ì¶œ ë°›ìœ¼ë©´ ì‚¬ìš©ì•„ì´í…œì„ ë“œëí•œë‹¤
+	void heliMove();		// í—¬ê¸°ê°€ ìµœí•˜ì ì— ë„ë‹¬í•˜ë©´ ì•„ì´í…œë“œë
 	void dropUsingItem();
-	void dropStateItem(float x, float y); // È£Ãâ ¹ŞÀ¸¸é »óÅÂ¾ÆÀÌÅÛÀ» ¸¸µç´Ù
+	void dropStateItem(float x, float y); // í˜¸ì¶œ ë°›ìœ¼ë©´ ìƒíƒœì•„ì´í…œì„ ë§Œë“ ë‹¤
 	void itemUpdate();
 	void getItem(int x);
 	void slotRender();
@@ -59,8 +59,8 @@ public:
 
 	void setPmMemoryAddressLink(playerManager* pm) { _pm = pm; }
 	
-	bool getStateSlot(int x) { return _stateSlot[x]; } // º¸±â¸¸ ÇÒ°Å´Ï±î ÂüÁ¶ÀÚ ¾øÀÌ ¾²ÀÚ
-	usingItemSlot& getUsingSlot(int x) {	return _usingSlot[x];	} // ºñ¿öÁà¾ßÇÏ´Ï±î ÂüÁ¶ÀÚ Æ÷ÇÔÇØ¼­..
+	bool getStateSlot(int x) { return _stateSlot[x]; } // ë³´ê¸°ë§Œ í• ê±°ë‹ˆê¹Œ ì°¸ì¡°ì ì—†ì´ ì“°ì
+	usingItemSlot& getUsingSlot(int x) {	return _usingSlot[x];	} // ë¹„ì›Œì¤˜ì•¼í•˜ë‹ˆê¹Œ ì°¸ì¡°ì í¬í•¨í•´ì„œ..
 	const vector<droppedItem*>& getVDroppedItem() const { return _vDroppedItem; }
 	const RECT& getRect() const { return _heliRC; }
 };

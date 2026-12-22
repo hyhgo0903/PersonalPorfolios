@@ -26,12 +26,12 @@ HRESULT image::setup(HDC hdc, HBITMAP bitmap, int width, int height, int blendWi
 	_imageInfo->width = width;
 	_imageInfo->height = height;
 
-	//¾ËÆÄºí·»µå ¼³Á¤
+	//ì•ŒíŒŒë¸”ë Œë“œ ì„¤ì •
 	_blendFunc.BlendFlags = 0;
 	_blendFunc.AlphaFormat = 0;
 	_blendFunc.BlendOp = AC_SRC_OVER;
 
-	// ¾ËÆÄºí·»µåÇÒ ¶§ ¹ÙÅÁÀ» Àá±ñ ¿Å°Ü µÑ ¹öÆÛ
+	// ì•ŒíŒŒë¸”ë Œë“œí•  ë•Œ ë°”íƒ•ì„ ì ê¹ ì˜®ê²¨ ë‘˜ ë²„í¼
 	_blendImage = new IMAGE_INFO;
 	_blendImage->loadType = LOAD_EMPTY;
 	_blendImage->hMemDC = CreateCompatibleDC(hdc);
@@ -48,7 +48,7 @@ HRESULT image::setup(HDC hdc, HBITMAP bitmap, int width, int height, int blendWi
 	return S_OK;
 }
 
-// ºó ºñÆ®¸Ê (¹é¹öÆÛ µî)
+// ë¹ˆ ë¹„íŠ¸ë§µ (ë°±ë²„í¼ ë“±)
 HRESULT image::init(int width, int height)
 {
 	if (_imageInfo != NULL) release();
@@ -83,8 +83,8 @@ HRESULT image::loadFile(const char* fileName, int width, int height, int frameX,
 	_fileName = new CHAR[len + 1];
 	strcpy_s(_fileName, len + 1, fileName);
 
-	_trans = trans;				//Æ¯Á¤ Ä®¶ó°ªÀ» ³¯¸±Áö ¿©ºÎ
-	_transColor = transColor;	//±× ³¯¸± Ä®¶ó°ª
+	_trans = trans;				//íŠ¹ì • ì¹¼ë¼ê°’ì„ ë‚ ë¦´ì§€ ì—¬ë¶€
+	_transColor = transColor;	//ê·¸ ë‚ ë¦´ ì¹¼ë¼ê°’
 	return S_OK;
 }
 
@@ -97,7 +97,7 @@ HRESULT image::init(const char * fileName, float x, float y, int width, int heig
 {
 	HRESULT result = loadFile(fileName, width, height, frameX, frameY, trans, transColor);
 	if (FAILED(result)) return result;
-	_imageInfo->x = x - (width / 2);	// ÁßÁ¡ ±âÁØ
+	_imageInfo->x = x - (width / 2);	// ì¤‘ì  ê¸°ì¤€
 	_imageInfo->y = y - (height / 2);
 	return S_OK;
 }
@@ -120,7 +120,7 @@ void image::release()
 		DeleteDC(_blendImage->hMemDC);
 
 		SAFE_DELETE(_imageInfo);
-		delete[] _fileName;	// new CHAR[] ·Î ¸¸µé¾úÀ¸´Ï delete[]
+		delete[] _fileName;	// new CHAR[] ë¡œ ë§Œë“¤ì—ˆìœ¼ë‹ˆ delete[]
 		_fileName = NULL;
 		SAFE_DELETE(_blendImage);
 
@@ -132,29 +132,29 @@ void image::release()
 
 void image::setTransColor(BOOL trans, COLORREF transColor)
 {
-	_trans = trans;				//Æ¯Á¤ Ä®¶ó°ªÀ» ³¯¸±Áö ¿©ºÎ
-	_transColor = transColor;	//±× ³¯¸± Ä®¶ó°ª
+	_trans = trans;				//íŠ¹ì • ì¹¼ë¼ê°’ì„ ë‚ ë¦´ì§€ ì—¬ë¶€
+	_transColor = transColor;	//ê·¸ ë‚ ë¦´ ì¹¼ë¼ê°’
 }
 
 void image::blit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY)
 {
 	if (_trans)
-	{ // Åõ¸í»ö(_transColor)Àº »©°í º¹»ç
+	{ // íˆ¬ëª…ìƒ‰(_transColor)ì€ ë¹¼ê³  ë³µì‚¬
 		GdiTransparentBlt(hdc, destX, destY, width, height,
 			_imageInfo->hMemDC, sourX, sourY, width, height, _transColor);
 	}
 	else
-	{ // DC¿µ¿ª °£ÀÇ °í¼Óº¹»ç, º¯Çü¾øÀÌ
+	{ // DCì˜ì—­ ê°„ì˜ ê³ ì†ë³µì‚¬, ë³€í˜•ì—†ì´
 		BitBlt(hdc, destX, destY, width, height, _imageInfo->hMemDC, sourX, sourY, SRCCOPY);
 	}
 }
 
 void image::alphaBlit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY, BYTE alpha)
 {
-	_blendFunc.SourceConstantAlpha = alpha; // Åõ¸íµµ 0 ~ 255
+	_blendFunc.SourceConstantAlpha = alpha; // íˆ¬ëª…ë„ 0 ~ 255
 
 	if (_trans)
-	{ // ¹ÙÅÁÀ» ÀÓ½Ã ¹öÆÛ·Î ¿Å±â°í -> ±× À§¿¡ Åõ¸í»ö »©°í ±×¸° ´ÙÀ½ -> ÅëÂ°·Î ¹İÅõ¸íÇÏ°Ô µ¤´Â´Ù
+	{ // ë°”íƒ•ì„ ì„ì‹œ ë²„í¼ë¡œ ì˜®ê¸°ê³  -> ê·¸ ìœ„ì— íˆ¬ëª…ìƒ‰ ë¹¼ê³  ê·¸ë¦° ë‹¤ìŒ -> í†µì§¸ë¡œ ë°˜íˆ¬ëª…í•˜ê²Œ ë®ëŠ”ë‹¤
 		BitBlt(_blendImage->hMemDC, 0, 0, width, height, hdc, destX, destY, SRCCOPY);
 		GdiTransparentBlt(_blendImage->hMemDC, 0, 0, width, height,
 			_imageInfo->hMemDC, sourX, sourY, width, height, _transColor);
@@ -171,7 +171,7 @@ void image::render(HDC hdc)
 	blit(hdc, 0, 0, _imageInfo->width, _imageInfo->height, 0, 0);
 }
 
-//·»´õÇÔ¼ö(»Ñ¸±DC, left, top)
+//ë Œë”í•¨ìˆ˜(ë¿Œë¦´DC, left, top)
 void image::render(HDC hdc, int destX, int destY)
 {
 	blit(hdc, destX, destY, _imageInfo->width, _imageInfo->height, 0, 0);
@@ -211,7 +211,7 @@ void image::alphaRender(HDC hdc, int destX, int destY, int sourX, int sourY, int
 	alphaBlit(hdc, destX, destY, sourWidth, sourHeight, sourX, sourY, alpha);
 }
 
-// È°¿ë¿¹: Àû, ÅÊÅ©, ¶³¾îÁø ¾ÆÀÌÅÛÃ³·³ »ç¶óÁö°Å³ª ±ôºıÀÌ´Â ¾Ö´Ï¸ŞÀÌ¼Ç
+// í™œìš©ì˜ˆ: ì , íƒ±í¬, ë–¨ì–´ì§„ ì•„ì´í…œì²˜ëŸ¼ ì‚¬ë¼ì§€ê±°ë‚˜ ê¹œë¹¡ì´ëŠ” ì• ë‹ˆë©”ì´ì…˜
 void image::alphaFrameRender(HDC hdc, int destX, int destY, BYTE alpha)
 {
 	alphaBlit(hdc, destX, destY, _imageInfo->frameWidth, _imageInfo->frameHeight,
@@ -226,7 +226,7 @@ void image::alphaFrameRender(HDC hdc, int destX, int destY, int currentFrameX, i
 	alphaFrameRender(hdc, destX, destY, alpha);
 }
 
-//¾Ö´Ï¸ŞÀÌ¼Ç ·»´õ¿ë ÇÔ¼ö
+//ì• ë‹ˆë©”ì´ì…˜ ë Œë”ìš© í•¨ìˆ˜
 void image::aniRender(HDC hdc, int destX, int destY, animation * ani)
 {
 	render(hdc, destX, destY, ani->getFramePos().x, ani->getFramePos().y,
@@ -238,7 +238,7 @@ void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 	if (offSetX < 0) offSetX = _imageInfo->width + (offSetX % _imageInfo->width);
 	if (offSetY < 0) offSetY = _imageInfo->height + (offSetY % _imageInfo->height);
 
-	//¹üÀ§¸¦ ±¸ÇÏÀÚ
+	//ë²”ìœ„ë¥¼ êµ¬í•˜ì
 	int sourWidth;
 	int sourHeight;
 
@@ -252,14 +252,14 @@ void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 
 	for (int y = 0; y < drawAreaH; y += sourHeight)
 	{
-		//±×·Á¿Í¾ßÇÒ ¿µ¿ª¸¸Å­À» ±¸ÇØÁÜ
+		//ê·¸ë ¤ì™€ì•¼í•  ì˜ì—­ë§Œí¼ì„ êµ¬í•´ì¤Œ
 		rcSour.top = (y + offSetY) % _imageInfo->height;
 		rcSour.bottom = _imageInfo->height;
 
-		//±×·Á¿Ã ¿µ¿ª ±¸ÇØÁÜ
+		//ê·¸ë ¤ì˜¬ ì˜ì—­ êµ¬í•´ì¤Œ
 		sourHeight = rcSour.bottom - rcSour.top;
 
-		//´Ù½Ã »Ñ·Á¾ßÇÒ ¿µ¿ªÀ» ¼¼ÆÃÇØ¼­ ·»´õ·Î »Ñ¸± ¿¹Á¤ÀÓ.
+		//ë‹¤ì‹œ ë¿Œë ¤ì•¼í•  ì˜ì—­ì„ ì„¸íŒ…í•´ì„œ ë Œë”ë¡œ ë¿Œë¦´ ì˜ˆì •ì„.
 		if (y + sourHeight > drawAreaH)
 		{
 			rcSour.bottom -= (y + sourHeight) - drawAreaH;
@@ -271,7 +271,7 @@ void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 
 		for (int x = 0; x < drawAreaW; x += sourWidth)
 		{
-			//±×·Á¿Í¾ßÇÒ ¿µ¿ª¸¸Å­À» ±¸ÇØÁÜ
+			//ê·¸ë ¤ì™€ì•¼í•  ì˜ì—­ë§Œí¼ì„ êµ¬í•´ì¤Œ
 			rcSour.left = (x + offSetX) % _imageInfo->width;
 			rcSour.right = _imageInfo->width;
 
@@ -295,14 +295,14 @@ void image::loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY)
 }
 
 void image::resizedRender(HDC hdc, int destX, int destY, int sourWidth, int sourHeight)
-{ // Å©±â¸¦ ¹Ù²ã¼­ (¿øº» ÀüÃ¼¸¦ sourWidth x sourHeight ·Î)
+{ // í¬ê¸°ë¥¼ ë°”ê¿”ì„œ (ì›ë³¸ ì „ì²´ë¥¼ sourWidth x sourHeight ë¡œ)
 	if (_trans)
-	{ // Åõ¸íÀÌ¶û Å©±âÁ¶Á¤À» °°ÀÌ ÇØÁØ´Ù
+	{ // íˆ¬ëª…ì´ë‘ í¬ê¸°ì¡°ì •ì„ ê°™ì´ í•´ì¤€ë‹¤
 		TransparentBlt(hdc, destX, destY, sourWidth, sourHeight,
 			_imageInfo->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height, _transColor);
 	}
 	else
-	{ // Å©±âÁ¶Á¤¸¸
+	{ // í¬ê¸°ì¡°ì •ë§Œ
 		StretchBlt(hdc, destX, destY, sourWidth, sourHeight,
 			_imageInfo->hMemDC, 0, 0, _imageInfo->width, _imageInfo->height, SRCCOPY);
 	}

@@ -4,7 +4,7 @@
 //======================================
 
 //Line
-//       ¼±±ß±âÇÔ¼ö (»Ñ¸±DC, ½ÃÀÛX, ½ÃÀÛY, ³¡X, ³¡Y)
+//       ì„ ê¸‹ê¸°í•¨ìˆ˜ (ë¿Œë¦´DC, ì‹œì‘X, ì‹œì‘Y, ëX, ëY)
 inline void LineMake(HDC hdc, int x1, int y1, int x2, int y2)
 {
 	MoveToEx(hdc, x1, y1, NULL);
@@ -34,7 +34,7 @@ inline RECT RectMakeCenter(int x, int y, int width, int height)
 }
 
 //Rectangle
-//x,yÁÂÇ¥¸¦ ±âÁØÀ¸·Î Å©±â¸¸Å­ »ç°¢ÇüÀÌ »ı¼ºµÊ
+//x,yì¢Œí‘œë¥¼ ê¸°ì¤€ìœ¼ë¡œ í¬ê¸°ë§Œí¼ ì‚¬ê°í˜•ì´ ìƒì„±ë¨
 inline void RectangleMake(HDC hdc, int x, int y, int width, int height)
 {
 	Rectangle(hdc, x, y, x + width, y + height);

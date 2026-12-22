@@ -25,10 +25,10 @@ image* imageManager::addImage(string strKey, int width, int height)
 {
 	image* img = findImage(strKey);
 
-	//ÇØ´ç ÀÌ¹ÌÁö°¡ ÀÖÀ¸¸é ±× ÀÌ¹ÌÁö¸¦ ¹ÝÈ¯ÇØ¶ó
+	//í•´ë‹¹ ì´ë¯¸ì§€ê°€ ìžˆìœ¼ë©´ ê·¸ ì´ë¯¸ì§€ë¥¼ ë°˜í™˜í•´ë¼
 	if (img) return img;
 	
-	//¾øÀ¸¸é »õ·Î ÇÏ³ª ÇÒ´çÇØÁà¶ó
+	//ì—†ìœ¼ë©´ ìƒˆë¡œ í•˜ë‚˜ í• ë‹¹í•´ì¤˜ë¼
 	img = new image;
 
 	if (FAILED(img->init(width, height)))
@@ -47,10 +47,10 @@ image* imageManager::addImage(string strKey, const char * fileName, int width, i
 {
 	image* img = findImage(strKey);
 
-	//ÇØ´ç ÀÌ¹ÌÁö°¡ ÀÖÀ¸¸é ±× ÀÌ¹ÌÁö¸¦ ¹ÝÈ¯ÇØ¶ó
+	//í•´ë‹¹ ì´ë¯¸ì§€ê°€ ìžˆìœ¼ë©´ ê·¸ ì´ë¯¸ì§€ë¥¼ ë°˜í™˜í•´ë¼
 	if (img) return img;
 
-	//¾øÀ¸¸é »õ·Î ÇÏ³ª ÇÒ´çÇØÁà¶ó
+	//ì—†ìœ¼ë©´ ìƒˆë¡œ í•˜ë‚˜ í• ë‹¹í•´ì¤˜ë¼
 	img = new image;
 
 	if (FAILED(img->init(fileName, width, height, trans, transColor)))
@@ -69,10 +69,10 @@ image * imageManager::addFrameImage(string strKey, const char * fileName, float 
 {
 	image* img = findImage(strKey);
 
-	//ÇØ´ç ÀÌ¹ÌÁö°¡ ÀÖÀ¸¸é ±× ÀÌ¹ÌÁö¸¦ ¹ÝÈ¯ÇØ¶ó
+	//í•´ë‹¹ ì´ë¯¸ì§€ê°€ ìžˆìœ¼ë©´ ê·¸ ì´ë¯¸ì§€ë¥¼ ë°˜í™˜í•´ë¼
 	if (img) return img;
 
-	//¾øÀ¸¸é »õ·Î ÇÏ³ª ÇÒ´çÇØÁà¶ó
+	//ì—†ìœ¼ë©´ ìƒˆë¡œ í•˜ë‚˜ í• ë‹¹í•´ì¤˜ë¼
 	img = new image;
 
 	if (FAILED(img->init(fileName, x, y, width, height, frameX, frameY, trans, transColor)))
@@ -91,10 +91,10 @@ image * imageManager::addFrameImage(string strKey, const char * fileName, int wi
 {
 	image* img = findImage(strKey);
 
-	//ÇØ´ç ÀÌ¹ÌÁö°¡ ÀÖÀ¸¸é ±× ÀÌ¹ÌÁö¸¦ ¹ÝÈ¯ÇØ¶ó
+	//í•´ë‹¹ ì´ë¯¸ì§€ê°€ ìžˆìœ¼ë©´ ê·¸ ì´ë¯¸ì§€ë¥¼ ë°˜í™˜í•´ë¼
 	if (img) return img;
 
-	//¾øÀ¸¸é »õ·Î ÇÏ³ª ÇÒ´çÇØÁà¶ó
+	//ì—†ìœ¼ë©´ ìƒˆë¡œ í•˜ë‚˜ í• ë‹¹í•´ì¤˜ë¼
 	img = new image;
 
 	if (FAILED(img->init(fileName, width, height, frameX, frameY, trans, transColor)))
@@ -113,7 +113,7 @@ image* imageManager::findImage(const string& strKey)
 {
 	mapImageIter key = _mImageList.find(strKey);
 
-	//Ã£¾Ò´Ù
+	//ì°¾ì•˜ë‹¤
 	if (key != _mImageList.end())
 	{
 		return key->second;
@@ -189,10 +189,10 @@ void imageManager::loopRender(string strKey, HDC hdc, const LPRECT drawArea, int
 }
 
 
-// ÀÚÃ¼ Á¦ÀÛ ÇÔ¼öµé
+// ìžì²´ ì œìž‘ í•¨ìˆ˜ë“¤
 
 void imageManager::resizedRender(string strKey, HDC hdc, int destX, int destY, int sourWidth, int sourHeight)
-{ // ÇÁ·¹ÀÓ·»´õÀÇ ¸®»çÀÌÁî¹öÀüÀº Â÷Â÷ »ý°¢..
+{ // í”„ë ˆìž„ë Œë”ì˜ ë¦¬ì‚¬ì´ì¦ˆë²„ì „ì€ ì°¨ì°¨ ìƒê°..
 	image* img = findImage(strKey);
 	if (img) img->resizedRender(hdc, destX, destY, sourWidth, sourHeight);
 }

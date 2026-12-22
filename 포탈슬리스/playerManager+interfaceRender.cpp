@@ -1,17 +1,17 @@
 #include "stdafx.h"
 #include "playerManager.h"
 
-// ÇÃ·¹ÀÌ¾î °ü·Ã °ª¿¡ µû¶ó ÀÎÅÍÆäÀÌ½º¿¡ Ãß°¡ÇØÁØ´Ù
+// í”Œë ˆì´ì–´ ê´€ë ¨ ê°’ì— ë”°ë¼ ì¸í„°í˜ì´ìŠ¤ì— ì¶”ê°€í•´ì¤€ë‹¤
 void playerManager::interfaceRender()
 {
-	// Ã¼·Â(30% ÀÌÇÏ¸é »¡°­) / ÆÄ¿ö / µô·¹ÀÌ ¹Ù : ÃÖ´ë 403px
+	// ì²´ë ¥(30% ì´í•˜ë©´ ë¹¨ê°•) / íŒŒì›Œ / ë”œë ˆì´ ë°” : ìµœëŒ€ 403px
 	const float hpWidth = 403.0f * _tank.currentHP / _tank.maxHP;
-	if (_tank.currentHP / _tank.maxHP > 0.3f) FINDIMG("ÃÊ·Ï¹Ù")->render(getMemDC(), GETCAM + 279, 452, 0, 0, hpWidth, 20);
-	else FINDIMG("»¡°­¹Ù")->render(getMemDC(), GETCAM + 279, 452, 0, 0, hpWidth, 20); // »¡ÇÇ´Â ÆÄ¿ö ÀçÈ°¿ë
-	FINDIMG("»¡°­¹Ù")->render(getMemDC(), GETCAM + 279, 475, 0, 0, 403.0f*_tank.currentPower / _tank.maxPower, 20);
-	FINDIMG("ÆÄ¶û¹Ù")->render(getMemDC(), GETCAM + 279, 497, 0, 0, 403.0f*_tank.currentDelay / _tank.maxDelay, 20);
+	if (_tank.currentHP / _tank.maxHP > 0.3f) FINDIMG("ì´ˆë¡ë°”")->render(getMemDC(), GETCAM + 279, 452, 0, 0, hpWidth, 20);
+	else FINDIMG("ë¹¨ê°•ë°”")->render(getMemDC(), GETCAM + 279, 452, 0, 0, hpWidth, 20); // ë¹¨í”¼ëŠ” íŒŒì›Œ ì¬í™œìš©
+	FINDIMG("ë¹¨ê°•ë°”")->render(getMemDC(), GETCAM + 279, 475, 0, 0, 403.0f*_tank.currentPower / _tank.maxPower, 20);
+	FINDIMG("íŒŒë‘ë°”")->render(getMemDC(), GETCAM + 279, 497, 0, 0, 403.0f*_tank.currentDelay / _tank.maxDelay, 20);
 
-	// °¢µµ±â : ÃÊ·Ï = ¿òÁ÷ÀÏ ¼ö ÀÖ´Â ¹üÀ§, »¡°­ = Áö±İ °¢µµ
+	// ê°ë„ê¸° : ì´ˆë¡ = ì›€ì§ì¼ ìˆ˜ ìˆëŠ” ë²”ìœ„, ë¹¨ê°• = ì§€ê¸ˆ ê°ë„
 	const bool aimRight = _tank.angle < PI / 2;
 	HPEN pen = CreatePen(PS_SOLID, 1, RGB(0, 150, 0));
 	HPEN oldPen = (HPEN)SelectObject(getMemDC(), pen);
@@ -24,20 +24,20 @@ void playerManager::interfaceRender()
 	drawAngleLine(_tank.angle);
 	SelectObject(getMemDC(), oldPen);	DeleteObject(pen);
 
-	// ÀÏ¹İ°ø°İÀÎÁö Æ¯¼ö°ø°İÀÎÁö
-	FINDIMG("¸ğµå")->render(getMemDC(), GETCAM + (_specialCount == 2 ? 152 : 4), 496);
+	// ì¼ë°˜ê³µê²©ì¸ì§€ íŠ¹ìˆ˜ê³µê²©ì¸ì§€
+	FINDIMG("ëª¨ë“œ")->render(getMemDC(), GETCAM + (_specialCount == 2 ? 152 : 4), 496);
 
-	// ÇöÀç ¹«½¼ ÅÊÅ©ÀÎÁö (±×¸² ¼ø¼­´Â ¹Ì»çÀÏ, ¸ÖÆ¼, Ä³³í, ½´ÆÛ)
+	// í˜„ì¬ ë¬´ìŠ¨ íƒ±í¬ì¸ì§€ (ê·¸ë¦¼ ìˆœì„œëŠ” ë¯¸ì‚¬ì¼, ë©€í‹°, ìºë…¼, ìŠˆí¼)
 	static const int TANK_ICON_FRAME[4] = { 2, 0, 1, 3 }; // [CANNON, MISSILE, MULTI, SUPER]
-	FINDIMG("ÇöÀçÅÊÅ©")->frameRender(getMemDC(), GETCAM + 200, 422, TANK_ICON_FRAME[_tank.type], 0);
+	FINDIMG("í˜„ì¬íƒ±í¬")->frameRender(getMemDC(), GETCAM + 200, 422, TANK_ICON_FRAME[_tank.type], 0);
 
-	// °¢µµ ¾È³»
+	// ê°ë„ ì•ˆë‚´
 	char str[256];
 	SetBkMode(getMemDC(), TRANSPARENT);
 	int angle = _tank.angle * 180 / PI;
 	if (angle == 9) angle = 10;
 	else if (angle == 99) angle = 100;
-	else if (angle == 169) angle = 170; // Á» ±¸Áú±¸ÁúÇÏÁö¸¸ Ç¥½Ã ¸ÖÂÄÇÏ°Ô
+	else if (angle == 169) angle = 170; // ì¢€ êµ¬ì§ˆêµ¬ì§ˆí•˜ì§€ë§Œ í‘œì‹œ ë©€ì©¡í•˜ê²Œ
 	sprintf_s(str, "%d", angle);
 	SetTextColor(getMemDC(), RGB(255, 255, 255));
 	TextOut(getMemDC(), GETCAM + 82, 476, str, strlen(str));
@@ -55,7 +55,7 @@ void playerManager::interfaceRender()
 }
 
 void playerManager::drawAngleLine(float angle)
-{ // °¢µµ±â Áß½É(92, 462)¿¡¼­ ¹İÁö¸§ 10 ~ 55
+{ // ê°ë„ê¸° ì¤‘ì‹¬(92, 462)ì—ì„œ ë°˜ì§€ë¦„ 10 ~ 55
 	LineMake(getMemDC(), GETCAM + 92 + 10 * cosf(angle), 462 - 10 * sinf(angle),
 		GETCAM + 92 + 55 * cosf(angle), 462 - 55 * sinf(angle));
 }

@@ -19,16 +19,16 @@ public:
 	HRESULT init();
 	void release();
 
-	//Å°¸¦ ÇÑ ¹ø¸¸ ´­·¶´Ù¸é
+	//í‚¤ë¥¼ í•œ ë²ˆë§Œ ëˆŒë €ë‹¤ë©´
 	bool isOnceKeyDown(int key);
 
-	//Å°¸¦ ´­·¶´Ù°¡ ¶¼¸é
+	//í‚¤ë¥¼ ëˆŒë €ë‹¤ê°€ ë–¼ë©´
 	bool isOnceKeyUp(int key);
 
-	//Å°¸¦ °è¼Ó ´©¸£°í ÀÖÀ¸¸é
+	//í‚¤ë¥¼ ê³„ì† ëˆ„ë¥´ê³  ìˆìœ¼ë©´
 	bool isStayKeyDown(int key);
 
-	//Å°°¡ Åä±ÛµÇ¸é(?) 
+	//í‚¤ê°€ í† ê¸€ë˜ë©´(?) 
 	bool isToggleKey(int key);
 
 	const bitset<KEYMAX>& getKeyUp() const { return _keyUp; }

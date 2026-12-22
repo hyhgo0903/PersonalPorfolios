@@ -5,18 +5,18 @@
 
 namespace
 {
-	// ³­ÀÌµµº° (0 ½¬¿ò, 1 º¸Åë, 2 ¾î·Á¿ò)
-	const float DIFFICULTY_HP[3] = { 500, 100, 50 };		// ÃÖ´ë Ã¼·Â
-	const float DIFFICULTY_DAMAGE[3] = { 2, 1, 0.5f };	// °ø°İ µô °è¼ö
+	// ë‚œì´ë„ë³„ (0 ì‰¬ì›€, 1 ë³´í†µ, 2 ì–´ë ¤ì›€)
+	const float DIFFICULTY_HP[3] = { 500, 100, 50 };		// ìµœëŒ€ ì²´ë ¥
+	const float DIFFICULTY_DAMAGE[3] = { 2, 1, 0.5f };	// ê³µê²© ë”œ ê³„ìˆ˜
 
-	// »ç¿ëÅÛ ÀÌÆåÆ® (´õºíÆÄÀÌ¾î, ÆÄ¿ö¾÷, ½¯µå, ¸®Æä¾î ¼ø) : ÇÁ·¹ÀÓ ¼ö¿Í ÅÊÅ© ±âÁØ ±×¸² À§Ä¡
+	// ì‚¬ìš©í…œ ì´í™íŠ¸ (ë”ë¸”íŒŒì´ì–´, íŒŒì›Œì—…, ì‰´ë“œ, ë¦¬í˜ì–´ ìˆœ) : í”„ë ˆì„ ìˆ˜ì™€ íƒ±í¬ ê¸°ì¤€ ê·¸ë¦¼ ìœ„ì¹˜
 	struct itemEffectSpec { const char* imageKey; int frames; int offX, offY; };
 	const itemEffectSpec ITEM_EFFECT[4] =
 	{
-		{ "¹Ù¶÷ÀÌÆåÆ®", 6,  -2, -25 },
-		{ "º°ÀÌÆåÆ®",   4, -16, -12 },
-		{ "½¯µåÀÌÆåÆ®", 5, -21, -20 },
-		{ "ÈúÀÌÆåÆ®",   9, -14, -12 },
+		{ "ë°”ëŒì´í™íŠ¸", 6,  -2, -25 },
+		{ "ë³„ì´í™íŠ¸",   4, -16, -12 },
+		{ "ì‰´ë“œì´í™íŠ¸", 5, -21, -20 },
+		{ "íì´í™íŠ¸",   9, -14, -12 },
 	};
 }
 
@@ -25,10 +25,10 @@ HRESULT playerManager::init(int data)
 	_difficulty = data / 10;
 	_selectedTank = data % 10;
 	
-	EFFECTMANAGER->addEffect("change", "image/effectchange.bmp", 800, 40, 40, 40, 1.0f, 0.6f, 20); // ÅÊÅ© ±³Ã¼ ÀÌÆåÆ®
+	EFFECTMANAGER->addEffect("change", "image/effectchange.bmp", 800, 40, 40, 40, 1.0f, 0.6f, 20); // íƒ±í¬ êµì²´ ì´í™íŠ¸
 	loadImages();
 
-	_tank.type = static_cast<type>(_selectedTank); // 0Ä³³í 1¹Ì»çÀÏ 2¸ÖÆ¼
+	_tank.type = static_cast<type>(_selectedTank); // 0ìºë…¼ 1ë¯¸ì‚¬ì¼ 2ë©€í‹°
 
 	_isGameOver = false;
 	_tank.x = 50;
@@ -66,25 +66,25 @@ void playerManager::release()
 
 void playerManager::update()
 {
-	_prevRc = _tank.rc;	// ·»´õ º¸°£¿ë : ÀÌ¹ø Æ½ ½ÃÀÛ À§Ä¡
-	CAMERAMANAGER->focusOnRect(_tank.rc, 2);	// È­¸é¿¡ ¸ÂÃçÁÖ´Â ÇÔ¼ö
-	keyInput();			// Å°ÀÔ·Â
-	tankMove();			// ÇÈ¼¿Ãæµ¹ ¹× Áß·ÂµîÀ¸·Î ÅÊÅ©ÀÌµ¿
+	_prevRc = _tank.rc;	// ë Œë” ë³´ê°„ìš© : ì´ë²ˆ í‹± ì‹œì‘ ìœ„ì¹˜
+	CAMERAMANAGER->focusOnRect(_tank.rc, 2);	// í™”ë©´ì— ë§ì¶°ì£¼ëŠ” í•¨ìˆ˜
+	keyInput();			// í‚¤ì…ë ¥
+	tankMove();			// í”½ì…€ì¶©ëŒ ë° ì¤‘ë ¥ë“±ìœ¼ë¡œ íƒ±í¬ì´ë™
 	delayReduce();
 	animationUpdate();
 
-	for (int i = 0; i < 4; ++i) // ¾ÆÀÌÅÛ Áö¼Ó½Ã°£ µ¹°í ÇÁ·¹ÀÓµµ µ¹°í ³» ¸Ó¸®µµ µ¹°í
+	for (int i = 0; i < 4; ++i) // ì•„ì´í…œ ì§€ì†ì‹œê°„ ëŒê³  í”„ë ˆì„ë„ ëŒê³  ë‚´ ë¨¸ë¦¬ë„ ëŒê³ 
 	{
 		if (!_usingItem[i]) continue;
-		if (_itemDuration[i] < ITEMDURATION) ++_itemDuration[i]; // Áö¼Ó½Ã°£ Ã¤¿ì±â
-		else _usingItem[i] = false;								// Ã¡À¸¸é ²ô±â
-		if (_itemDuration[i] % 6 == 0)							// ¾Ö´Ï¸ŞÀÌ¼ÇÀº 0.1ÃÊ¸¶´Ù °»½ÅÇÏ´Â°É·Î
+		if (_itemDuration[i] < ITEMDURATION) ++_itemDuration[i]; // ì§€ì†ì‹œê°„ ì±„ìš°ê¸°
+		else _usingItem[i] = false;								// ì°¼ìœ¼ë©´ ë„ê¸°
+		if (_itemDuration[i] % 6 == 0)							// ì• ë‹ˆë©”ì´ì…˜ì€ 0.1ì´ˆë§ˆë‹¤ ê°±ì‹ í•˜ëŠ”ê±¸ë¡œ
 		{
 			++_effectFrameX[i];
-			if (_effectFrameX[i] >= ITEM_EFFECT[i].frames) _effectFrameX[i] = 0; // ³¡ ÇÁ·¹ÀÓ ³ÑÀ¸¸é Ã³À½À¸·Î
+			if (_effectFrameX[i] >= ITEM_EFFECT[i].frames) _effectFrameX[i] = 0; // ë í”„ë ˆì„ ë„˜ìœ¼ë©´ ì²˜ìŒìœ¼ë¡œ
 		}
 	}
-	if (_usingItem[REPAIR]) // È¸º¹ÁßÀÌ¸é È¸º¹À» ÇÕ´Ï´ç
+	if (_usingItem[REPAIR]) // íšŒë³µì¤‘ì´ë©´ íšŒë³µì„ í•©ë‹ˆë‹¹
 	{
 		if (_difficulty == 0) _tank.currentHP += 1.5f;
 		_tank.currentHP += 0.5f;
@@ -93,11 +93,11 @@ void playerManager::update()
 			_tank.currentHP = _tank.maxHP;
 			_usingItem[REPAIR] = false;
 		}
-	} // µô°è¼ö °è»êÀº ¿©±â¼­
-	_damageCoefficient = DIFFICULTY_DAMAGE[_difficulty]; // ³­ÀÌµµ º°·Î µôº¸Á¤
-	if (_usingItem[POWERUP]) _damageCoefficient *= 2; // ÆÄ¿ö¾÷¾ÆÀÌÅÛ »ç¿ë½Ã µô2¹è
-	if (_im->getStateSlot(0)) _damageCoefficient *= 1.5; // Ä³³í»óÅÂÅÛ º¸À¯½Ã µô1.5¹è
-	_isInvincible = _usingItem[SHIELD] || _isBlink; // ±ôºıÀÌ°Å³ª ½¯µå»ç¿ëÁßÀÌ¸é ¹«Àû
+	} // ë”œê³„ìˆ˜ ê³„ì‚°ì€ ì—¬ê¸°ì„œ
+	_damageCoefficient = DIFFICULTY_DAMAGE[_difficulty]; // ë‚œì´ë„ ë³„ë¡œ ë”œë³´ì •
+	if (_usingItem[POWERUP]) _damageCoefficient *= 2; // íŒŒì›Œì—…ì•„ì´í…œ ì‚¬ìš©ì‹œ ë”œ2ë°°
+	if (_im->getStateSlot(0)) _damageCoefficient *= 1.5; // ìºë…¼ìƒíƒœí…œ ë³´ìœ ì‹œ ë”œ1.5ë°°
+	_isInvincible = _usingItem[SHIELD] || _isBlink; // ê¹œë¹¡ì´ê±°ë‚˜ ì‰´ë“œì‚¬ìš©ì¤‘ì´ë©´ ë¬´ì 
 	if (_isBlink && _blinkCount % 10 < 5) _alphaValue= 100;
 	if (_isBlink && _blinkCount % 10 > 4) _alphaValue = 200;
 	if (_isBlink && _blinkCount < 120) _blinkCount++;
@@ -109,7 +109,7 @@ void playerManager::update()
 	}
 	test();
 	if (_tank.currentHP <= 0 && _difficulty != 0)
-	{ // ½Ã¿¬¿ë ³­ÀÌµµ »©¸é °ÔÀÓ¿À¹ö¾À ¼ÒÈ¯
+	{ // ì‹œì—°ìš© ë‚œì´ë„ ë¹¼ë©´ ê²Œì„ì˜¤ë²„ì”¬ ì†Œí™˜
 		_isGameOver = true;
 	}
 	if (_tank.currentHP < 0) _tank.currentHP = 0;
@@ -117,8 +117,8 @@ void playerManager::update()
 
 void playerManager::render()
 {
-	RECT rc = renderRect(_prevRc, _tank.rc); // º¸°£µÈ À§Ä¡¿¡ ±×¸°´Ù
-	for (int i = 0; i < 4; ++i) // »ç¿ëÅÛ ÀÌÆåÆ® (ÅÊÅ© µÚ¿¡)
+	RECT rc = renderRect(_prevRc, _tank.rc); // ë³´ê°„ëœ ìœ„ì¹˜ì— ê·¸ë¦°ë‹¤
+	for (int i = 0; i < 4; ++i) // ì‚¬ìš©í…œ ì´í™íŠ¸ (íƒ±í¬ ë’¤ì—)
 	{
 		if (!_usingItem[i]) continue;
 		_itemEffectImage[i]->frameRender(getMemDC(), rc.left + ITEM_EFFECT[i].offX, rc.top + ITEM_EFFECT[i].offY, _effectFrameX[i], 0);
@@ -126,33 +126,33 @@ void playerManager::render()
 
 	if (KEYMANAGER->isToggleKey(VK_TAB)) Rectangle(getMemDC(), rc);
 	stateRender(rc);	interfaceRender();
-	for (int i = 0; i < 4; i++) // ÀÌ¿ëÁßÀÌ¸é Ç¥½ÃÇØÁÜ
+	for (int i = 0; i < 4; i++) // ì´ìš©ì¤‘ì´ë©´ í‘œì‹œí•´ì¤Œ
 	{
 		if (!_usingItem[i]) continue;
-		// ³¡³ª±â 2ÃÊ ÀüºÎÅÍ´Â ±ôºıÀÌ°Ô (ÀÏºÎ Æ½¿£ ¾È ±×¸²)
+		// ëë‚˜ê¸° 2ì´ˆ ì „ë¶€í„°ëŠ” ê¹œë¹¡ì´ê²Œ (ì¼ë¶€ í‹±ì—” ì•ˆ ê·¸ë¦¼)
 		if (_itemDuration[i] > ITEMDURATION - 120 && _itemDuration[i] % 20 > 9) continue;
-		FINDIMG("»ç¿ëÅÛ¹öÇÁÇ¥½Ã")->alphaFrameRender(getMemDC(), GETCAM+63*i, 0, i, 0, 150);
+		FINDIMG("ì‚¬ìš©í…œë²„í”„í‘œì‹œ")->alphaFrameRender(getMemDC(), GETCAM+63*i, 0, i, 0, 150);
 	}
 }
 
-// ÅÊÅ© ÀÌµ¿(ÇÈ¼¿Ãæµ¹, Áß·Â¿µÇâ)
+// íƒ±í¬ ì´ë™(í”½ì…€ì¶©ëŒ, ì¤‘ë ¥ì˜í–¥)
 void playerManager::tankMove()
 {
-	// RECT¹ÙÅÒ ±âÁØÀ¸·Î ¹ÙÅÒ-4 ~ ¹ÙÅÒ+7 ±îÁö Å½Áö
+	// RECTë°”í…€ ê¸°ì¤€ìœ¼ë¡œ ë°”í…€-4 ~ ë°”í…€+7 ê¹Œì§€ íƒì§€
 	const int probeY = _tank.rc.bottom;
 	for (int i = probeY - 4; i < probeY + 8; ++i)
 	{
 		if (getMapPixel(_tank.x, i) != PIXEL_EMPTY && _tank.y > 0)
-		{ // ºó °ø°£ÀÌ ¾Æ´Ô -> ÂøÁöÇÑ »óÅÂ
+		{ // ë¹ˆ ê³µê°„ì´ ì•„ë‹˜ -> ì°©ì§€í•œ ìƒíƒœ
 			if (_tank.jumpPower <= 0)
 			{
-				_tank.isJump = false; _tank.jumpPower = 0; // Á¡ÇÁ²ô±â				
-				_tank.y = i - TANKHEIGHT / 2; break;	// ÅÊÅ©¹Øº¯ ¸ÂÃçÁÜ
+				_tank.isJump = false; _tank.jumpPower = 0; // ì í”„ë„ê¸°				
+				_tank.y = i - TANKHEIGHT / 2; break;	// íƒ±í¬ë°‘ë³€ ë§ì¶°ì¤Œ
 			}
 		}
-		if (probeY + 7 == i) // ³¡±îÁö °¬´Âµ¥ ¾ÈÂøÁö
+		if (probeY + 7 == i) // ëê¹Œì§€ ê°”ëŠ”ë° ì•ˆì°©ì§€
 		{
-			_tank.jumpPower -= GRAVITY; // Áß·Â¹× ³«ÇÏ Àû¿ë
+			_tank.jumpPower -= GRAVITY; // ì¤‘ë ¥ë° ë‚™í•˜ ì ìš©
 			if (_tank.jumpPower < -2) _tank.isJump = true;
 		}
 	}
@@ -164,14 +164,14 @@ void playerManager::delayReduce()
 {
 	if (_tank.currentDelay > 0)
 	{	_tank.currentDelay -= 1.75f;	}
-	if (_im->getStateSlot(2) && _tank.currentDelay > 0) // ¸ÖÆ¼ÅÊÅ© º¸À¯½Ã Ãß°¡·Î µô·¹ÀÌ °¨¼Ò
+	if (_im->getStateSlot(2) && _tank.currentDelay > 0) // ë©€í‹°íƒ±í¬ ë³´ìœ ì‹œ ì¶”ê°€ë¡œ ë”œë ˆì´ ê°ì†Œ
 	{	_tank.currentDelay -= 0.75f;	}
-	if (_usingItem[DOUBLEFIRE] && _tank.currentDelay > 0) // ´õºíÆÄÀÌ¾î »óÅÂ¸é Ãß°¡·Î µô·¹ÀÌ °¨¼Ò
+	if (_usingItem[DOUBLEFIRE] && _tank.currentDelay > 0) // ë”ë¸”íŒŒì´ì–´ ìƒíƒœë©´ ì¶”ê°€ë¡œ ë”œë ˆì´ ê°ì†Œ
 	{	_tank.currentDelay -= 0.5f;	}
 	if (_tank.currentDelay < 0) _tank.currentDelay = 0;
 }
 
-void playerManager::test() // Å×½ºÆ®¿ë Ä¡Æ®Å° (Debug ºôµå¿¡¼­¸¸)
+void playerManager::test() // í…ŒìŠ¤íŠ¸ìš© ì¹˜íŠ¸í‚¤ (Debug ë¹Œë“œì—ì„œë§Œ)
 {
 #ifdef _DEBUG
 	if (KEYMANAGER->isOnceKeyDown(VK_NUMPAD4)) _tank.currentHP = _tank.maxHP * 0.2f;

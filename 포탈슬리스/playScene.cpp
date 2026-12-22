@@ -4,7 +4,7 @@
 int playScene::_lastData = 0;
 
 playScene::playScene()
-	: _pm(nullptr), _um(nullptr), _im(nullptr), _bm(nullptr), _em(nullptr) // ÇÑ ÆÇµµ ¾È ÇÏ°í Á¾·áÇØµµ release°¡ ¾ÈÀüÇÏµµ·Ï
+	: _pm(nullptr), _um(nullptr), _im(nullptr), _bm(nullptr), _em(nullptr) // í•œ íŒë„ ì•ˆ í•˜ê³  ì¢…ë£Œí•´ë„ releaseê°€ ì•ˆì „í•˜ë„ë¡
 {
 }
 
@@ -27,22 +27,22 @@ HRESULT playScene::init(int data)
 	_um = new UIManager;		_um->init();
 	_im = new itemManager;		_im->init();
 	_bm = new bulletManager;	_bm->init();
-	_em = new enemyManager;		_em->init(); // ¸Å´ÏÀú È¤»ç
-	_pm->setImMemoryAddressLink(_im); // imÀÇ ÇÔ¼ö·Î ¾ÆÀÌÅÛ½½·Ô »óÅÂ ¹Ş¾Æ¿À±â. »ç¿ë½Ã ¾ÆÀÌÅÛ ºñ¿ì±â. - »óÈ£ÂüÁ¶
-	_pm->setBmMemoryAddressLink(_bm); // bmÀÇ ÇÔ¼ö·Î ¹ß»ç½ÃÅ°±â À§ÇØ(pmÀÇ °¢Á¾ ÀÎÀÚ¸¦ ¸Å°³º¯¼ö·Î ÀÔ·Â) - »óÈ£ÂüÁ¶
-	_em->setBmMemoryAddressLink(_bm); // bmÀÇ ÇÔ¼ö·Î ¹ß»ç½ÃÅ°±â À§ÇØ(emÀÇ °¢Á¾ ÀÎÀÚ¸¦ ¸Å°³º¯¼ö·Î ÀÔ·Â) - »óÈ£ÂüÁ¶
-	_em->setImMemoryAddressLink(_im); // imÀÇ ÇÔ¼ö·Î ¿¡³Ê¹ÌÀÇ À§Ä¡¿¡ ¾ÆÀÌÅÛ µå¶ø ÇÔ¼ö¸¦ ¾²±â À§ÇØ - ´Ü¹æÇâ ÂüÁ¶
-	_em->setPmMemoryAddressLink(_pm); // pmÀÇ ÇÔ¼ö·Î playerÀ§Ä¡¸¦ °¨ÁöÇÏ°í ±×¿¡µû¶ó °ø°İ¹æÇâ ¼³Á¤ - ´Ü¹æÇâ ÂüÁ¶
-	_im->setPmMemoryAddressLink(_pm); // pmÀÇ ÇÔ¼ö·Î ÇÃ·¹ÀÌ¾î rect°ª ¹Ş¾Æ¿À°í ¾ÆÀÌÅÛ È¹µæ(Ãæµ¹) Ã³¸® - »óÈ£ÂüÁ¶
-	_bm->setPmMemoryAddressLink(_pm); // pmÀÇ ÇÔ¼ö·Î rect°ªÀ» ¹Ş¾Æ¿À°í Ãæµ¹Ã³¸® - »óÈ£ÂüÁ¶
-	_bm->setEmMemoryAddressLink(_em); // emÀÇ ÇÔ¼ö·Î rect°ªÀ» ¹Ş¾Æ¿À°í Ãæµ¹Ã³¸® - »óÈ£ÂüÁ¶
+	_em = new enemyManager;		_em->init(); // ë§¤ë‹ˆì € í˜¹ì‚¬
+	_pm->setImMemoryAddressLink(_im); // imì˜ í•¨ìˆ˜ë¡œ ì•„ì´í…œìŠ¬ë¡¯ ìƒíƒœ ë°›ì•„ì˜¤ê¸°. ì‚¬ìš©ì‹œ ì•„ì´í…œ ë¹„ìš°ê¸°. - ìƒí˜¸ì°¸ì¡°
+	_pm->setBmMemoryAddressLink(_bm); // bmì˜ í•¨ìˆ˜ë¡œ ë°œì‚¬ì‹œí‚¤ê¸° ìœ„í•´(pmì˜ ê°ì¢… ì¸ìë¥¼ ë§¤ê°œë³€ìˆ˜ë¡œ ì…ë ¥) - ìƒí˜¸ì°¸ì¡°
+	_em->setBmMemoryAddressLink(_bm); // bmì˜ í•¨ìˆ˜ë¡œ ë°œì‚¬ì‹œí‚¤ê¸° ìœ„í•´(emì˜ ê°ì¢… ì¸ìë¥¼ ë§¤ê°œë³€ìˆ˜ë¡œ ì…ë ¥) - ìƒí˜¸ì°¸ì¡°
+	_em->setImMemoryAddressLink(_im); // imì˜ í•¨ìˆ˜ë¡œ ì—ë„ˆë¯¸ì˜ ìœ„ì¹˜ì— ì•„ì´í…œ ë“œë í•¨ìˆ˜ë¥¼ ì“°ê¸° ìœ„í•´ - ë‹¨ë°©í–¥ ì°¸ì¡°
+	_em->setPmMemoryAddressLink(_pm); // pmì˜ í•¨ìˆ˜ë¡œ playerìœ„ì¹˜ë¥¼ ê°ì§€í•˜ê³  ê·¸ì—ë”°ë¼ ê³µê²©ë°©í–¥ ì„¤ì • - ë‹¨ë°©í–¥ ì°¸ì¡°
+	_im->setPmMemoryAddressLink(_pm); // pmì˜ í•¨ìˆ˜ë¡œ í”Œë ˆì´ì–´ rectê°’ ë°›ì•„ì˜¤ê³  ì•„ì´í…œ íšë“(ì¶©ëŒ) ì²˜ë¦¬ - ìƒí˜¸ì°¸ì¡°
+	_bm->setPmMemoryAddressLink(_pm); // pmì˜ í•¨ìˆ˜ë¡œ rectê°’ì„ ë°›ì•„ì˜¤ê³  ì¶©ëŒì²˜ë¦¬ - ìƒí˜¸ì°¸ì¡°
+	_bm->setEmMemoryAddressLink(_em); // emì˜ í•¨ìˆ˜ë¡œ rectê°’ì„ ë°›ì•„ì˜¤ê³  ì¶©ëŒì²˜ë¦¬ - ìƒí˜¸ì°¸ì¡°
 
 	return S_OK;
 }
 
 HRESULT playScene::init()
 {
-	// ¾îÂ÷ÇÇ À§ÀÇ°É·Î ÀÌ´ÖÇÔ	
+	// ì–´ì°¨í”¼ ìœ„ì˜ê±¸ë¡œ ì´ë‹›í•¨	
 	return S_OK;
 }
 
@@ -58,10 +58,10 @@ void playScene::release()
 
 void playScene::update()
 {
-	// _pm, _um µîµîÀÌ nullptr°¡ ¾Æ´Ò¶§¸¸ ¿¬»êÇÏµµ·Ï
+	// _pm, _um ë“±ë“±ì´ nullptrê°€ ì•„ë‹ë•Œë§Œ ì—°ì‚°í•˜ë„ë¡
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
-	// ÀÏ½ÃÁ¤Áö : ESC/P·Î ¿­°í, ´Ù¸¥ Ã¢À» º¸°í ÀÖÀ¸¸é ÀÚµ¿À¸·Î ¸ØÃá´Ù
-	// (Å° ÀÔ·ÂÀ» GetAsyncKeyState·Î ÀĞ¾î¼­, ¸ØÃßÁö ¾ÊÀ¸¸é ´Ù¸¥ Ã¢¿¡¼­ Ä£ Å°·Î ÅÊÅ©°¡ ¿òÁ÷ÀÎ´Ù)
+	// ì¼ì‹œì •ì§€ : ESC/Pë¡œ ì—´ê³ , ë‹¤ë¥¸ ì°½ì„ ë³´ê³  ìˆìœ¼ë©´ ìë™ìœ¼ë¡œ ë©ˆì¶˜ë‹¤
+	// (í‚¤ ì…ë ¥ì„ GetAsyncKeyStateë¡œ ì½ì–´ì„œ, ë©ˆì¶”ì§€ ì•Šìœ¼ë©´ ë‹¤ë¥¸ ì°½ì—ì„œ ì¹œ í‚¤ë¡œ íƒ±í¬ê°€ ì›€ì§ì¸ë‹¤)
 	if (!_paused && (KEYMANAGER->isOnceKeyDown(VK_ESCAPE) || KEYMANAGER->isOnceKeyDown('P') || GetForegroundWindow() != _hWnd))
 	{
 		_paused = true;
@@ -73,67 +73,67 @@ void playScene::update()
 		pauseUpdate();
 		return;
 	}
-	// Á¡¼ö´Â ·ÎÁ÷¿¡¼­ °è»êÇØ¾ß saveRecord°¡ Ç×»ó ÃÖ½Å °ªÀ» ÀúÀåÇÑ´Ù
-	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // ¾ÆÀÌÅÛÁ¡¼ö¿Í ÃÑ¾ËÁ¡¼ö¸¦ ´õÇÕ´Ï´Ù
+	// ì ìˆ˜ëŠ” ë¡œì§ì—ì„œ ê³„ì‚°í•´ì•¼ saveRecordê°€ í•­ìƒ ìµœì‹  ê°’ì„ ì €ì¥í•œë‹¤
+	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // ì•„ì´í…œì ìˆ˜ì™€ ì´ì•Œì ìˆ˜ë¥¼ ë”í•©ë‹ˆë‹¤
 	if (_scoreSum > 999) _scoreSum = 999;
 	if (_pm->getIsGameOver())
 	{
 		saveRecord();
-		SCENEMANAGER->changeScene("°ÔÀÓ¿À¹ö¾À");
-		return; // ¿¬»êÀ» ¸ØÃçÁà¾ß ¾È ÅÍÁö´õ¶ó..
+		SCENEMANAGER->changeScene("ê²Œì„ì˜¤ë²„ì”¬");
+		return; // ì—°ì‚°ì„ ë©ˆì¶°ì¤˜ì•¼ ì•ˆ í„°ì§€ë”ë¼..
 	}
 	if (_em->getIsVictory())
 	{
 		saveRecord();
-		SCENEMANAGER->changeScene("½Â¸®¾À");
+		SCENEMANAGER->changeScene("ìŠ¹ë¦¬ì”¬");
 		return;
 	}
 	if (!(CAMERAMANAGER->getCameraLock()) && _goCount < 6) ++_goCount;
 	if (_goCount >= 6)
-	{ // ÀçÃËÇÏ´Â°ÅÇÁ·¹ÀÓ ¿Ã·ÁÁÖ±â
+	{ // ì¬ì´‰í•˜ëŠ”ê±°í”„ë ˆì„ ì˜¬ë ¤ì£¼ê¸°
 		_goCount = 0;
 		++_goFrameX;
 		if (_goFrameX >= 16) _goFrameX = 0;
 	}
 	if (_idleTime < 1000) ++_idleTime;
-	else _idleTime = 601; // 1000ÀÌ¸é 601·Î ¹Ù²ãÁØ´Ù(¾îÂ÷ÇÇ 600º¸´Ù Å©±â¶§¹®¿¡ ÀçÃËÀº ¿©ÀüÈ÷ ÇÑ´Ù)
+	else _idleTime = 601; // 1000ì´ë©´ 601ë¡œ ë°”ê¿”ì¤€ë‹¤(ì–´ì°¨í”¼ 600ë³´ë‹¤ í¬ê¸°ë•Œë¬¸ì— ì¬ì´‰ì€ ì—¬ì „íˆ í•œë‹¤)
 	if (CAMERAMANAGER->getCameraLock() || _pm->getRect().right >= GETCAM + WINSIZEX / 2 + 23) _idleTime = 0;
 	_bm->setWind(_um->getWind());
-	_im->setWind(_um->getWind()); // ¹Ù¶÷°ªÀº ÂüÁ¶¾ÈÇÏ°í ³Ö¾îÁÖ·Á°í ¿©±â¼­ °»½ÅÇØÁÜ
-	if (KEYMANAGER->isOnceKeyDown('H')) _showKeyHint = !_showKeyHint; // Á¶ÀÛÅ° ¾È³» ÄÑ±â/²ô±â
+	_im->setWind(_um->getWind()); // ë°”ëŒê°’ì€ ì°¸ì¡°ì•ˆí•˜ê³  ë„£ì–´ì£¼ë ¤ê³  ì—¬ê¸°ì„œ ê°±ì‹ í•´ì¤Œ
+	if (KEYMANAGER->isOnceKeyDown('H')) _showKeyHint = !_showKeyHint; // ì¡°ì‘í‚¤ ì•ˆë‚´ ì¼œê¸°/ë„ê¸°
 	_pm->update();
 	_um->update();
 	_im->update();
 	_bm->update();
 	_em->update();
-	EFFECTMANAGER->update(); // Æø¹ß¡¤±³Ã¼¡¤È¹µæ ÀÌÆåÆ®´Â ¿©±â¼­ ÇÑ ¹ø¸¸
+	EFFECTMANAGER->update(); // í­ë°œÂ·êµì²´Â·íšë“ ì´í™íŠ¸ëŠ” ì—¬ê¸°ì„œ í•œ ë²ˆë§Œ
 }
 
 void playScene::render()
 {
 	if (_pm == nullptr || _um == nullptr || _im == nullptr || _bm == nullptr || _em == nullptr) return;
-	if (_paused) TIMEMANAGER->setInterpolationAlpha(1.0f); // ¸ØÃá µ¿¾ÈÀº ÇöÀç À§Ä¡ ±×´ë·Î
-	FINDIMG("¸Ê")->render(getMemDC(), GETCAM, 0, GETCAM,0,WINSIZEX,WINSIZEY);
+	if (_paused) TIMEMANAGER->setInterpolationAlpha(1.0f); // ë©ˆì¶˜ ë™ì•ˆì€ í˜„ì¬ ìœ„ì¹˜ ê·¸ëŒ€ë¡œ
+	FINDIMG("ë§µ")->render(getMemDC(), GETCAM, 0, GETCAM,0,WINSIZEX,WINSIZEY);
 	if (KEYMANAGER->isToggleKey(VK_TAB))
 	{
-		FINDIMG("¸ÊÇÈ¼¿")->render(getMemDC(), GETCAM, 0, GETCAM, 0, WINSIZEX, WINSIZEY);
-		TIMEMANAGER->render(getMemDC()); // ¸ÊÇÈ¼¿ À§¿¡ ±×·Á¾ß º¸ÀÓ
+		FINDIMG("ë§µí”½ì…€")->render(getMemDC(), GETCAM, 0, GETCAM, 0, WINSIZEX, WINSIZEY);
+		TIMEMANAGER->render(getMemDC()); // ë§µí”½ì…€ ìœ„ì— ê·¸ë ¤ì•¼ ë³´ì„
 	}
 	_um->render();
 	_im->render();
 	_em->render();
 	_pm->render();
 	_bm->render();
-	EFFECTMANAGER->render(); // ÃÑ¾Ë À§¿¡
+	EFFECTMANAGER->render(); // ì´ì•Œ ìœ„ì—
 	interfaceRender();
-	// Á¶ÀÛÅ° ¾È³» : ÀÎÅÍÆäÀÌ½º À§¿¡ ¹İÅõ¸íÀ¸·Î (¸¶Á¨Å¸´Â Åõ¸í»ö)
+	// ì¡°ì‘í‚¤ ì•ˆë‚´ : ì¸í„°í˜ì´ìŠ¤ ìœ„ì— ë°˜íˆ¬ëª…ìœ¼ë¡œ (ë§ˆì  íƒ€ëŠ” íˆ¬ëª…ìƒ‰)
 	if (_showKeyHint)
 	{
-		FINDIMG("Å°¾È³»")->alphaRender(getMemDC(), GETCAM, 399, 110); // º¸ÀÏ µí ¸» µí
-		// W/S´Â °¢µµ±âÃ³·³ Á¶ÁØ ¹æÇâ¿¡ µû¶ó °ÔÀÌÁö Áß½É(x=92) ±âÁØÀ¸·Î ÁÂ¿ì ´ëÄª ÀÌµ¿
+		FINDIMG("í‚¤ì•ˆë‚´")->alphaRender(getMemDC(), GETCAM, 399, 110); // ë³´ì¼ ë“¯ ë§ ë“¯
+		// W/SëŠ” ê°ë„ê¸°ì²˜ëŸ¼ ì¡°ì¤€ ë°©í–¥ì— ë”°ë¼ ê²Œì´ì§€ ì¤‘ì‹¬(x=92) ê¸°ì¤€ìœ¼ë¡œ ì¢Œìš° ëŒ€ì¹­ ì´ë™
 		const bool left = _pm->isAimingLeft();
-		FINDIMG("°¢µµÅ°W")->alphaRender(getMemDC(), GETCAM + (left ? 82 : 84), 399 + 12, 110);
-		FINDIMG("°¢µµÅ°S")->alphaRender(getMemDC(), GETCAM + (left ? 34 : 132), 399 + 42, 110);
+		FINDIMG("ê°ë„í‚¤W")->alphaRender(getMemDC(), GETCAM + (left ? 82 : 84), 399 + 12, 110);
+		FINDIMG("ê°ë„í‚¤S")->alphaRender(getMemDC(), GETCAM + (left ? 34 : 132), 399 + 42, 110);
 	}
 	if (_paused) pauseRender();
 	
@@ -142,32 +142,32 @@ void playScene::render()
 
 
 void playScene::saveRecord() 
-{	// ¾À ³Ñ¾î°¡±âÀü ±â·ÏÀ» ÆÄÀÏ·Î ÀúÀåÇÏ´Â ÇÔ¼ö
+{	// ì”¬ ë„˜ì–´ê°€ê¸°ì „ ê¸°ë¡ì„ íŒŒì¼ë¡œ ì €ì¥í•˜ëŠ” í•¨ìˆ˜
 	char temp[128];	ZeroMemory(temp, sizeof(temp));
 	vector<string> vStr;
-	// ÆÄÀÏÀÌ ¾øÀ¸¸é 0,0À¸·Î ÃÊ±âÈ­ÇØ¼­ ¸¸µê
-	if (_waccess_s(L"./±â·Ï.txt", 0) != 0)
-	{ // ±â·ÏÆÄÀÏÀÌ ¾øÀ¸¸é ±â·Ï.txt¸¦ ¸¸µé¾îÁØ´Ù
+	// íŒŒì¼ì´ ì—†ìœ¼ë©´ 0,0ìœ¼ë¡œ ì´ˆê¸°í™”í•´ì„œ ë§Œë“¦
+	if (_waccess_s(L"./ê¸°ë¡.txt", 0) != 0)
+	{ // ê¸°ë¡íŒŒì¼ì´ ì—†ìœ¼ë©´ ê¸°ë¡.txtë¥¼ ë§Œë“¤ì–´ì¤€ë‹¤
 		vStr.push_back(itoa(0, temp, 10));
 		vStr.push_back(itoa(0, temp, 10));
-		TXTDATA->txtSave("±â·Ï.txt", vStr);
+		TXTDATA->txtSave("ê¸°ë¡.txt", vStr);
 	}
 	vStr.clear();
-	// ÆÄÀÏÀÇ °ªµéÀ» º¤ÅÍ¿¡ ÀúÀå
-	vStr = TXTDATA->txtLoad("±â·Ï.txt"); 
+	// íŒŒì¼ì˜ ê°’ë“¤ì„ ë²¡í„°ì— ì €ì¥
+	vStr = TXTDATA->txtLoad("ê¸°ë¡.txt"); 
 	_highScore = atoi(vStr[1].c_str());
 	vStr.clear();
-	vStr.push_back(itoa(_scoreSum, temp, 10)); // ½ºÄÚ¾î¸¦ Ã¹ ¿ä¼Ò·Î ³ÖÀ½
-	// ½ºÄÚ¾î°¡ ÃÖ°í±â·Ïº¸´Ù ³ôÀ¸¸é µÎ¹ø¤Š¿ä¼Ò¸¦(ÃÖ°í±â·Ï)À» ½ºÄÚ¾î·Î ³ÖÀ½
+	vStr.push_back(itoa(_scoreSum, temp, 10)); // ìŠ¤ì½”ì–´ë¥¼ ì²« ìš”ì†Œë¡œ ë„£ìŒ
+	// ìŠ¤ì½”ì–´ê°€ ìµœê³ ê¸°ë¡ë³´ë‹¤ ë†’ìœ¼ë©´ ë‘ë²ˆì¨°ìš”ì†Œë¥¼(ìµœê³ ê¸°ë¡)ì„ ìŠ¤ì½”ì–´ë¡œ ë„£ìŒ
 	if (_scoreSum > _highScore)	vStr.push_back(itoa(_scoreSum, temp, 10));
-	// ¾Æ´Ï¸é ±×³É ¿ø·¡ÀÖ´ø ÃÖ°í±â·ÏÀ» ´Ù½Ã ³ÖÀ½
+	// ì•„ë‹ˆë©´ ê·¸ëƒ¥ ì›ë˜ìˆë˜ ìµœê³ ê¸°ë¡ì„ ë‹¤ì‹œ ë„£ìŒ
 	else vStr.push_back(itoa(_highScore, temp, 10));
-	TXTDATA->txtSave("±â·Ï.txt", vStr); // ÃÖÁ¾ÀûÀ¸·Î ÀúÀå
+	TXTDATA->txtSave("ê¸°ë¡.txt", vStr); // ìµœì¢…ì ìœ¼ë¡œ ì €ì¥
 }
 
 void playScene::pauseUpdate()
 {
-	if (GetForegroundWindow() != _hWnd) return; // ´Ù¸¥ Ã¢À» º¸´Â Áß¿¡´Â ÀÔ·Â ¹«½Ã
+	if (GetForegroundWindow() != _hWnd) return; // ë‹¤ë¥¸ ì°½ì„ ë³´ëŠ” ì¤‘ì—ëŠ” ì…ë ¥ ë¬´ì‹œ
 
 	if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE) || KEYMANAGER->isOnceKeyDown('P'))
 	{
@@ -180,17 +180,17 @@ void playScene::pauseUpdate()
 
 	switch (_pauseCursor)
 	{
-	case 0: _paused = false;						break; // °è¼ÓÇÏ±â
-	case 1: { int data = _data; release(); init(data); } break; // °°Àº ¼³Á¤À¸·Î Ã³À½ºÎÅÍ
-	case 2: SCENEMANAGER->changeScene("¼¿·ºÆ®¾À");	break; // Å¸ÀÌÆ²·Î
-	case 3: PostQuitMessage(0);						break; // °ÔÀÓ Á¾·á
+	case 0: _paused = false;						break; // ê³„ì†í•˜ê¸°
+	case 1: { int data = _data; release(); init(data); } break; // ê°™ì€ ì„¤ì •ìœ¼ë¡œ ì²˜ìŒë¶€í„°
+	case 2: SCENEMANAGER->changeScene("ì…€ë ‰íŠ¸ì”¬");	break; // íƒ€ì´í‹€ë¡œ
+	case 3: PostQuitMessage(0);						break; // ê²Œì„ ì¢…ë£Œ
 	}
 }
 
 void playScene::pauseRender()
 {
-	FINDIMG("È­¸é¾îµÓ°Ô")->alphaRender(getMemDC(), GETCAM, 0, 150);
-	FINDIMG("ÀÏ½ÃÁ¤Áö")->render(getMemDC(), GETCAM + 240, 110);
-	// ÆĞ³Î ¾È Ç×¸ñ iÀÇ À§Ä¡ : y = 78 + 40 * i (GenUi.PausePanel °ú ¸ÂÃã)
-	FINDIMG("¸Ş´ºÄ¿¼­")->alphaRender(getMemDC(), GETCAM + 260, 110 + 78 + 40 * _pauseCursor, 60);
+	FINDIMG("í™”ë©´ì–´ë‘¡ê²Œ")->alphaRender(getMemDC(), GETCAM, 0, 150);
+	FINDIMG("ì¼ì‹œì •ì§€")->render(getMemDC(), GETCAM + 240, 110);
+	// íŒ¨ë„ ì•ˆ í•­ëª© iì˜ ìœ„ì¹˜ : y = 78 + 40 * i (GenUi.PausePanel ê³¼ ë§ì¶¤)
+	FINDIMG("ë©”ë‰´ì»¤ì„œ")->alphaRender(getMemDC(), GETCAM + 260, 110 + 78 + 40 * _pauseCursor, 60);
 }

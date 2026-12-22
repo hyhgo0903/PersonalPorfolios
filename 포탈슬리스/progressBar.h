@@ -5,16 +5,16 @@ class progressBar : public gameNode
 {
 private:
 	RECT _rcProgress;
-	float _x, _y; // ÁßÁ¡
-	float _width; // ³Êºñ¾Æ´Ï
-	float _height;// ³ôÀÌ
+	float _x, _y; // ì¤‘ì 
+	float _width; // ë„ˆë¹„ì•„ë‹ˆ
+	float _height;// ë†’ì´
 
-	float _currentHPWidth;	// ÇöÀçÃ¼·ÂÀÇ ³Êºñ¾Æ´Ï
+	float _currentHPWidth;	// í˜„ì¬ì²´ë ¥ì˜ ë„ˆë¹„ì•„ë‹ˆ
 
-	image* _progressBarFront;		//¾Õ¿¡ ³ª¿Ã °ÔÀÌÁö ÀÌ¹ÌÁö
-	image* _progressBarBack;	//µÚ¿¡ ±×·ÁÁú °ÔÀÌÁö ÀÌ¹ÌÁö
+	image* _progressBarFront;		//ì•ì— ë‚˜ì˜¬ ê²Œì´ì§€ ì´ë¯¸ì§€
+	image* _progressBarBack;	//ë’¤ì— ê·¸ë ¤ì§ˆ ê²Œì´ì§€ ì´ë¯¸ì§€
 
-	bool _needToBeResized; // Å©±â Á¶Á¤ÇÒ°ÍÀÎÁö
+	bool _needToBeResized; // í¬ê¸° ì¡°ì •í• ê²ƒì¸ì§€
 
 public:
 	progressBar() {};
@@ -32,7 +32,7 @@ public:
 
 	void setPoint(float x, float y) { _x = x; _y = y; }
 	void setPoint(POINT point) { _x = point.x; _y = point.y; }
-	// ÇÏ³ª·Î ÇÏ¸é ÁÁÁö ¾ÊÀ»±î ½Í¾î¼­ SetPoint ÇÔ¼ö ¸¶·Ã
-	// ¿©±âÀÇ _x,_y·Î RectMakeCenter(°Á RectMake¾Æ´Ñ °Í¿¡ ÁÖÀÇ!)
+	// í•˜ë‚˜ë¡œ í•˜ë©´ ì¢‹ì§€ ì•Šì„ê¹Œ ì‹¶ì–´ì„œ SetPoint í•¨ìˆ˜ ë§ˆë ¨
+	// ì—¬ê¸°ì˜ _x,_yë¡œ RectMakeCenter(ê± RectMakeì•„ë‹Œ ê²ƒì— ì£¼ì˜!)
 };
 

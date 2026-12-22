@@ -19,7 +19,7 @@ void UIManager::release()
 void UIManager::update()
 {
 	snowMove();
-	if (_windCount < 600) _windCount++; // 10√ ∏∂¥Ÿ πŸ≤Ò
+	if (_windCount < 600) _windCount++; // 10Ï¥àÎßàÎã§ Î∞îÎÄú
 	else
 	{
 		_windCount = 0;
@@ -29,24 +29,24 @@ void UIManager::update()
 
 void UIManager::render()
 {
-	//¿Œ≈Õ∆‰¿ÃΩ∫∏¶ ø©±‚ ∏µŒ ±◊∏Æ¥¬∞« æ∆¥‘. ±ª¿Ã ¬¸¡∂«ÿº≠ ø©±‚¥Ÿ ¥Ÿ ±◊∏± « ø‰º∫¿∫ æ¯±‚∂ßπÆ
+	//Ïù∏ÌÑ∞ÌéòÏù¥Ïä§Î•º Ïó¨Í∏∞ Î™®Îëê Í∑∏Î¶¨ÎäîÍ±¥ ÏïÑÎãò. Íµ≥Ïù¥ Ï∞∏Ï°∞Ìï¥ÏÑú Ïó¨Í∏∞Îã§ Îã§ Í∑∏Î¶¥ ÌïÑÏöîÏÑ±ÏùÄ ÏóÜÍ∏∞ÎïåÎ¨∏
 	for (int i = 0; i < SNOWMAX; i++)
 	{
-		FINDIMG("¥´")->frameRender(getMemDC(), renderLerpRound(_snow[i].prevX, _snow[i].x),
+		FINDIMG("Îàà")->frameRender(getMemDC(), renderLerpRound(_snow[i].prevX, _snow[i].x),
 			renderLerpRound(_snow[i].prevY, _snow[i].y), _snow[i].frame, 0);
 	}
-	FINDIMG("¿Œ≈Õ∆‰¿ÃΩ∫")->render(getMemDC(), GETCAM, 399);
-	if (KEYMANAGER->isToggleKey('Q')) FINDIMG("ø¬")->render(getMemDC(),
+	FINDIMG("Ïù∏ÌÑ∞ÌéòÏù¥Ïä§")->render(getMemDC(), GETCAM, 399);
+	if (KEYMANAGER->isToggleKey('Q')) FINDIMG("Ïò®")->render(getMemDC(),
 		GETCAM + 720, 491);
-	else FINDIMG("ø¿«¡")->render(getMemDC(),	GETCAM + 720, 494);
+	else FINDIMG("Ïò§ÌîÑ")->render(getMemDC(),	GETCAM + 720, 494);
 
 	if (_wind > 0)
 	{
-		FINDIMG("πŸ∂˜")->render(getMemDC(),	GETCAM +92, 514,0,0, 45.*_wind, 9);
+		FINDIMG("Î∞îÎûå")->render(getMemDC(),	GETCAM +92, 514,0,0, 45.*_wind, 9);
 	}
 	else if (_wind<0)
 	{
-		FINDIMG("πŸ∂˜")->render(getMemDC(),	GETCAM + 91 - (45. *_wind*-1.), 514,0,0, (45. *_wind*-1.)+1, 9);
+		FINDIMG("Î∞îÎûå")->render(getMemDC(),	GETCAM + 91 - (45. *_wind*-1.), 514,0,0, (45. *_wind*-1.)+1, 9);
 	}
 
 }
@@ -74,7 +74,7 @@ void UIManager::snowMove()
 {
 	for (int i = 0; i < SNOWMAX; i++)
 	{
-		_snow[i].prevX = _snow[i].x;	// ∑ª¥ı ∫∏∞£øÎ
+		_snow[i].prevX = _snow[i].x;	// Î†åÎçî Î≥¥Í∞ÑÏö©
 		_snow[i].prevY = _snow[i].y;
 		if (_snow[i].count > 5)
 		{
@@ -100,7 +100,7 @@ void UIManager::snowMove()
 		{
 			_snow[i].x = GETCAM + rand() % (3 * WINSIZEX) - WINSIZEX;
 			_snow[i].y = -10;
-			_snow[i].prevX = _snow[i].x;	// ¥ŸΩ√ ¿ßø°º≠ Ω√¿€ -> ∫∏∞£ æ¯¿Ã
+			_snow[i].prevX = _snow[i].x;	// Îã§Ïãú ÏúÑÏóêÏÑú ÏãúÏûë -> Î≥¥Í∞Ñ ÏóÜÏù¥
 			_snow[i].prevY = _snow[i].y;
 		}
 	}

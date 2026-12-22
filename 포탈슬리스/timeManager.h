@@ -3,15 +3,15 @@
 #include "timer.h"
 
 //==================================
-// ## °íÁ¤ ½ºÅÜ (Fixed Timestep) ##
+// ## ê³ ì • ìŠ¤í… (Fixed Timestep) ##
 //==================================
-// °ÔÀÓÀÇ ¸ðµç ¼öÄ¡(Áß·Â 0.2, ÀÌµ¿ 3px, Ä«¿îÅÍ 60 = 1ÃÊ ...)´Â "1Æ½ = 1/60ÃÊ" ±âÁØÀ¸·Î Æ©´×µÇ¾î ÀÖ´Ù.
-// ±×·¡¼­ ·ÎÁ÷Àº ½ÇÁ¦ FPS¿Í »ó°ü¾øÀÌ Ç×»ó ÀÌ °£°ÝÀ¸·Î¸¸ ÁøÇà½ÃÅ°°í, ·»´õ¸¸ ÀÚÀ¯·Ó°Ô µ¹¸°´Ù.
+// ê²Œìž„ì˜ ëª¨ë“  ìˆ˜ì¹˜(ì¤‘ë ¥ 0.2, ì´ë™ 3px, ì¹´ìš´í„° 60 = 1ì´ˆ ...)ëŠ” "1í‹± = 1/60ì´ˆ" ê¸°ì¤€ìœ¼ë¡œ íŠœë‹ë˜ì–´ ìžˆë‹¤.
+// ê·¸ëž˜ì„œ ë¡œì§ì€ ì‹¤ì œ FPSì™€ ìƒê´€ì—†ì´ í•­ìƒ ì´ ê°„ê²©ìœ¼ë¡œë§Œ ì§„í–‰ì‹œí‚¤ê³ , ë Œë”ë§Œ ìžìœ ë¡­ê²Œ ëŒë¦°ë‹¤.
 #define FIXED_TIMESTEP (1.0f / 60.0f)
-// Ã¢À» µå·¡±×ÇÏ°Å³ª Áß´ÜÁ¡¿¡ °É·Á¼­ ¿À·¡ ¸ØÃè´Ù µ¹¾Æ¿Íµµ ÇÑ²¨¹ø¿¡ ¸ô¾Æ¼­ µ¹¸®´Â ¾çÀÇ »óÇÑ
-// (ÀÌ°Ô ¾øÀ¸¸é µû¶óÀâ´À¶ó ´õ ´À·ÁÁö´Â "spiral of death"¿¡ ºüÁú ¼ö ÀÖÀ½)
+// ì°½ì„ ë“œëž˜ê·¸í•˜ê±°ë‚˜ ì¤‘ë‹¨ì ì— ê±¸ë ¤ì„œ ì˜¤ëž˜ ë©ˆì·„ë‹¤ ëŒì•„ì™€ë„ í•œêº¼ë²ˆì— ëª°ì•„ì„œ ëŒë¦¬ëŠ” ì–‘ì˜ ìƒí•œ
+// (ì´ê²Œ ì—†ìœ¼ë©´ ë”°ë¼ìž¡ëŠë¼ ë” ëŠë ¤ì§€ëŠ” "spiral of death"ì— ë¹ ì§ˆ ìˆ˜ ìžˆìŒ)
 #define MAX_FRAME_TIME 0.25f
-// ·»´õ FPS »óÇÑ (0ÀÌ¸é ¹«Á¦ÇÑ). ·ÎÁ÷ ¼Óµµ¿Í´Â ¹«°üÇÏ°í, CPU/GDI ºÎÇÏ¸¸ ÁÙ¿©ÁØ´Ù.
+// ë Œë” FPS ìƒí•œ (0ì´ë©´ ë¬´ì œí•œ). ë¡œì§ ì†ë„ì™€ëŠ” ë¬´ê´€í•˜ê³ , CPU/GDI ë¶€í•˜ë§Œ ì¤„ì—¬ì¤€ë‹¤.
 #ifndef RENDER_FPS_LIMIT
 #define RENDER_FPS_LIMIT 144.0f
 #endif
@@ -21,10 +21,10 @@ class timeManager : public singletonBase<timeManager>
 private:
 	timer* _timer;
 
-	float _accumulator;		// ¾ÆÁ÷ ·ÎÁ÷À¸·Î ¼ÒÈ­ÇÏÁö ¸øÇÑ ½Ã°£
-	float _alpha;			// ·»´õ º¸°£ ºñÀ² (0 = Á÷Àü Æ½, 1 = ÇöÀç Æ½)
+	float _accumulator;		// ì•„ì§ ë¡œì§ìœ¼ë¡œ ì†Œí™”í•˜ì§€ ëª»í•œ ì‹œê°„
+	float _alpha;			// ë Œë” ë³´ê°„ ë¹„ìœ¨ (0 = ì§ì „ í‹±, 1 = í˜„ìž¬ í‹±)
 
-	int _tickCount;			// µð¹ö±× Ç¥½Ã¿ë : ÃÊ´ç ·ÎÁ÷ Æ½ ¼ö
+	int _tickCount;			// ë””ë²„ê·¸ í‘œì‹œìš© : ì´ˆë‹¹ ë¡œì§ í‹± ìˆ˜
 	int _tickRate;
 	float _tickRateTimer;
 
@@ -34,16 +34,16 @@ public:
 
 	HRESULT init();
 	void release();
-	void update(float lock = 0.0f);	// ÇÁ·¹ÀÓ ½ÃÀÛ : ½Ã°£ ÃøÁ¤ + ´©Àû
+	void update(float lock = 0.0f);	// í”„ë ˆìž„ ì‹œìž‘ : ì‹œê°„ ì¸¡ì • + ëˆ„ì 
 	bool consumeFixedStep();
-	// ·Îµù/Ã¢ µå·¡±×Ã³·³ ÀÏºÎ·¯ ¸ØÃá ±¸°£Àº µû¶óÀâÁö ¾Ê°í ¹ö¸°´Ù (¾È º¸ÀÌ´Â Æ½ ¸ô¾ÆÄ¡±â ¹æÁö)
-	void resetFrameTime() { if (_timer) _timer->resetLastTime(); _accumulator = 0.0f; }		// ·ÎÁ÷ 1Æ½À» µ¹¸± ½Ã°£ÀÌ ½×¿´À¸¸é ²¨³»°í true
+	// ë¡œë”©/ì°½ ë“œëž˜ê·¸ì²˜ëŸ¼ ì¼ë¶€ëŸ¬ ë©ˆì¶˜ êµ¬ê°„ì€ ë”°ë¼ìž¡ì§€ ì•Šê³  ë²„ë¦°ë‹¤ (ì•ˆ ë³´ì´ëŠ” í‹± ëª°ì•„ì¹˜ê¸° ë°©ì§€)
+	void resetFrameTime() { if (_timer) _timer->resetLastTime(); _accumulator = 0.0f; }		// ë¡œì§ 1í‹±ì„ ëŒë¦´ ì‹œê°„ì´ ìŒ“ì˜€ìœ¼ë©´ êº¼ë‚´ê³  true
 	void render(HDC hdc);
 
 	inline float getElapsedTime() const { return _timer->getElapsedTime(); }
 	inline float getWorldTime() const { return _timer->getWorldTime(); }
 	inline float getInterpolationAlpha() const { return _alpha; }
-	// ÀÏ½ÃÁ¤ÁöÃ³·³ Æ½ÀÌ ¸ØÃá µ¿¾ÈÀº º¸°£À» 1(ÇöÀç À§Ä¡)·Î °íÁ¤ÇØ¾ß ¿ÀºêÁ§Æ®°¡ ¶³¸®Áö ¾Ê´Â´Ù
+	// ì¼ì‹œì •ì§€ì²˜ëŸ¼ í‹±ì´ ë©ˆì¶˜ ë™ì•ˆì€ ë³´ê°„ì„ 1(í˜„ìž¬ ìœ„ì¹˜)ë¡œ ê³ ì •í•´ì•¼ ì˜¤ë¸Œì íŠ¸ê°€ ë–¨ë¦¬ì§€ ì•ŠëŠ”ë‹¤
 	inline void setInterpolationAlpha(float alpha) { _alpha = alpha; }
 	inline float getFixedTimeStep() const { return FIXED_TIMESTEP; }
 

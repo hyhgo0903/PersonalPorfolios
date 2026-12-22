@@ -3,8 +3,8 @@
 #include <vector>
 #include "groundEnemy.h"
 #include "flyingEnemy.h"
-#include "itemManager.h" // ¿¡³Ê¹Ì(º¤ÅÍ) Áö¿ì¸é¼­ ¾ÆÀÌÅÛ µå¶øÇÔ¼ö È£ÃâÇÏ±â À§ÇØ
-#include "playerManager.h" // ÇÃ·¹ÀÌ¾î À§Ä¡ °®°í¿Í¼­ ±×¿¡µû¸¥ ¾×¼Ç ºÎ¿©ÇÏ±â À§ÇØ(Áö»óÀ¯´Ö)
+#include "itemManager.h" // ì—ë„ˆë¯¸(ë²¡í„°) ì§€ìš°ë©´ì„œ ì•„ì´í…œ ë“œëí•¨ìˆ˜ í˜¸ì¶œí•˜ê¸° ìœ„í•´
+#include "playerManager.h" // í”Œë ˆì´ì–´ ìœ„ì¹˜ ê°–ê³ ì™€ì„œ ê·¸ì—ë”°ë¥¸ ì•¡ì…˜ ë¶€ì—¬í•˜ê¸° ìœ„í•´(ì§€ìƒìœ ë‹›)
 
 class bulletManager;
 
@@ -17,13 +17,13 @@ private:
 	bulletManager* _bm;
 	itemManager* _im;
 	playerManager* _pm;
-	vector<bool> _waveSpawned; // ¿şÀÌºê(Àû µîÀå ¹­À½)¸¶´Ù ÀÌ¹Ì ³ª¿Ô´ÂÁö
-	bool _isVictory; // º¸½ºÆÇÁ¤À» ¿©±â¼­ ÇÏ´Â°Ô ½¬¿ì¹Ç·Î..
-	// º¸½º ÇÇ°¡ 0ÀÌÇÏ°¡ µÇ¸é ÀÌ°Ô ÄÑÁö°í ÇÃ·¹ÀÌ¾À¿¡¼­ ¾ÀÀüÈ¯
+	vector<bool> _waveSpawned; // ì›¨ì´ë¸Œ(ì  ë“±ì¥ ë¬¶ìŒ)ë§ˆë‹¤ ì´ë¯¸ ë‚˜ì™”ëŠ”ì§€
+	bool _isVictory; // ë³´ìŠ¤íŒì •ì„ ì—¬ê¸°ì„œ í•˜ëŠ”ê²Œ ì‰¬ìš°ë¯€ë¡œ..
+	// ë³´ìŠ¤ í”¼ê°€ 0ì´í•˜ê°€ ë˜ë©´ ì´ê²Œ ì¼œì§€ê³  í”Œë ˆì´ì”¬ì—ì„œ ì”¬ì „í™˜
 
 	void spawnGround(int ID, float x, float y);
 	void spawnFlying(int ID, float x, float y);
-	void dropItemAt(const RECT& rc); // Á×Àº ÀÚ¸®¿¡ 33% È®·ü·Î »óÅÂÅÛ
+	void dropItemAt(const RECT& rc); // ì£½ì€ ìë¦¬ì— 33% í™•ë¥ ë¡œ ìƒíƒœí…œ
 
 public:
 	enemyManager() {};

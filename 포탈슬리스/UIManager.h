@@ -1,15 +1,15 @@
 #pragma once
 #include "gameNode.h"
-// ¹Ù¶÷°ü¸®, ±âº»ÀûÀÎ ÀÎÅÍÆäÀÌ½º Æ²
+// ë°”ëŒê´€ë¦¬, ê¸°ë³¸ì ì¸ ì¸í„°í˜ì´ìŠ¤ í‹€
 
 class playerManager;
 
 struct tagSnow
 {
-	float x, y; // x,yÁÂÇ¥
-	float prevX, prevY; // Á÷Àü Æ½ ÁÂÇ¥ (·»´õ º¸°£¿ë)
-	float xSpd; // x½ºÇÇµå ½º¹«½ºÇÏ°Ô º¸Á¤µÇµµ·Ï
-	int frame, count; // ¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓ¿ë
+	float x, y; // x,yì¢Œí‘œ
+	float prevX, prevY; // ì§ì „ í‹± ì¢Œí‘œ (ë Œë” ë³´ê°„ìš©)
+	float xSpd; // xìŠ¤í”¼ë“œ ìŠ¤ë¬´ìŠ¤í•˜ê²Œ ë³´ì •ë˜ë„ë¡
+	int frame, count; // ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ìš©
 };
 
 class UIManager : public gameNode
@@ -32,6 +32,6 @@ public:
 	void windChange();
 	void snowSetting();
 	void snowMove();
-	float getWind() { return _wind; } // ¹Ù¶÷°ªÀ» ¹èÆ÷ÇÏ±â À§ÇØ
+	float getWind() { return _wind; } // ë°”ëŒê°’ì„ ë°°í¬í•˜ê¸° ìœ„í•´
 };
 

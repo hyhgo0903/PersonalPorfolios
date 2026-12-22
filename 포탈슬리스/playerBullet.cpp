@@ -3,30 +3,30 @@
 
 namespace
 {
-	// Æ÷Åº Á¾·ùº° ¼³Á¤. ID = 2 * ÅÊÅ©Á¾·ù + (Æ¯¼öÅºÀÌ¸é 1)
+	// í¬íƒ„ ì¢…ë¥˜ë³„ ì„¤ì •. ID = 2 * íƒ±í¬ì¢…ë¥˜ + (íŠ¹ìˆ˜íƒ„ì´ë©´ 1)
 	struct playerBulletSpec
 	{
 		const char* imageKey;
 		int width, height;
 		float damage;
-		int hits;		// ¸î ¹ø ¶§¸®°í »ç¶óÁö´ÂÁö
+		int hits;		// ëª‡ ë²ˆ ë•Œë¦¬ê³  ì‚¬ë¼ì§€ëŠ”ì§€
 	};
 	const playerBulletSpec BULLET_SPEC[] =
 	{
-		{ "Ä³³íÀÏ¹İ", 23, 23, 45, 1 },	// 0 Ä³³í ±âº»
-		{ "Ä³³íÆ¯¼ö", 12, 12, 70, 1 },	// 1 Ä³³í Æ¯¼ö
-		{ "¹ÌÅÊÀÏ¹İ", 27, 27, 10, 4 },	// 2 ¹Ì»çÀÏ ±âº»
-		{ "¹ÌÅÊÆ¯¼ö", 30, 30, 10, 4 },	// 3 ¹Ì»çÀÏ Æ¯¼ö (À¯µµ)
-		{ "¸ÖÅÊÀÏ¹İ", 29, 29, 12, 1 },	// 4 ¸ÖÆ¼ ±âº» (3¹ß)
-		{ "¸ÖÅÊÆ¯¼ö", 18, 18,  8, 1 },	// 5 ¸ÖÆ¼ Æ¯¼ö (9¹ß)
-		{ "½´ÅÊÀÏ¹İ", 33, 33, 10, 4 },	// 6 ½´ÆÛ ±âº» (3¹ß)
-		{ "½´ÅÊÆ¯¼ö", 18, 19,  8, 1 },	// 7 ½´ÆÛ Æ¯¼ö (9¹ß, À¯µµ)
+		{ "ìºë…¼ì¼ë°˜", 23, 23, 45, 1 },	// 0 ìºë…¼ ê¸°ë³¸
+		{ "ìºë…¼íŠ¹ìˆ˜", 12, 12, 70, 1 },	// 1 ìºë…¼ íŠ¹ìˆ˜
+		{ "ë¯¸íƒ±ì¼ë°˜", 27, 27, 10, 4 },	// 2 ë¯¸ì‚¬ì¼ ê¸°ë³¸
+		{ "ë¯¸íƒ±íŠ¹ìˆ˜", 30, 30, 10, 4 },	// 3 ë¯¸ì‚¬ì¼ íŠ¹ìˆ˜ (ìœ ë„)
+		{ "ë©€íƒ±ì¼ë°˜", 29, 29, 12, 1 },	// 4 ë©€í‹° ê¸°ë³¸ (3ë°œ)
+		{ "ë©€íƒ±íŠ¹ìˆ˜", 18, 18,  8, 1 },	// 5 ë©€í‹° íŠ¹ìˆ˜ (9ë°œ)
+		{ "ìŠˆíƒ±ì¼ë°˜", 33, 33, 10, 4 },	// 6 ìŠˆí¼ ê¸°ë³¸ (3ë°œ)
+		{ "ìŠˆíƒ±íŠ¹ìˆ˜", 18, 19,  8, 1 },	// 7 ìŠˆí¼ íŠ¹ìˆ˜ (9ë°œ, ìœ ë„)
 	};
 }
 
 HRESULT playerBullet::init(int ID, float x, float y,
 	float angle, float power, float damageCoefficient)
-{ // Á¾·ù, À§Ä¡x, y, °¢µµ, ÆÄ¿ö, µ¥¹ÌÁö°è¼ö
+{ // ì¢…ë¥˜, ìœ„ì¹˜x, y, ê°ë„, íŒŒì›Œ, ë°ë¯¸ì§€ê³„ìˆ˜
 	const playerBulletSpec& spec = BULLET_SPEC[ID];
 	_ID = ID;	_x = x;	_y = y;
 	_image = IMAGEMANAGER->findImage(spec.imageKey);
@@ -39,7 +39,7 @@ HRESULT playerBullet::init(int ID, float x, float y,
 	_ySpd = power * -sinf(angle);
 	_isFire = true;
 	_duration = _frameX = 0;
-	_chase = false; // À¯µµÅºÀÌ¸é ÂÑ¾Æ°¡°í ÀÖ´ÂÁö
+	_chase = false; // ìœ ë„íƒ„ì´ë©´ ì«“ì•„ê°€ê³  ìˆëŠ”ì§€
 
 	return S_OK;
 }
@@ -50,26 +50,26 @@ void playerBullet::release()
 
 void playerBullet::update()
 {
-	_prevRc = _rc;	// ·»´õ º¸°£¿ë
+	_prevRc = _rc;	// ë Œë” ë³´ê°„ìš©
 	if (!_chase)
 	{
 		_ySpd += GRAVITY;
 		_xSpd += _wind;
 	}
 	move();
-	if (_hits < 1) _isFire = false; // È÷Æ®¼ö ´Ù ¾²¸é ÀÌÁîÆÄÀÌ¾î ²¨ÁÜ
+	if (_hits < 1) _isFire = false; // íˆíŠ¸ìˆ˜ ë‹¤ ì“°ë©´ ì´ì¦ˆíŒŒì´ì–´ êº¼ì¤Œ
 	_rc = RectMakeCenter(_x, _y, _width, _height);
-	if (_ID > 1) // ´Ù¸¥°Ç 8¹æÇâÀ¸·Î ½ğ´Ù
+	if (_ID > 1) // ë‹¤ë¥¸ê±´ 8ë°©í–¥ìœ¼ë¡œ ìœë‹¤
 	{
 		_angle = getAngle(0,0,_xSpd,_ySpd) + PI8;
-		// ÇöÀç °¢µµ¸¦ µµÃâÇÏ°í (1/8*¥ğ)¸¸Å­ ´õÇÔ
+		// í˜„ì¬ ê°ë„ë¥¼ ë„ì¶œí•˜ê³  (1/8*Ï€)ë§Œí¼ ë”í•¨
 		if (_angle > 2 * PI) _angle -= 2 * PI;
 		else if (_angle < 0) _angle += 2 * PI;
-		// (-2¥ğ)~(2¥ğ)ÀÇ ¹üÀ§¿¡ ¿Àµµ·Ï º¸Á¤
+		// (-2Ï€)~(2Ï€)ì˜ ë²”ìœ„ì— ì˜¤ë„ë¡ ë³´ì •
 		_frameX = int(4.0f*_angle / PI);
-		// ÀÌ °ª¿¡ (1/4*¥ğ)¸¸Å­ ³ª´©¾î ÇÁ·¹ÀÓµµÃâ
+		// ì´ ê°’ì— (1/4*Ï€)ë§Œí¼ ë‚˜ëˆ„ì–´ í”„ë ˆì„ë„ì¶œ
 	}
-	else // Ä³³íÅÊÀº »±±Û»±±Û
+	else // ìºë…¼íƒ±ì€ ëº‘ê¸€ëº‘ê¸€
 	{
 		if (_duration % 3 == 0) ++_frameX;
 		if (_frameX > 3) _frameX = 0;
@@ -82,5 +82,5 @@ void playerBullet::render()
 
 	if (KEYMANAGER->isToggleKey(VK_TAB))	{Rectangle(getMemDC(), rc);}
 	_image->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0);
-	if (_chase) FINDIMG("Å¸°Ù")->resizedRender(getMemDC(), _targetRc.left, _targetRc.top, _targetRc.right - _targetRc.left, _targetRc.bottom - _targetRc.top);
+	if (_chase) FINDIMG("íƒ€ê²Ÿ")->resizedRender(getMemDC(), _targetRc.left, _targetRc.top, _targetRc.right - _targetRc.left, _targetRc.bottom - _targetRc.top);
 }

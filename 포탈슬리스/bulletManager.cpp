@@ -5,7 +5,7 @@
 
 HRESULT bulletManager::init()
 {
-	// Æø¹ß ÀÌÆåÆ® (¸ÂÃá°Çµ¥ ³Ê¹« ½É½ÉÇØ¼­ ÅÍÁö´Â ÀÌÆåÆ® ÀÖ´Â°É·Î´Ù°¡ ³Ö¾ú½À´Ï´Ù)
+	// í­ë°œ ì´íŽ™íŠ¸ (ë§žì¶˜ê±´ë° ë„ˆë¬´ ì‹¬ì‹¬í•´ì„œ í„°ì§€ëŠ” ì´íŽ™íŠ¸ ìžˆëŠ”ê±¸ë¡œë‹¤ê°€ ë„£ì—ˆìŠµë‹ˆë‹¤)
 	EFFECTMANAGER->addEffect("explosion", "image/explosion.bmp", 832, 62, 32, 62, 1.0f, 0.9f, 300);
 	_bulletScore = 0;
 	_wind = 0.f;
@@ -26,14 +26,14 @@ void bulletManager::update()
 	for (enemyBullet* b : _vEBullet)
 	{
 		b->update();
-		b->setWind(_wind); // ¹Ù¶÷ÀÔ·Â (´ÙÀ½ Æ½ºÎÅÍ Àû¿ë)
+		b->setWind(_wind); // ë°”ëžŒìž…ë ¥ (ë‹¤ìŒ í‹±ë¶€í„° ì ìš©)
 	}
 	for (playerBullet* b : _vPBullet)
 	{
 		b->update();
 		b->setWind(_wind);
 	}
-	// ÀÌÁîÆÄÀÌ¾î°¡ ²¨Áø ÃÑ¾ËÀº Áö¿öÁØ´Ù
+	// ì´ì¦ˆíŒŒì´ì–´ê°€ êº¼ì§„ ì´ì•Œì€ ì§€ì›Œì¤€ë‹¤
 	releaseAndDeleteIf(_vEBullet, [](enemyBullet* b) { return !b->getIsFire(); });
 	releaseAndDeleteIf(_vPBullet, [](playerBullet* b) { return !b->getIsFire(); });
 }
@@ -45,10 +45,10 @@ void bulletManager::render()
 }
 
 void bulletManager::playerFire(int ID, float x, float y, float angle, float power, float damageCoefficient)
-{ // Åº¾ËÀÇ Á¾·ù, ÁßÁ¡ÀÇ xÁÂÇ¥, ÁßÁ¡ÀÇ yÁÂÇ¥, °¢µµ, ÆÄ¿ö, µ¥¹ÌÁö°è¼ö(Åº¾ËÀÇ Á¾·ù¿¡ ÁöÁ¤µÈ µ¥¹ÌÁö¿¡ °öÇØÁü)
-	if (_vPBullet.size() >= BULLETMAX) return;					// Åº¾Ë ¼ö Á¦ÇÑº¸´Ù º¤ÅÍ»çÀÌÁî°¡ Å©¸é ¸®ÅÏ
+{ // íƒ„ì•Œì˜ ì¢…ë¥˜, ì¤‘ì ì˜ xì¢Œí‘œ, ì¤‘ì ì˜ yì¢Œí‘œ, ê°ë„, íŒŒì›Œ, ë°ë¯¸ì§€ê³„ìˆ˜(íƒ„ì•Œì˜ ì¢…ë¥˜ì— ì§€ì •ëœ ë°ë¯¸ì§€ì— ê³±í•´ì§)
+	if (_vPBullet.size() >= BULLETMAX) return;					// íƒ„ì•Œ ìˆ˜ ì œí•œë³´ë‹¤ ë²¡í„°ì‚¬ì´ì¦ˆê°€ í¬ë©´ ë¦¬í„´
 	playerBullet* pbullet = new playerBullet;
-	pbullet->init(ID, x, y, angle, power, damageCoefficient);	// ¼³Á¤°ª´ë·Î ÃÊ±âÈ­ÇÕ´Ï´Ù
+	pbullet->init(ID, x, y, angle, power, damageCoefficient);	// ì„¤ì •ê°’ëŒ€ë¡œ ì´ˆê¸°í™”í•©ë‹ˆë‹¤
 	_vPBullet.push_back(pbullet);
 }
 

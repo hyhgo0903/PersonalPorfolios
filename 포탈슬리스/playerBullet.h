@@ -4,9 +4,9 @@
 class playerBullet : public bullets
 {
 	float _angle;
-	int _hits;		// ³²Àº Å¸°İ È½¼ö (0ÀÌ µÇ¸é »ç¶óÁü)
-	bool _chase;	// ÂÑ¾Æ°¡°í ÀÖ´ÂÁö
-	RECT _targetRc; // ÂÑ´Â ´ë»ó (Á¶ÁØ Ç¥½Ã¸¦ ±×·ÁÁÜ)
+	int _hits;		// ë‚¨ì€ íƒ€ê²© íšŸìˆ˜ (0ì´ ë˜ë©´ ì‚¬ë¼ì§)
+	bool _chase;	// ì«“ì•„ê°€ê³  ìˆëŠ”ì§€
+	RECT _targetRc; // ì«“ëŠ” ëŒ€ìƒ (ì¡°ì¤€ í‘œì‹œë¥¼ ê·¸ë ¤ì¤Œ)
 
 public:
 	playerBullet() {};

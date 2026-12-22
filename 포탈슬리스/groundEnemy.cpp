@@ -3,27 +3,27 @@
 
 namespace
 {
-	// Áö»ó Àû Á¾·ùº° ¼³Á¤. [»óÅÂ]´Â IDLE, WALK, ATTACK / [¹æÇâ]Àº 0 ¿À¸¥ÂÊ, 1 ¿ŞÂÊ
-	// ½ÃÆ®´Â À­ÁÙÀÌ ¿À¸¥ÂÊ, ¾Æ·§ÁÙÀÌ ¿ŞÂÊ ±×¸²ÀÌ´Ù
+	// ì§€ìƒ ì  ì¢…ë¥˜ë³„ ì„¤ì •. [ìƒíƒœ]ëŠ” IDLE, WALK, ATTACK / [ë°©í–¥]ì€ 0 ì˜¤ë¥¸ìª½, 1 ì™¼ìª½
+	// ì‹œíŠ¸ëŠ” ìœ—ì¤„ì´ ì˜¤ë¥¸ìª½, ì•„ë«ì¤„ì´ ì™¼ìª½ ê·¸ë¦¼ì´ë‹¤
 	struct groundEnemySpec
 	{
 		const char* imageKey[3];
-		int frames[3];		// »óÅÂº° ÇÁ·¹ÀÓ ¼ö
-		int offX[3][2];		// ±×¸² À§Ä¡ º¸Á¤ [»óÅÂ][¹æÇâ]
-		int offY[3];		// ±×¸² À§Ä¡ º¸Á¤ [»óÅÂ]
-		int fireFrame[2];	// °ø°İ ¸ğ¼Ç Áß ÅºÀÌ ³ª°¡´Â ÇÁ·¹ÀÓ [¹æÇâ]
-		int width, height;	// Ãæµ¹ Å©±â
+		int frames[3];		// ìƒíƒœë³„ í”„ë ˆì„ ìˆ˜
+		int offX[3][2];		// ê·¸ë¦¼ ìœ„ì¹˜ ë³´ì • [ìƒíƒœ][ë°©í–¥]
+		int offY[3];		// ê·¸ë¦¼ ìœ„ì¹˜ ë³´ì • [ìƒíƒœ]
+		int fireFrame[2];	// ê³µê²© ëª¨ì…˜ ì¤‘ íƒ„ì´ ë‚˜ê°€ëŠ” í”„ë ˆì„ [ë°©í–¥]
+		int width, height;	// ì¶©ëŒ í¬ê¸°
 		float hp;
 	};
 	const groundEnemySpec ENEMY_SPEC[] =
 	{
-		{ // 0 ·çµ¹ÇÁÆ÷·Î : Á÷»ç
-			{ "Àû1´ë±â", "Àû1ÀÌµ¿", "Àû1°ø°İ" }, { 10, 12, 21 },
+		{ // 0 ë£¨ëŒí”„í¬ë¡œ : ì§ì‚¬
+			{ "ì 1ëŒ€ê¸°", "ì 1ì´ë™", "ì 1ê³µê²©" }, { 10, 12, 21 },
 			{ { 0, 0 }, { 0, 0 }, { -5, -49 } }, { -2, -3, 0 },
 			{ 12, 7 }, 37, 46, 100
 		},
-		{ // 1 »êÅ¸¿¡¸® : °î»ç 3¹ß
-			{ "Àû2´ë±â", "Àû2ÀÌµ¿", "Àû2°ø°İ" }, { 4, 12, 9 },
+		{ // 1 ì‚°íƒ€ì—ë¦¬ : ê³¡ì‚¬ 3ë°œ
+			{ "ì 2ëŒ€ê¸°", "ì 2ì´ë™", "ì 2ê³µê²©" }, { 4, 12, 9 },
 			{ { 0, 0 }, { -2, -5 }, { -3, -25 } }, { 0, -4, -3 },
 			{ 5, 4 }, 29, 38, 100
 		},
@@ -36,7 +36,7 @@ HRESULT groundEnemy::init(int ID, float x, float y)
 	commonInit();
 	_arrived = _offGround = true;
 	_state = IDLE;
-	_ID = ID;		// ÀûÀÇ Á¾·ù
+	_ID = ID;		// ì ì˜ ì¢…ë¥˜
 	_x = x; _y = y; _destX = GETCAM + 100 + rand()%650;
 	_left = 1;
 	_ySpd = 0.f;
@@ -53,7 +53,7 @@ HRESULT groundEnemy::init(int ID, float x, float y)
 
 void groundEnemy::update()
 {
-	_prevRc = _rc;	// ·»´õ º¸°£¿ë
+	_prevRc = _rc;	// ë Œë” ë³´ê°„ìš©
 	commonUpdate();
 	pixelCollision();
 	groundMove();
@@ -75,14 +75,14 @@ void groundEnemy::pixelCollision()
 	const int probeY = _rc.bottom;
 	for (int i = probeY - 4; i < probeY + 8; ++i)
 	{
-		if (getMapPixel(_x, i) != PIXEL_EMPTY && _y > 0) // ÂøÁöÇÑ »óÅÂ¸é
-		{	//YÃàÀº ÇØ´ç ÇÈ¼¿°ª¿¡¼­ ³ôÀÌ¸¸Å­ »«´Ù
+		if (getMapPixel(_x, i) != PIXEL_EMPTY && _y > 0) // ì°©ì§€í•œ ìƒíƒœë©´
+		{	//Yì¶•ì€ í•´ë‹¹ í”½ì…€ê°’ì—ì„œ ë†’ì´ë§Œí¼ ëº€ë‹¤
 			_offGround = false;
 			_ySpd = 0;
 			_y = i - _height / 2;
 			break;
 		}
-		if (probeY + 7 == i) // ³¡±îÁö °¬´Âµ¥ ¾ÈÂøÁöÇÑ°Å
+		if (probeY + 7 == i) // ëê¹Œì§€ ê°”ëŠ”ë° ì•ˆì°©ì§€í•œê±°
 		{
 			_ySpd -= GRAVITY;
 		}
@@ -101,7 +101,7 @@ void groundEnemy::frameXUpdate()
 		else --_frameX;
 	}
 	const int frames = ENEMY_SPEC[_ID].frames[_state];
-	if (_left < 1) // ¿À¸¥ÂÊ -> ÇÁ·¹ÀÓÀÌ ¿Ã¶ó°£´Ù. ³¡À» ³ÑÀ¸¸é Ã³À½À¸·Î (°ø°İÀº ÇÑ ¹ø ÇÏ°í ´ë±â·Î)
+	if (_left < 1) // ì˜¤ë¥¸ìª½ -> í”„ë ˆì„ì´ ì˜¬ë¼ê°„ë‹¤. ëì„ ë„˜ìœ¼ë©´ ì²˜ìŒìœ¼ë¡œ (ê³µê²©ì€ í•œ ë²ˆ í•˜ê³  ëŒ€ê¸°ë¡œ)
 	{
 		if (_frameX >= frames)
 		{
@@ -109,14 +109,14 @@ void groundEnemy::frameXUpdate()
 			else _frameX = 0;
 		}
 	}
-	else if (_frameX < 0) // ¿ŞÂÊ -> ÇÁ·¹ÀÓÀÌ ³»·Á°£´Ù. Ã³À½À» ³ÑÀ¸¸é ³¡À¸·Î
+	else if (_frameX < 0) // ì™¼ìª½ -> í”„ë ˆì„ì´ ë‚´ë ¤ê°„ë‹¤. ì²˜ìŒì„ ë„˜ìœ¼ë©´ ëìœ¼ë¡œ
 	{
 		if (_state == ATTACK) { _state = IDLE; stateChange(); }
 		else _frameX = frames - 1;
 	}
 }
 
-// »óÅÂ ¹Ù²ğ¶§¸¶´Ù ¼ÒÈ¯ÇÒ °Í. »óÅÂ ¹Ù²Ü¶§ ÃÊ±â ÇÁ·¹ÀÓ ¸ÂÃçÁÖ´Â ÇÔ¼ö
+// ìƒíƒœ ë°”ë€”ë•Œë§ˆë‹¤ ì†Œí™˜í•  ê²ƒ. ìƒíƒœ ë°”ê¿€ë•Œ ì´ˆê¸° í”„ë ˆì„ ë§ì¶°ì£¼ëŠ” í•¨ìˆ˜
 void groundEnemy::stateChange()
 {
 	_frameX = (_left < 1) ? 0 : ENEMY_SPEC[_ID].frames[_state] - 1;
@@ -130,7 +130,7 @@ void groundEnemy::stateRender(const RECT& rc)
 		_frameX, dir, _alphaValue);
 }
 
-void groundEnemy::fireReady() // °ø°İÀÚ¼¼ÀÇ Æ¯Á¤ÇÁ·¹ÀÓ¿¡ µµ´ŞÇßÀ»¶§¿¡ ÁØºñ°¡ µÊ
+void groundEnemy::fireReady() // ê³µê²©ìì„¸ì˜ íŠ¹ì •í”„ë ˆì„ì— ë„ë‹¬í–ˆì„ë•Œì— ì¤€ë¹„ê°€ ë¨
 {
 	const int dir = (_left > 0) ? 1 : 0;
 	if (_duration > 10 && _state == ATTACK && _frameX == ENEMY_SPEC[_ID].fireFrame[dir])
@@ -143,17 +143,17 @@ void groundEnemy::fireReady() // °ø°İÀÚ¼¼ÀÇ Æ¯Á¤ÇÁ·¹ÀÓ¿¡ µµ´ŞÇßÀ»¶§¿¡ ÁØºñ°¡ µÊ
 void groundEnemy::groundMove()
 {
 	if (_alphaValue < 255 || _offGround)
-	{ // Á×´Â³ğÀº ÀÌµ¿¾ÈÇÔ
+	{ // ì£½ëŠ”ë†ˆì€ ì´ë™ì•ˆí•¨
 		_state = IDLE;
 		stateChange();
 		return;
 	}	
-	// È­¸é ¿ŞÂÊ³¡ÀÌ¸é ºÙ¿©ÁÜ
+	// í™”ë©´ ì™¼ìª½ëì´ë©´ ë¶™ì—¬ì¤Œ
 	if (_rc.right < GETCAM) _x = GETCAM - _width / 2;
 
 	if (_duration < 200 && _state != ATTACK &&
 		(_destX - _x >= 10 || _destX - _x <= -10))
-	{ // ¸ñÀûÁö·Î °É¾î°£´Ù
+	{ // ëª©ì ì§€ë¡œ ê±¸ì–´ê°„ë‹¤
 		if (_destX < _x) _left = 1;
 		else _left = 0;
 		if (_state != WALK)
@@ -166,7 +166,7 @@ void groundEnemy::groundMove()
 	}
 	if (_duration < 200 && _state != ATTACK &&
 		(_destX - _x < 10 && _destX - _x > -10))
-	{ // µµÂøÇßÀ¸¸é ÇÃ·¹ÀÌ¾î¸¦ º¸°í ´ë±â
+	{ // ë„ì°©í–ˆìœ¼ë©´ í”Œë ˆì´ì–´ë¥¼ ë³´ê³  ëŒ€ê¸°
 		if (_playerX < _x) _left = 1;
 		else _left = 0;
 		if (_state != IDLE)
@@ -176,7 +176,7 @@ void groundEnemy::groundMove()
 		}
 	}
 	if (_duration >= 200)
-	{ // ¶§°¡ µÇ¸é °ø°İÇÏ°í ´ÙÀ½ ¸ñÀûÁö¸¦ Á¤ÇÑ´Ù
+	{ // ë•Œê°€ ë˜ë©´ ê³µê²©í•˜ê³  ë‹¤ìŒ ëª©ì ì§€ë¥¼ ì •í•œë‹¤
 		if (_playerX < _x) _left = 1;
 		else _left = 0;
 		if (_state != ATTACK)

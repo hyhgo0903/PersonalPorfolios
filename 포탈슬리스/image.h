@@ -7,29 +7,29 @@ public:
 
 	enum IMAGE_LOAD_KIND
 	{
-		LOAD_RESOURCE,	//¸®¼Ò½º ÆÄÀÏ·ÎºÎÅÍ
-		LOAD_FILE,		//ÀÌ¹ÌÁö ÆÄÀÏ·ÎºÎÅÍ
-		LOAD_EMPTY,		//ºó ºñÆ®¸Ê ÀÌ¹ÌÁö¸¦ ¸¸µé¼öµµ ÀÖ°í
+		LOAD_RESOURCE,	//ë¦¬ì†ŒìŠ¤ íŒŒì¼ë¡œë¶€í„°
+		LOAD_FILE,		//ì´ë¯¸ì§€ íŒŒì¼ë¡œë¶€í„°
+		LOAD_EMPTY,		//ë¹ˆ ë¹„íŠ¸ë§µ ì´ë¯¸ì§€ë¥¼ ë§Œë“¤ìˆ˜ë„ ìžˆê³ 
 		LOAD_END
 	};
 
 	typedef struct tagImageInfo
 	{
-		DWORD resID;	//¸®¼Ò½º¸¦ ºÒ·¯¿Ã¶§ »ç¿ëÇÒ ID°ª
+		DWORD resID;	//ë¦¬ì†ŒìŠ¤ë¥¼ ë¶ˆëŸ¬ì˜¬ë•Œ ì‚¬ìš©í•  IDê°’
 		HDC hMemDC;
 		HBITMAP hBit;
 		HBITMAP hOBit;
-		float x;			//¾Þ±Û ¸Ô¿©¾ßÇÏ´Ï±î ÁßÁ¡ ÁÂÇ¥´Â floatÀ¸·Î
+		float x;			//ì•µê¸€ ë¨¹ì—¬ì•¼í•˜ë‹ˆê¹Œ ì¤‘ì  ì¢Œí‘œëŠ” floatìœ¼ë¡œ
 		float y;
-		int width;			//ÀÌ¹ÌÁö ÀüÃ¼ °¡·ÎÅ©±â
-		int height;			//ÀÌ¹ÌÁö ÀüÃ¼ ¼¼·ÎÅ©±â
-		int currentFrameX;	//ÇöÀç °¡·Î ÇÁ·¹ÀÓ ¹øÈ£(0ºÎÅÍ ½ÃÀÛ)
-		int currentFrameY;	//ÇöÀç ¼¼·Î ÇÁ·¹ÀÓ ¹øÈ£(0ºÎÅÍ ½ÃÀÛ)
-		int maxFrameX;		//ÃÑ ¸î ÀåÀÎÁö
-		int maxFrameY;		//ÃÑ ¸î ÀåÀÎÁö
-		int frameWidth;		//ÇÑ ÇÁ·¹ÀÓ ´ç °¡·ÎÅ©±â
-		int frameHeight;	//ÇÑ ÇÁ·¹ÀÓ ´ç ¼¼·ÎÅ©±â
-		BYTE loadType;	//ÀÌ¹ÌÁö ºÒ·¯¿Ã Å¸ÀÔ
+		int width;			//ì´ë¯¸ì§€ ì „ì²´ ê°€ë¡œí¬ê¸°
+		int height;			//ì´ë¯¸ì§€ ì „ì²´ ì„¸ë¡œí¬ê¸°
+		int currentFrameX;	//í˜„ìž¬ ê°€ë¡œ í”„ë ˆìž„ ë²ˆí˜¸(0ë¶€í„° ì‹œìž‘)
+		int currentFrameY;	//í˜„ìž¬ ì„¸ë¡œ í”„ë ˆìž„ ë²ˆí˜¸(0ë¶€í„° ì‹œìž‘)
+		int maxFrameX;		//ì´ ëª‡ ìž¥ì¸ì§€
+		int maxFrameY;		//ì´ ëª‡ ìž¥ì¸ì§€
+		int frameWidth;		//í•œ í”„ë ˆìž„ ë‹¹ ê°€ë¡œí¬ê¸°
+		int frameHeight;	//í•œ í”„ë ˆìž„ ë‹¹ ì„¸ë¡œí¬ê¸°
+		BYTE loadType;	//ì´ë¯¸ì§€ ë¶ˆëŸ¬ì˜¬ íƒ€ìž…
 
 		tagImageInfo()
 		{
@@ -54,21 +54,21 @@ public:
 
 private:
 	LPIMAGE_INFO	_imageInfo;	
-	CHAR*			_fileName;		//ÆÄÀÏ ÀÌ¸§
-	BOOL			_trans;			//Æ¯Á¤ ÇÈ¼¿°ªÀ» Á¦°ÅÇÒÁö À¯¹«
-	COLORREF		_transColor;	//Á¦°ÅÇÒ ÇÈ¼¿°ª
+	CHAR*			_fileName;		//íŒŒì¼ ì´ë¦„
+	BOOL			_trans;			//íŠ¹ì • í”½ì…€ê°’ì„ ì œê±°í• ì§€ ìœ ë¬´
+	COLORREF		_transColor;	//ì œê±°í•  í”½ì…€ê°’
 
-	BLENDFUNCTION	_blendFunc;		//¾ËÆÄ ºí·»µå¿¡ °üÇÑ ÇÔo
-	LPIMAGE_INFO	_blendImage;	//¾ËÆÄ ºí·»µå ¸ÔÀÏ ÀÌ¹ÌÁö
+	BLENDFUNCTION	_blendFunc;		//ì•ŒíŒŒ ë¸”ë Œë“œì— ê´€í•œ í•¨ì“”
+	LPIMAGE_INFO	_blendImage;	//ì•ŒíŒŒ ë¸”ë Œë“œ ë¨¹ì¼ ì´ë¯¸ì§€
 
-	// init °øÅë : ºñÆ®¸ÊÀ» DC¿¡ ºÙÀÌ°í ¾ËÆÄºí·»µå¿ë ÀÓ½Ã ¹öÆÛ¸¦ ¸¸µç´Ù (bitmapÀÌ NULLÀÌ¸é ½ÇÆÐ)
+	// init ê³µí†µ : ë¹„íŠ¸ë§µì„ DCì— ë¶™ì´ê³  ì•ŒíŒŒë¸”ë Œë“œìš© ìž„ì‹œ ë²„í¼ë¥¼ ë§Œë“ ë‹¤ (bitmapì´ NULLì´ë©´ ì‹¤íŒ¨)
 	HRESULT setup(HDC hdc, HBITMAP bitmap, int width, int height, int blendWidth, int blendHeight);
-	// ÆÄÀÏ¿¡¼­ ÀÐ±â (frameX°¡ 0ÀÌ¸é ÇÁ·¹ÀÓ ¾ø´Â ÇÑ ÀåÂ¥¸®)
+	// íŒŒì¼ì—ì„œ ì½ê¸° (frameXê°€ 0ì´ë©´ í”„ë ˆìž„ ì—†ëŠ” í•œ ìž¥ì§œë¦¬)
 	HRESULT loadFile(const char* fileName, int width, int height, int frameX, int frameY,
 		BOOL trans, COLORREF transColor);
-	// ¿øº»ÀÇ (sourX, sourY)ºÎÅÍ width x height ¸¸Å­À» hdcÀÇ (destX, destY)¿¡ (Åõ¸í»öÀÌ¸é »©°í) º¹»ç
+	// ì›ë³¸ì˜ (sourX, sourY)ë¶€í„° width x height ë§Œí¼ì„ hdcì˜ (destX, destY)ì— (íˆ¬ëª…ìƒ‰ì´ë©´ ë¹¼ê³ ) ë³µì‚¬
 	void blit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY);
-	// À§¿Í °°Àºµ¥ ¹ÝÅõ¸íÀ¸·Î
+	// ìœ„ì™€ ê°™ì€ë° ë°˜íˆ¬ëª…ìœ¼ë¡œ
 	void alphaBlit(HDC hdc, int destX, int destY, int width, int height, int sourX, int sourY, BYTE alpha);
 
 public:
@@ -93,9 +93,9 @@ public:
 
 
 	void render(HDC hdc);
-	//·»´õÇÔ¼ö(»Ñ¸±DC, left, top)
+	//ë Œë”í•¨ìˆ˜(ë¿Œë¦´DC, left, top)
 	void render(HDC hdc, int destX, int destY);
-	//·»´õÇÔ¼ö(»Ñ¸±DC, ±×·ÁÁú X(left), ±×·ÁÁúY(top), °¡Á®¿ÃX(left) °¡Á®¿ÃY(top), °¡·Î, ¼¼·Î Å©±â (°¡Á®¿Ã) 
+	//ë Œë”í•¨ìˆ˜(ë¿Œë¦´DC, ê·¸ë ¤ì§ˆ X(left), ê·¸ë ¤ì§ˆY(top), ê°€ì ¸ì˜¬X(left) ê°€ì ¸ì˜¬Y(top), ê°€ë¡œ, ì„¸ë¡œ í¬ê¸° (ê°€ì ¸ì˜¬) 
 	void render(HDC hdc, int destX, int destY, int sourX, int sourY,
 		int sourWidth, int sourHeight);
 
@@ -112,7 +112,7 @@ public:
 
 	void loopRender(HDC hdc, const LPRECT drawArea, int offSetX, int offSetY);
 
-	// ¿©±â ÇÔ¼öµéÀº ÀÚÃ¼Á¦ÀÛ
+	// ì—¬ê¸° í•¨ìˆ˜ë“¤ì€ ìžì²´ì œìž‘
 	void resizedRender(HDC hdc, int destX, int destY, int sourWidth, int sourHeight);
 	void alphaFrameRender(HDC hdc, int destX, int destY, BYTE alpha);
 	void alphaFrameRender(HDC hdc, int destX, int destY, int currentFrameX, int currentFrameY, BYTE alpha);
@@ -120,7 +120,7 @@ public:
 	inline HDC getMemDC() { return _imageInfo->hMemDC; }
 
 	//===========================================
-	// ## ÀÌ¹ÌÁö °ü·Ã Á¢±ÙÀÚ, ¼³Á¤ÀÚ ##
+	// ## ì´ë¯¸ì§€ ê´€ë ¨ ì ‘ê·¼ìž, ì„¤ì •ìž ##
 	//===========================================
 
 	inline void setX(float x) { _imageInfo->x = x; }

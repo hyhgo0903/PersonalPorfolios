@@ -2,17 +2,17 @@
 #include "progressBar.h"
 
 HRESULT progressBar::init(int width, int height)
-{ // ¹Ù ³Êºñ ³ôÀÌ¸¸ ÀÔ·Â¹Ş°í ¾îÂ÷ÇÇ setX setY setPointÇÔ¼ö ¾µ°Å´Ï ¸Å°³º¯¼ö ÁÙ¿´À½
+{ // ë°” ë„ˆë¹„ ë†’ì´ë§Œ ì…ë ¥ë°›ê³  ì–´ì°¨í”¼ setX setY setPointí•¨ìˆ˜ ì“¸ê±°ë‹ˆ ë§¤ê°œë³€ìˆ˜ ì¤„ì˜€ìŒ
 	_width = width;
 	_height = height;
 	_progressBarFront = IMAGEMANAGER->addImage("frontBar", "image/interface/barhpup.bmp", width, height, true, RGB(255, 0, 255));
 	_progressBarBack = IMAGEMANAGER->addImage("backBar", "image/interface/barhpback.bmp", width, height, true, RGB(255, 0, 255));
 
-	_rcProgress = RectMake(-_width, -_height, _width, _height); // Ã³À½¿£ È­¸é ¹Û¿¡´Ù ±×·ÁÁØ´ÙÀ½ ÀÌµ¿½ÃÅ°·Á°í
+	_rcProgress = RectMake(-_width, -_height, _width, _height); // ì²˜ìŒì—” í™”ë©´ ë°–ì—ë‹¤ ê·¸ë ¤ì¤€ë‹¤ìŒ ì´ë™ì‹œí‚¤ë ¤ê³ 
 	if (width == _progressBarBack->getWidth() &&
 		height == _progressBarBack->getHeight()) _needToBeResized = false;
 	else _needToBeResized = true;
-	// ÀÌ°Ô ÂüÀÌ¸é ·»´õ¸¦ ´Ù¸£°ÔÇÏ´Âµ¥ ¼ÖÁ÷È÷ ¿¨°£ÇÏ¸é ÂüÀÏ°ÅÀÓ
+	// ì´ê²Œ ì°¸ì´ë©´ ë Œë”ë¥¼ ë‹¤ë¥´ê²Œí•˜ëŠ”ë° ì†”ì§íˆ ì—¥ê°„í•˜ë©´ ì°¸ì¼ê±°ì„
 
 
 	return S_OK;
@@ -30,7 +30,7 @@ void progressBar::update()
 
 void progressBar::render()
 {
-	if (!_needToBeResized) // Å©±â Á¶Á¤ÇÒ ÇÊ¿ä°¡ ¾ø´Ù¸é ¿ø·¡ ±×¸®´ø °ÍÃ³·³ ±×¸³´Ï´Ù.
+	if (!_needToBeResized) // í¬ê¸° ì¡°ì •í•  í•„ìš”ê°€ ì—†ë‹¤ë©´ ì›ë˜ ê·¸ë¦¬ë˜ ê²ƒì²˜ëŸ¼ ê·¸ë¦½ë‹ˆë‹¤.
 	{
 		_progressBarBack->render(getMemDC(),
 			_rcProgress.left, _rcProgress.top, 0, 0,
@@ -41,10 +41,10 @@ void progressBar::render()
 			_currentHPWidth, _height);
 	}
 	else
-	{ // Å©±â Á¶Á¤ÇÒ ÇÊ¿ä°¡ ÀÖ´Ù¸é Åõ¸íµµ µÇ¸é¼­
-	// »çÀÌÁî º¯°æµµ Áö¿øµÇ´Â TransparentBltÀ¸·Î ·»´õ¸µÇÕ´Ï´Ù.
-	// Àâ¼Ò¸® : ¾ÖÃÊ¿¡ ±×³É Àú°É·Î ÇÏ¸é µÇÁö¾Ê³ª »ı°¢µµ Çß´Âµ¥
-	// ±â´ÉÀÌ ¸¹´Ù -> ´À¸®´Ù°í ÇÏ½Å°Ô ¸¶À½¿¡ °É·Á¼­±×¸¸..
+	{ // í¬ê¸° ì¡°ì •í•  í•„ìš”ê°€ ìˆë‹¤ë©´ íˆ¬ëª…ë„ ë˜ë©´ì„œ
+	// ì‚¬ì´ì¦ˆ ë³€ê²½ë„ ì§€ì›ë˜ëŠ” TransparentBltìœ¼ë¡œ ë Œë”ë§í•©ë‹ˆë‹¤.
+	// ì¡ì†Œë¦¬ : ì• ì´ˆì— ê·¸ëƒ¥ ì €ê±¸ë¡œ í•˜ë©´ ë˜ì§€ì•Šë‚˜ ìƒê°ë„ í–ˆëŠ”ë°
+	// ê¸°ëŠ¥ì´ ë§ë‹¤ -> ëŠë¦¬ë‹¤ê³  í•˜ì‹ ê²Œ ë§ˆìŒì— ê±¸ë ¤ì„œê·¸ë§Œ..
 		_progressBarBack->resizedRender(getMemDC(),
 			_rcProgress.left, _rcProgress.top, _width, _height);
 
@@ -54,6 +54,6 @@ void progressBar::render()
 }
 
 void progressBar::setGauge(float currentGauge, float maxGauge)
-{ // ÇÁ·ĞÆ®¹Ù(ÇöÀç Ã¼·Â)ÀÇ ³Êºñ¸¦ Á¶Á¤
+{ // í”„ë¡ íŠ¸ë°”(í˜„ì¬ ì²´ë ¥)ì˜ ë„ˆë¹„ë¥¼ ì¡°ì •
 	_currentHPWidth = (currentGauge / maxGauge) * _width;
 }

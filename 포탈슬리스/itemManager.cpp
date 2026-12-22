@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "itemManager.h"
 #include "playerManager.h"
-// ¾ÆÀÌÅÛ µå¶ø Çï±â°ü¸®, µå¶øµÈ¾ÆÀÌÅÛ º¤ÅÍ·Î °ü¸® µîµîÀÇ ±â´É
+// ì•„ì´í…œ ë“œë í—¬ê¸°ê´€ë¦¬, ë“œëëœì•„ì´í…œ ë²¡í„°ë¡œ ê´€ë¦¬ ë“±ë“±ì˜ ê¸°ëŠ¥
 itemManager::itemManager()
 {
 }
@@ -12,7 +12,7 @@ itemManager::~itemManager()
 
 HRESULT itemManager::init()
 {
-	// ¾ÆÀÌÅÛ È¹µæ ÀÌÆåÆ® (ÀÌ¸§, ½ÃÆ® ÆÄÀÏ, ½ÃÆ® Å©±â, ÇÁ·¹ÀÓ Å©±â, fps, Æ½´ç ÁøÇà·®, ¹Ì¸® ¸¸µé¾î µÑ °³¼ö)
+	// ì•„ì´í…œ íšë“ ì´í™íŠ¸ (ì´ë¦„, ì‹œíŠ¸ íŒŒì¼, ì‹œíŠ¸ í¬ê¸°, í”„ë ˆì„ í¬ê¸°, fps, í‹±ë‹¹ ì§„í–‰ëŸ‰, ë¯¸ë¦¬ ë§Œë“¤ì–´ ë‘˜ ê°œìˆ˜)
 	EFFECTMANAGER->addEffect("spdup", "image/effectspeedup.bmp", 900, 29, 45, 29, 1.0f, 0.3f, 20);
 	EFFECTMANAGER->addEffect("powup", "image/effectpowerup.bmp", 980, 29, 49, 29, 1.0f, 0.3f, 20);
 	EFFECTMANAGER->addEffect("deldown", "image/effectdelaydown.bmp", 900, 29, 45, 29, 1.0f, 0.3f, 20);
@@ -27,7 +27,7 @@ HRESULT itemManager::init()
 	for (bool& appeared : _heliArr) appeared = false;
 	for (int i = 0; i < 4; i++)
 	{
-		_usingSlot[i] = EMPTY; // ÃÊ±â ¾ÆÀÌÅÛ »óÅÂ
+		_usingSlot[i] = EMPTY; // ì´ˆê¸° ì•„ì´í…œ ìƒíƒœ
 		_stateSlot[i] = false;
 	}
 
@@ -46,12 +46,12 @@ void itemManager::update()
 	for (int i = 0; i < MAPSIZEX / HELI_INTERVAL; i++)
 	{
 		if (GETCAM > HELI_INTERVAL * i && !_heliArr[i])
-		{ // ±¸°£¸¶´Ù ºÒ°ªÄÑÁÖ°í(¾ÕÀ¸·Î ´õ ¾È³ª¿È) Á¨
+		{ // êµ¬ê°„ë§ˆë‹¤ ë¶ˆê°’ì¼œì£¼ê³ (ì•ìœ¼ë¡œ ë” ì•ˆë‚˜ì˜´) ì  
 			_heliArr[i] = true;
 			generateUsingItem();
 		}
 	}
-	if (GETCAM > MAPSIZEX - WINSIZEX - 5) // ¸Ê³¡ µµ´ŞÇÏ¸é(º¸½ºÀü) ÀÏÁ¤ ½Ã°£¸¶´Ù Á¨µÊ
+	if (GETCAM > MAPSIZEX - WINSIZEX - 5) // ë§µë ë„ë‹¬í•˜ë©´(ë³´ìŠ¤ì „) ì¼ì • ì‹œê°„ë§ˆë‹¤ ì  ë¨
 	{
 		if (_heliRegenCount < 480) _heliRegenCount++;
 		else
@@ -62,7 +62,7 @@ void itemManager::update()
 	}
 	
 	itemUpdate();
-	if (_stateSlot[0] && _stateSlot[1] && _stateSlot[2]) _stateSlot[3] = true; // ¼Â ´Ù ¸ğÀ¸¸é ½´ÆÛÅÊÅ©
+	if (_stateSlot[0] && _stateSlot[1] && _stateSlot[2]) _stateSlot[3] = true; // ì…‹ ë‹¤ ëª¨ìœ¼ë©´ ìŠˆí¼íƒ±í¬
 }
 
 void itemManager::render()
@@ -70,7 +70,7 @@ void itemManager::render()
 	if (_heliAppear)
 	{
 		RECT heliRc = renderRect(_prevHeliRC, _heliRC);
-		FINDIMG("Çï±â")->render(getMemDC(), heliRc.left, heliRc.bottom - 52);
+		FINDIMG("í—¬ê¸°")->render(getMemDC(), heliRc.left, heliRc.bottom - 52);
 		if (KEYMANAGER->isToggleKey(VK_TAB))
 		{
 			Rectangle(getMemDC(), heliRc);
@@ -82,22 +82,22 @@ void itemManager::render()
 }
 
 void itemManager::generateUsingItem()
-{ // Çï±âÀ§Ä¡ ÁöÁ¤ÇÏ°í µîÀåÇÏ°Ô ÇÏ´Â ÇÔ¼ö
+{ // í—¬ê¸°ìœ„ì¹˜ ì§€ì •í•˜ê³  ë“±ì¥í•˜ê²Œ í•˜ëŠ” í•¨ìˆ˜
 	if (_heliAppear) return;
 	_heliAppear = true;
 	_heliRC = RectMake(GETCAM + 300 + rand() % 200, 0,90,0);
-	_prevHeliRC = _heliRC; // »õ·Î µîÀå -> º¸°£ ¾øÀÌ ±× ÀÚ¸®¿¡¼­ ½ÃÀÛ
+	_prevHeliRC = _heliRC; // ìƒˆë¡œ ë“±ì¥ -> ë³´ê°„ ì—†ì´ ê·¸ ìë¦¬ì—ì„œ ì‹œì‘
 }
 
 void itemManager::heliMove()
-{ // À§ ÇÔ¼ö¶û ¿¬µ¿µÊ. Çï±âµîÀåÇÏ¸é ÃÖÇÏÁ¡°¡°í ¾ÆÀÌÅÛ¶³±¸°í ´Ù½Ã ¿Ã¸®´Â ÇÔ¼ö
-	_prevHeliRC = _heliRC; // ·»´õ º¸°£¿ë
+{ // ìœ„ í•¨ìˆ˜ë‘ ì—°ë™ë¨. í—¬ê¸°ë“±ì¥í•˜ë©´ ìµœí•˜ì ê°€ê³  ì•„ì´í…œë–¨êµ¬ê³  ë‹¤ì‹œ ì˜¬ë¦¬ëŠ” í•¨ìˆ˜
+	_prevHeliRC = _heliRC; // ë Œë” ë³´ê°„ìš©
 	if (!_heliAppear) return;
-	_heliRC.left += -2 + rand() % 5; // Èçµé¸®´Â È¿°ú
+	_heliRC.left += -2 + rand() % 5; // í”ë“¤ë¦¬ëŠ” íš¨ê³¼
 	_heliRC.right = _heliRC.left + 90;
 	if (_heliUp)
 	{
-		_heliRC.bottom -= 1; // Å¾Àº 0À¸·Î °íÁ¤µÇ¾ú°í ¹ÙÅÒ¸¸ ³»·Á°¨(¹Ì´Ï¸Ê¿¡ ±×·ÁÁÖ±â À§ÇØ..)
+		_heliRC.bottom -= 1; // íƒ‘ì€ 0ìœ¼ë¡œ ê³ ì •ë˜ì—ˆê³  ë°”í…€ë§Œ ë‚´ë ¤ê°(ë¯¸ë‹ˆë§µì— ê·¸ë ¤ì£¼ê¸° ìœ„í•´..)
 		if (_heliRC.bottom <= 0)
 		{
 			_heliAppear = false;
@@ -107,7 +107,7 @@ void itemManager::heliMove()
 	else
 	{
 		_heliRC.bottom += 1;
-		if (_heliRC.bottom >= 52) // ÃÖÇÏÁ¡¿¡ µµ´ŞÇßÀ¸¸é
+		if (_heliRC.bottom >= 52) // ìµœí•˜ì ì— ë„ë‹¬í–ˆìœ¼ë©´
 		{
 			dropUsingItem();
 			_heliUp = true;
@@ -116,14 +116,14 @@ void itemManager::heliMove()
 }
 
 void itemManager::dropUsingItem()
-{ // »ç¿ëÅÛÀ» ¶³±¸¶ó°í ÀüÇØ¶ó
+{ // ì‚¬ìš©í…œì„ ë–¨êµ¬ë¼ê³  ì „í•´ë¼
 	droppedItem* item = new droppedItem;
 	item->init(false,(_heliRC.left+_heliRC.right)/2,_heliRC.bottom);
 	_vDroppedItem.push_back(item);
 }
 
 void itemManager::dropStateItem(float x, float y)
-{ // »óÅÂÅÛÀ» ¶³±¸¶ó°í ÀüÇØ¶ó x,yÁÂÇ¥¿¡..
+{ // ìƒíƒœí…œì„ ë–¨êµ¬ë¼ê³  ì „í•´ë¼ x,yì¢Œí‘œì—..
 	droppedItem* item = new droppedItem;
 	item->init(true, x, y);
 	_vDroppedItem.push_back(item);
@@ -134,27 +134,27 @@ void itemManager::itemUpdate()
 	for (droppedItem* item : _vDroppedItem)
 	{
 		item->update();
-		item->getXSpd() = 2.f* _wind; // ½ºÇÇµå¸¦ ¹Ù¶÷°ªÀ¸·Î ¸ÂÃçÁÖ±â
+		item->getXSpd() = 2.f* _wind; // ìŠ¤í”¼ë“œë¥¼ ë°”ëŒê°’ìœ¼ë¡œ ë§ì¶°ì£¼ê¸°
 		RECT temp;
 		if (!IntersectRect(&temp, &_pm->getRect(), &item->getRect())) continue;
 
 		item->getDisappear() = true;
-		if (item->getItemType() == -1) getItem(rand() % 4);	// »óÀÚ¸¦ ¸ÔÀº°Å¸é ·£´ıÀ» ±¼¸°´Ù
+		if (item->getItemType() == -1) getItem(rand() % 4);	// ìƒìë¥¼ ë¨¹ì€ê±°ë©´ ëœë¤ì„ êµ´ë¦°ë‹¤
 		else collectStateItem(item->getItemType());
 	}
-	// µğ½º¾îÇÇ¾î ÄÑÁ®ÀÖÀ¸¸é »èÁ¦(¸Ô¾ú°Å³ª È­¸é¹Û or Áö¼Ó½Ã°£ ³¡)
+	// ë””ìŠ¤ì–´í”¼ì–´ ì¼œì ¸ìˆìœ¼ë©´ ì‚­ì œ(ë¨¹ì—ˆê±°ë‚˜ í™”ë©´ë°– or ì§€ì†ì‹œê°„ ë)
 	releaseAndDeleteIf(_vDroppedItem, [](droppedItem* item) { return item->getDisappear(); });
 }
 
 void itemManager::collectStateItem(int type)
 {
 	if (_stateSlot[type])
-	{ // ÀÌ¹Ì ÀÖ´Â °Å¸é Á¡¼ö·Î
+	{ // ì´ë¯¸ ìˆëŠ” ê±°ë©´ ì ìˆ˜ë¡œ
 		++_itemScore;
 		playEffectOnPlayer("scoreup");
 	}
 	else
-	{ // Ã³À½ ¸ÔÀ»¶§¸é ¿ìÇÏÇÏÇÏÆÎÆÄ·¹(±îÁø ¾Æ´Ï°í pow up, spd up, delay down)
+	{ // ì²˜ìŒ ë¨¹ì„ë•Œë©´ ìš°í•˜í•˜í•˜íŒ¡íŒŒë ˆ(ê¹Œì§„ ì•„ë‹ˆê³  pow up, spd up, delay down)
 		static const char* const FIRST_EFFECT[3] = { "powup", "spdup", "deldown" };
 		playEffectOnPlayer(FIRST_EFFECT[type]);
 	}
@@ -167,37 +167,37 @@ void itemManager::playEffectOnPlayer(const char* name)
 }
 
 void itemManager::getItem(int x)
-{ // x : 0 ´õºíÆÄÀÌ¾î, 1 ÆÄ¿ö¾÷, 2 ½¯µå, 3 ¸®Æä¾î (usingItemSlot °ª°ú °°´Ù)
+{ // x : 0 ë”ë¸”íŒŒì´ì–´, 1 íŒŒì›Œì—…, 2 ì‰´ë“œ, 3 ë¦¬í˜ì–´ (usingItemSlot ê°’ê³¼ ê°™ë‹¤)
 	for (usingItemSlot& slot : _usingSlot)
 	{
 		if (slot != EMPTY) continue;
-		slot = static_cast<usingItemSlot>(x); // ºóÄ­¿¡ ³Ö´Â´Ù
+		slot = static_cast<usingItemSlot>(x); // ë¹ˆì¹¸ì— ë„£ëŠ”ë‹¤
 		return;
 	}
-	// ²Ë Ã¡À¸¸é ¾È ¹Ş°í Á¡¼ö·Î
+	// ê½‰ ì°¼ìœ¼ë©´ ì•ˆ ë°›ê³  ì ìˆ˜ë¡œ
 	++_itemScore;
 	playEffectOnPlayer("scoreup");
 }
 
 void itemManager::slotRender()
 {
-	// »óÅÂÃ¢ ·»´õ¸µ
+	// ìƒíƒœì°½ ë Œë”ë§
 	for (int i = 0; i < 4; i++)
 	{
 		if (_stateSlot[i])
 		{
-			FINDIMG("»óÅÂÅÛ½½·Ô")->frameRender(getMemDC(), GETCAM + 479 + 39 * i, 415, i, 0);
+			FINDIMG("ìƒíƒœí…œìŠ¬ë¡¯")->frameRender(getMemDC(), GETCAM + 479 + 39 * i, 415, i, 0);
 		}
 	}
-	// »ç¿ëÅÛÃ¢ ·»´õ¸µ
+	// ì‚¬ìš©í…œì°½ ë Œë”ë§
 	for (int i = 0; i < 4; i++)
 	{
 		if (_usingSlot[i] == EMPTY) continue;
-		FINDIMG("»ç¿ëÅÛ½½·Ô")->frameRender(getMemDC(), GETCAM+254 + 34 * i, 415 , _usingSlot[i], 0);
-	} // ÀÌ³ÑÀ» ¼ıÀÚº¯¼ö(framex)À¸·Î ½èÀ½
+		FINDIMG("ì‚¬ìš©í…œìŠ¬ë¡¯")->frameRender(getMemDC(), GETCAM+254 + 34 * i, 415 , _usingSlot[i], 0);
+	} // ì´ë„˜ì„ ìˆ«ìë³€ìˆ˜(framex)ìœ¼ë¡œ ì¼ìŒ
 }
 
-void itemManager::test() // Å×½ºÆ®¿ë ¾ÆÀÌÅÛ ¸¸µé±â Ä¡Æ®Å° (Debug ºôµå¿¡¼­¸¸)
+void itemManager::test() // í…ŒìŠ¤íŠ¸ìš© ì•„ì´í…œ ë§Œë“¤ê¸° ì¹˜íŠ¸í‚¤ (Debug ë¹Œë“œì—ì„œë§Œ)
 {
 #ifdef _DEBUG
 	if (KEYMANAGER->isOnceKeyDown(VK_NUMPAD7))

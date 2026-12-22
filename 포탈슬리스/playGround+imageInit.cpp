@@ -1,109 +1,109 @@
 #include "stdafx.h"
 #include "playGround.h"
 
-// ÃÊ±â ÀÌ¹ÌÁöÃß°¡¸¦ °ü¸®ÇÏ´Â ÇÔ¼öÀÔ´Ï´Ù.
+// ì´ˆê¸° ì´ë¯¸ì§€ì¶”ê°€ë¥¼ ê´€ë¦¬í•˜ëŠ” í•¨ìˆ˜ì…ë‹ˆë‹¤.
 
 void playGround::imageInit()
 {
-	// ÀÎÅÍÆäÀÌ½º °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addImage("ÀÎÅÍÆäÀÌ½º", "image/interface/interface.bmp", 800, 128, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀÎÅÍÆäÀÌ½ºµ¡±×¸®±â", "image/interface/interfaceagain.bmp", 200, 15, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("Å°¾È³»", "image/interface/keyhint.bmp", 800, 128, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀÏ½ÃÁ¤Áö", "image/interface/pausemenu.bmp", 320, 260, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¸Ş´ºÄ¿¼­", "image/interface/menucursor.bmp", 280, 36, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("È­¸é¾îµÓ°Ô", WINSIZEX, WINSIZEY); // ºó ºñÆ®¸Ê = °ËÁ¤
-	IMAGEMANAGER->addImage("°¢µµÅ°W", "image/interface/keyhint_w.bmp", 18, 18, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("°¢µµÅ°S", "image/interface/keyhint_s.bmp", 18, 18, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÃÊ·Ï¹Ù", "image/interface/bargreen.bmp", 403, 20, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("»¡°­¹Ù", "image/interface/barred.bmp", 403, 20, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("ÆÄ¶û¹Ù", "image/interface/barblue.bmp", 403, 20, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¹Ù¶÷", "image/interface/barwind.bmp", 45, 9, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¿Â", "image/interface/on.bmp", 59, 25, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("¿ÀÇÁ", "image/interface/off.bmp", 56, 23, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("´«", "image/interface/snow.bmp", 180, 30, 6, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("¸ğµå", "image/interface/firemode.bmp", 29, 30, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("ÇöÀçÅÊÅ©", "image/interface/currenttank.bmp", 112, 24, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¼ıÀÚ", "image/interface/number.bmp", 250, 25, 10, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("°í", "image/interface/go.bmp", 512, 31, 16, 1, true, RGB(255, 0, 255));
+	// ì¸í„°í˜ì´ìŠ¤ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addImage("ì¸í„°í˜ì´ìŠ¤", "image/interface/interface.bmp", 800, 128, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì¸í„°í˜ì´ìŠ¤ë§ê·¸ë¦¬ê¸°", "image/interface/interfaceagain.bmp", 200, 15, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("í‚¤ì•ˆë‚´", "image/interface/keyhint.bmp", 800, 128, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì¼ì‹œì •ì§€", "image/interface/pausemenu.bmp", 320, 260, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ë©”ë‰´ì»¤ì„œ", "image/interface/menucursor.bmp", 280, 36, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("í™”ë©´ì–´ë‘¡ê²Œ", WINSIZEX, WINSIZEY); // ë¹ˆ ë¹„íŠ¸ë§µ = ê²€ì •
+	IMAGEMANAGER->addImage("ê°ë„í‚¤W", "image/interface/keyhint_w.bmp", 18, 18, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ê°ë„í‚¤S", "image/interface/keyhint_s.bmp", 18, 18, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì´ˆë¡ë°”", "image/interface/bargreen.bmp", 403, 20, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ë¹¨ê°•ë°”", "image/interface/barred.bmp", 403, 20, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("íŒŒë‘ë°”", "image/interface/barblue.bmp", 403, 20, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ë°”ëŒ", "image/interface/barwind.bmp", 45, 9, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ì˜¨", "image/interface/on.bmp", 59, 25, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì˜¤í”„", "image/interface/off.bmp", 56, 23, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ëˆˆ", "image/interface/snow.bmp", 180, 30, 6, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ëª¨ë“œ", "image/interface/firemode.bmp", 29, 30, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("í˜„ì¬íƒ±í¬", "image/interface/currenttank.bmp", 112, 24, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìˆ«ì", "image/interface/number.bmp", 250, 25, 10, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ê³ ", "image/interface/go.bmp", 512, 31, 16, 1, true, RGB(255, 0, 255));
 
-	// ¸Ê °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addImage("¸Ê", "image/map.bmp", 5295, 448, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¸ÊÇÈ¼¿", "image/mappixel.bmp", 5295, 448, false, RGB(255, 0, 255));
+	// ë§µ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addImage("ë§µ", "image/map.bmp", 5295, 448, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ë§µí”½ì…€", "image/mappixel.bmp", 5295, 448, false, RGB(255, 0, 255));
 
-	// ÅÊÅ© °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addFrameImage("Ä³³í¾ÆÀÌµé", "image/tank/cannonidle.bmp", 3120, 236, 39, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Ä³³íÀÌµ¿", "image/tank/cannonrun.bmp", 721, 118, 7, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Ä³³í°ø°İ", "image/tank/cannonattack.bmp", 870, 170, 5, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¹ÌÅÊ¾ÆÀÌµé", "image/tank/missileidle.bmp", 1848, 138, 24, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¹ÌÅÊÀÌµ¿", "image/tank/missilerun.bmp", 584, 154, 4, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¹ÌÅÊ°ø°İ", "image/tank/missileattack.bmp", 945, 210, 7, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¸ÖÅÊ¾ÆÀÌµé", "image/tank/multiidle.bmp", 480, 112, 10, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¸ÖÅÊÀÌµ¿", "image/tank/multirun.bmp", 400, 100, 8, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¸ÖÅÊ°ø°İ", "image/tank/multiattack.bmp", 663, 154, 13, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½´ÅÊ¾ÆÀÌµé", "image/tank/superidle.bmp", 287, 92, 7, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½´ÅÊÀÌµ¿", "image/tank/supermove.bmp", 287, 92, 7, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½´ÅÊ°ø°İ", "image/tank/superattack.bmp", 472, 148, 8, 2, true, RGB(255, 0, 255));
+	// íƒ±í¬ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addFrameImage("ìºë…¼ì•„ì´ë“¤", "image/tank/cannonidle.bmp", 3120, 236, 39, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìºë…¼ì´ë™", "image/tank/cannonrun.bmp", 721, 118, 7, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìºë…¼ê³µê²©", "image/tank/cannonattack.bmp", 870, 170, 5, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë¯¸íƒ±ì•„ì´ë“¤", "image/tank/missileidle.bmp", 1848, 138, 24, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë¯¸íƒ±ì´ë™", "image/tank/missilerun.bmp", 584, 154, 4, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë¯¸íƒ±ê³µê²©", "image/tank/missileattack.bmp", 945, 210, 7, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë©€íƒ±ì•„ì´ë“¤", "image/tank/multiidle.bmp", 480, 112, 10, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë©€íƒ±ì´ë™", "image/tank/multirun.bmp", 400, 100, 8, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë©€íƒ±ê³µê²©", "image/tank/multiattack.bmp", 663, 154, 13, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìŠˆíƒ±ì•„ì´ë“¤", "image/tank/superidle.bmp", 287, 92, 7, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìŠˆíƒ±ì´ë™", "image/tank/supermove.bmp", 287, 92, 7, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìŠˆíƒ±ê³µê²©", "image/tank/superattack.bmp", 472, 148, 8, 2, true, RGB(255, 0, 255));
 
-	// ÅÊÅ©ÀÇ Æ÷Åº °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addFrameImage("Ä³³íÀÏ¹İ", "image/tankbullet/bulletcannon1.bmp", 92, 23, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Ä³³íÆ¯¼ö", "image/tankbullet/bulletcannon2.bmp", 48, 12, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¹ÌÅÊÀÏ¹İ", "image/tankbullet/bulletmissile1.bmp", 216, 27, 8, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¹ÌÅÊÆ¯¼ö", "image/tankbullet/bulletmissile2.bmp", 240, 30, 8, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¸ÖÅÊÀÏ¹İ", "image/tankbullet/bulletmulti1.bmp", 232, 29, 8, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¸ÖÅÊÆ¯¼ö", "image/tankbullet/bulletmulti2.bmp", 144, 18, 8, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½´ÅÊÀÏ¹İ", "image/tankbullet/bulletsuper1.bmp", 264, 33, 8, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½´ÅÊÆ¯¼ö", "image/tankbullet/bulletsuper2.bmp", 144, 19, 8, 1, true, RGB(255, 0, 255));
+	// íƒ±í¬ì˜ í¬íƒ„ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addFrameImage("ìºë…¼ì¼ë°˜", "image/tankbullet/bulletcannon1.bmp", 92, 23, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìºë…¼íŠ¹ìˆ˜", "image/tankbullet/bulletcannon2.bmp", 48, 12, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë¯¸íƒ±ì¼ë°˜", "image/tankbullet/bulletmissile1.bmp", 216, 27, 8, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë¯¸íƒ±íŠ¹ìˆ˜", "image/tankbullet/bulletmissile2.bmp", 240, 30, 8, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë©€íƒ±ì¼ë°˜", "image/tankbullet/bulletmulti1.bmp", 232, 29, 8, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë©€íƒ±íŠ¹ìˆ˜", "image/tankbullet/bulletmulti2.bmp", 144, 18, 8, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìŠˆíƒ±ì¼ë°˜", "image/tankbullet/bulletsuper1.bmp", 264, 33, 8, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìŠˆíƒ±íŠ¹ìˆ˜", "image/tankbullet/bulletsuper2.bmp", 144, 19, 8, 1, true, RGB(255, 0, 255));
 
-	// ¾ÆÀÌÅÛ °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addImage("Çï±â", "image/item/helicopter.bmp", 90, 52, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("¾ÆÀÌÅÛ»óÀÚ", "image/item/box.bmp", 144, 31, 4, 1, true, RGB(255, 0, 255));	// ¾ËÆÄÇÁ·¹ÀÓ·»´õÇÏ·Á¸é trans true¿©¾ß..
-	IMAGEMANAGER->addFrameImage("»óÅÂÅÛ", "image/item/stateitem.bmp", 180, 39, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("»óÅÂÅÛ½½·Ô", "image/interface/stateitemslot.bmp", 148, 32, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("»ç¿ëÅÛ½½·Ô", "image/interface/usingitemslot.bmp", 124, 31, 4, 1, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addFrameImage("»ç¿ëÅÛ¹öÇÁÇ¥½Ã", "image/interface/usingitem.bmp", 252, 59, 4, 1, true, RGB(255, 0, 255));
+	// ì•„ì´í…œ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addImage("í—¬ê¸°", "image/item/helicopter.bmp", 90, 52, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì•„ì´í…œìƒì", "image/item/box.bmp", 144, 31, 4, 1, true, RGB(255, 0, 255));	// ì•ŒíŒŒí”„ë ˆì„ë Œë”í•˜ë ¤ë©´ trans trueì—¬ì•¼..
+	IMAGEMANAGER->addFrameImage("ìƒíƒœí…œ", "image/item/stateitem.bmp", 180, 39, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ìƒíƒœí…œìŠ¬ë¡¯", "image/interface/stateitemslot.bmp", 148, 32, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì‚¬ìš©í…œìŠ¬ë¡¯", "image/interface/usingitemslot.bmp", 124, 31, 4, 1, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addFrameImage("ì‚¬ìš©í…œë²„í”„í‘œì‹œ", "image/interface/usingitem.bmp", 252, 59, 4, 1, true, RGB(255, 0, 255));
 
-	// Àû °ü·Ã ÀÌ¹ÌÁö (¸ğµÎ ¾ËÆÄ·»´õ ÇÒ ¿¹Á¤)
-	IMAGEMANAGER->addFrameImage("Àû1´ë±â", "image/enemy/enemy1idle.bmp", 370, 96, 10, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû1ÀÌµ¿", "image/enemy/enemy1walk.bmp", 420, 100, 12, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû1°ø°İ", "image/enemy/enemy1attack.bmp", 1932, 90, 21, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû2´ë±â", "image/enemy/enemy2idle.bmp", 116, 76, 4, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû2ÀÌµ¿", "image/enemy/enemy2walk.bmp", 420, 84, 12, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû2°ø°İ", "image/enemy/enemy2attack.bmp", 522, 82, 9, 2, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû3", "image/enemy/enemy3.bmp", 752, 40, 16, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("Àû4", "image/enemy/enemy4.bmp", 3912, 121, 24, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("Àû5", "image/enemy/enemy5.bmp", 220, 170, true, RGB(255, 0, 255));
+	// ì  ê´€ë ¨ ì´ë¯¸ì§€ (ëª¨ë‘ ì•ŒíŒŒë Œë” í•  ì˜ˆì •)
+	IMAGEMANAGER->addFrameImage("ì 1ëŒ€ê¸°", "image/enemy/enemy1idle.bmp", 370, 96, 10, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 1ì´ë™", "image/enemy/enemy1walk.bmp", 420, 100, 12, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 1ê³µê²©", "image/enemy/enemy1attack.bmp", 1932, 90, 21, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 2ëŒ€ê¸°", "image/enemy/enemy2idle.bmp", 116, 76, 4, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 2ì´ë™", "image/enemy/enemy2walk.bmp", 420, 84, 12, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 2ê³µê²©", "image/enemy/enemy2attack.bmp", 522, 82, 9, 2, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 3", "image/enemy/enemy3.bmp", 752, 40, 16, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì 4", "image/enemy/enemy4.bmp", 3912, 121, 24, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì 5", "image/enemy/enemy5.bmp", 220, 170, true, RGB(255, 0, 255));
 
-	// Àû ÃÑ¾Ë °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addFrameImage("ÀûÃÑ¾Ë1", "image/enemy/enemybullet1.bmp", 52, 18, 2, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("ÀûÃÑ¾Ë2", "image/enemy/enemybullet2.bmp", 96, 15, 6, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀûÃÑ¾Ë3", "image/enemy/enemybullet3.bmp", 26, 26, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀûÃÑ¾Ë4", "image/enemy/enemybullet4.bmp", 21, 21, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀûÃÑ¾Ë5", "image/enemy/enemybullet5.bmp", 24, 24, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÀûÃÑ¾Ë6", "image/enemy/enemybullet6.bmp", 24, 24, true, RGB(255, 0, 255));
+	// ì  ì´ì•Œ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addFrameImage("ì ì´ì•Œ1", "image/enemy/enemybullet1.bmp", 52, 18, 2, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì ì´ì•Œ2", "image/enemy/enemybullet2.bmp", 96, 15, 6, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì ì´ì•Œ3", "image/enemy/enemybullet3.bmp", 26, 26, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì ì´ì•Œ4", "image/enemy/enemybullet4.bmp", 21, 21, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì ì´ì•Œ5", "image/enemy/enemybullet5.bmp", 24, 24, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì ì´ì•Œ6", "image/enemy/enemybullet6.bmp", 24, 24, true, RGB(255, 0, 255));
 
-	// ÀÌÆåÆ® °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addFrameImage("¹Ù¶÷ÀÌÆåÆ®", "image/effectwind.bmp", 276, 75, 6, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("º°ÀÌÆåÆ®", "image/effectpower.bmp", 320, 65, 4, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("½¯µåÀÌÆåÆ®", "image/effectshield.bmp", 455, 92, 5, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addFrameImage("ÈúÀÌÆåÆ®", "image/effectheal.bmp", 675, 50, 9, 1, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("Å¸°Ù", "image/target.bmp", 80, 80, true, RGB(255, 0, 255));
-	// ¿©±â¼­ºÎÅÍ´Â ÀÌÆåÆ®¸Å´ÏÀú·Î °ü¸®ÇÒ ÀÌÆåÆ®(´Ü¹ß¼º)
-	IMAGEMANAGER->addImage("±³Ã¼", "image/effectchange.bmp", 800, 40, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("½ºÇÇµå¾÷", "image/effectspeedup.bmp", 900, 29, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÆÄ¿ö¾÷", "image/effectpowerup.bmp", 980, 29, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("µô·¹ÀÌ´Ù¿î", "image/effectdelaydown.bmp", 900, 29, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("½ºÄÚ¾î¾÷", "image/effectscore.bmp", 900, 29, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("Æø¹ß", "image/explosion.bmp", 832, 62, true, RGB(255, 0, 255));
+	// ì´í™íŠ¸ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addFrameImage("ë°”ëŒì´í™íŠ¸", "image/effectwind.bmp", 276, 75, 6, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ë³„ì´í™íŠ¸", "image/effectpower.bmp", 320, 65, 4, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("ì‰´ë“œì´í™íŠ¸", "image/effectshield.bmp", 455, 92, 5, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("íì´í™íŠ¸", "image/effectheal.bmp", 675, 50, 9, 1, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("íƒ€ê²Ÿ", "image/target.bmp", 80, 80, true, RGB(255, 0, 255));
+	// ì—¬ê¸°ì„œë¶€í„°ëŠ” ì´í™íŠ¸ë§¤ë‹ˆì €ë¡œ ê´€ë¦¬í•  ì´í™íŠ¸(ë‹¨ë°œì„±)
+	IMAGEMANAGER->addImage("êµì²´", "image/effectchange.bmp", 800, 40, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ìŠ¤í”¼ë“œì—…", "image/effectspeedup.bmp", 900, 29, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("íŒŒì›Œì—…", "image/effectpowerup.bmp", 980, 29, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ë”œë ˆì´ë‹¤ìš´", "image/effectdelaydown.bmp", 900, 29, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ìŠ¤ì½”ì–´ì—…", "image/effectscore.bmp", 900, 29, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("í­ë°œ", "image/explosion.bmp", 832, 62, true, RGB(255, 0, 255));
 
-	// ¾À °ü·Ã ÀÌ¹ÌÁö
-	IMAGEMANAGER->addImage("¸ŞÀÎ¾À", "image/scene/main.bmp", 800, 527, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¼¿·ºÆ®¾À", "image/scene/select.bmp", 800, 527, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("¸Å´º¾ó", "image/scene/manual.bmp", 800, 527, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("°ÔÀÓ¿À¹ö¾À", "image/scene/gameover.bmp", 800, 527, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("½Â¸®¾À", "image/scene/victory.bmp", 800, 527, false, RGB(0, 0, 0));
-	IMAGEMANAGER->addImage("ÅÊÅ©¼±ÅÃ¹Ú½º", "image/scene/selecttabletank.bmp", 247, 109, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("³­ÀÌµµ¼±ÅÃ¹Ú½º", "image/scene/selecttabledifficulty.bmp", 264, 138, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("ÃÊ±â¼±ÅÃ¹Ú½º", "image/scene/selecttable.bmp", 218, 50, true, RGB(255, 0, 255));
-	IMAGEMANAGER->addImage("±â·Ï°»½Å", "image/scene/record.bmp", 120, 116, true, RGB(255, 0, 255));
+	// ì”¬ ê´€ë ¨ ì´ë¯¸ì§€
+	IMAGEMANAGER->addImage("ë©”ì¸ì”¬", "image/scene/main.bmp", 800, 527, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ì…€ë ‰íŠ¸ì”¬", "image/scene/select.bmp", 800, 527, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ë§¤ë‰´ì–¼", "image/scene/manual.bmp", 800, 527, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ê²Œì„ì˜¤ë²„ì”¬", "image/scene/gameover.bmp", 800, 527, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("ìŠ¹ë¦¬ì”¬", "image/scene/victory.bmp", 800, 527, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("íƒ±í¬ì„ íƒë°•ìŠ¤", "image/scene/selecttabletank.bmp", 247, 109, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ë‚œì´ë„ì„ íƒë°•ìŠ¤", "image/scene/selecttabledifficulty.bmp", 264, 138, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ì´ˆê¸°ì„ íƒë°•ìŠ¤", "image/scene/selecttable.bmp", 218, 50, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("ê¸°ë¡ê°±ì‹ ", "image/scene/record.bmp", 120, 116, true, RGB(255, 0, 255));
 	
 }

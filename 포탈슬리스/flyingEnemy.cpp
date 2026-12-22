@@ -3,24 +3,24 @@
 
 namespace
 {
-	// ºñÇà Àû Á¾·ùº° ¼³Á¤
+	// ë¹„í–‰ ì  ì¢…ë¥˜ë³„ ì„¤ì •
 	struct flyingEnemySpec
 	{
 		const char* imageKey;
-		int frames;			// ¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓ ¼ö (0ÀÌ¸é ÇÑ ÀåÂ¥¸® ±×¸²)
+		int frames;			// ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ ìˆ˜ (0ì´ë©´ í•œ ì¥ì§œë¦¬ ê·¸ë¦¼)
 		float hp;
-		int width, height;	// Ãæµ¹ Å©±â
-		float destY;		// Ã³À½ ³»·Á¿Í¼­ ¸ØÃâ ³ôÀÌ
-		float moveSpeed;	// ¸ñÀûÁö·Î ¿òÁ÷ÀÌ´Â ¼Óµµ
-		int imageOffX, imageOffY;	// ±×¸² À§Ä¡ º¸Á¤ (Ãæµ¹ »ç°¢Çü ±âÁØ)
-		int hpBarWidth;		// 0ÀÌ¸é Ãæµ¹ ³Êºñ
-		int hpBarOffsetY;	// Ã¼·Â¹Ù¸¦ À§·Î ¾ó¸¶³ª ¶ç¿ïÁö
+		int width, height;	// ì¶©ëŒ í¬ê¸°
+		float destY;		// ì²˜ìŒ ë‚´ë ¤ì™€ì„œ ë©ˆì¶œ ë†’ì´
+		float moveSpeed;	// ëª©ì ì§€ë¡œ ì›€ì§ì´ëŠ” ì†ë„
+		int imageOffX, imageOffY;	// ê·¸ë¦¼ ìœ„ì¹˜ ë³´ì • (ì¶©ëŒ ì‚¬ê°í˜• ê¸°ì¤€)
+		int hpBarWidth;		// 0ì´ë©´ ì¶©ëŒ ë„ˆë¹„
+		int hpBarOffsetY;	// ì²´ë ¥ë°”ë¥¼ ìœ„ë¡œ ì–¼ë§ˆë‚˜ ë„ìš¸ì§€
 	};
 	const flyingEnemySpec ENEMY_SPEC[] =
 	{
-		{ "Àû3", 16,  100,  47,  40, 20, 4.0f,   0,   0,   0, 12 },	// 0 ¿Ü°èÀÎ
-		{ "Àû4", 24, 1500, 163, 121, 61, 0.5f,   0,   0,   0, 12 },	// 1 Å« UFO (Áß°£º¸½º, È­¸é¶ô)
-		{ "Àû5",  0, 2000,  24,  20, 65, 0.5f, -98, -35, 220, 47 },	// 2 ¼Öµ¥·ÎÄ« (º¸½º, È­¸é¶ô)
+		{ "ì 3", 16,  100,  47,  40, 20, 4.0f,   0,   0,   0, 12 },	// 0 ì™¸ê³„ì¸
+		{ "ì 4", 24, 1500, 163, 121, 61, 0.5f,   0,   0,   0, 12 },	// 1 í° UFO (ì¤‘ê°„ë³´ìŠ¤, í™”ë©´ë½)
+		{ "ì 5",  0, 2000,  24,  20, 65, 0.5f, -98, -35, 220, 47 },	// 2 ì†”ë°ë¡œì¹´ (ë³´ìŠ¤, í™”ë©´ë½)
 	};
 }
 
@@ -28,15 +28,15 @@ HRESULT flyingEnemy::init(int ID, float x, float y)
 {
 	const flyingEnemySpec& spec = ENEMY_SPEC[ID];
 	commonInit();
-	_ID = ID;		// ÀûÀÇ Á¾·ù
+	_ID = ID;		// ì ì˜ ì¢…ë¥˜
 	_x = x; _y = y;
 	_phase = (_ID == 1) ? 2 : 0;
-	_destinationCount = 300; // µµÂøÈÄ ÇÑ¹ø ¹Ù²ãÁÖ±â À§ÇØ
+	_destinationCount = 300; // ë„ì°©í›„ í•œë²ˆ ë°”ê¿”ì£¼ê¸° ìœ„í•´
 	_currentHP = _maxHP = spec.hp;
 	_width = spec.width;	_height = spec.height;
 	_destY = spec.destY;
 	_hpBarOffsetY = spec.hpBarOffsetY;
-	if (_ID == 0) _duration = rand() % 100; // ÂÌº´Àº °ø°İ Å¸ÀÌ¹ÖÀ» Èğ¾î ³õ´Â´Ù
+	if (_ID == 0) _duration = rand() % 100; // ì«„ë³‘ì€ ê³µê²© íƒ€ì´ë°ì„ í©ì–´ ë†“ëŠ”ë‹¤
 	_image = IMAGEMANAGER->findImage(spec.imageKey);
 	_rc = RectMakeCenter(_x, _y, _width, _height);
 	_prevRc = _rc;
@@ -48,11 +48,11 @@ HRESULT flyingEnemy::init(int ID, float x, float y)
 
 void flyingEnemy::update()
 {
-	_prevRc = _rc;	// ·»´õ º¸°£¿ë
+	_prevRc = _rc;	// ë Œë” ë³´ê°„ìš©
 	commonUpdate();
 	frameXUpdate();
-	if (_rc.top < 10 && _ID != 0) _y += 0.5f; // º¸½º´Ï±î ¹«°Ô°¨ÀÖ°Ô ÃµÃµÈ÷ µîÀå
-	if (_rc.top < 0 && _ID == 0) _y += 5.f;	// ÂÌº´Àº ºü¸£°Ô µîÀå
+	if (_rc.top < 10 && _ID != 0) _y += 0.5f; // ë³´ìŠ¤ë‹ˆê¹Œ ë¬´ê²Œê°ìˆê²Œ ì²œì²œíˆ ë“±ì¥
+	if (_rc.top < 0 && _ID == 0) _y += 5.f;	// ì«„ë³‘ì€ ë¹ ë¥´ê²Œ ë“±ì¥
 	if (_rc.top >= 0) _arrived = true;
 	if (_rc.right < GETCAM) _x = GETCAM - _width/2;
 	flyingMove();
@@ -75,7 +75,7 @@ RECT flyingEnemy::getMinimapRect() const
 {
 	const flyingEnemySpec& spec = ENEMY_SPEC[_ID];
 	if (spec.frames > 0) return _rc;
-	// ÇÑ ÀåÂ¥¸® ±×¸²(º¸½º)Àº Ãæµ¹ Å©±â°¡ ±×¸²º¸´Ù ÈÎ¾À ÀÛ¾Æ¼­ ±×¸² Å©±â·Î ±×¸°´Ù
+	// í•œ ì¥ì§œë¦¬ ê·¸ë¦¼(ë³´ìŠ¤)ì€ ì¶©ëŒ í¬ê¸°ê°€ ê·¸ë¦¼ë³´ë‹¤ í›¨ì”¬ ì‘ì•„ì„œ ê·¸ë¦¼ í¬ê¸°ë¡œ ê·¸ë¦°ë‹¤
 	return RectMake(_rc.left + spec.imageOffX, _rc.top + spec.imageOffY, _image->getWidth(), _image->getHeight());
 }
 
@@ -113,12 +113,12 @@ void flyingEnemy::fireReady()
 		break;
 	case 2:
 		if (_duration > 150 && _phase == 0)
-		{ // 0ÆäÀÌÁî : Àá±ñ ½¬¾ú´Ù°¡ 75¹ßÀ» Èğ»Ñ¸²
+		{ // 0í˜ì´ì¦ˆ : ì ê¹ ì‰¬ì—ˆë‹¤ê°€ 75ë°œì„ í©ë¿Œë¦¼
 			_duration = -100;
 			_fireReady = 75;
 		}
 		if (_duration > 50 && _phase != 0)
-		{ // ³ª¸ÓÁö ÆäÀÌÁî : Á¶ÁØÅº ÇÑ ¹­À½
+		{ // ë‚˜ë¨¸ì§€ í˜ì´ì¦ˆ : ì¡°ì¤€íƒ„ í•œ ë¬¶ìŒ
 			_duration = 0;
 			_fireReady = 1;
 		}

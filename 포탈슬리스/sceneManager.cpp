@@ -13,7 +13,7 @@ HRESULT sceneManager::init()
 
 void sceneManager::release()
 {
-	if (_currentScene) _currentScene->release(); // Áö±İ ¾À¸¸ init µÈ »óÅÂ (³ª¸ÓÁö´Â ¹Ù²Ü ¶§ ÀÌ¹Ì release µÊ)
+	if (_currentScene) _currentScene->release(); // ì§€ê¸ˆ ì”¬ë§Œ init ëœ ìƒíƒœ (ë‚˜ë¨¸ì§€ëŠ” ë°”ê¿€ ë•Œ ì´ë¯¸ release ë¨)
 	for (auto& scene : _mSceneList) SAFE_DELETE(scene.second);
 	_mSceneList.clear();
 	_currentScene = NULL;
@@ -51,20 +51,20 @@ HRESULT sceneManager::changeScene(string sceneName, int data)
 
 HRESULT sceneManager::changeSceneWith(const string& sceneName, const function<HRESULT(gameNode*)>& initScene)
 {
-	//Ã£°íÀÚ ÇÏ´Â ¾ÀÀÌ Á¸ÀçÇÏÁö ¾ÊÀ¸¸é ½ÇÆĞ¸¦ ¾Ë¸°´Ù
+	//ì°¾ê³ ì í•˜ëŠ” ì”¬ì´ ì¡´ì¬í•˜ì§€ ì•Šìœ¼ë©´ ì‹¤íŒ¨ë¥¼ ì•Œë¦°ë‹¤
 	mapSceneIter find = _mSceneList.find(sceneName);
 	if (find == _mSceneList.end()) return E_FAIL;
 
-	//Ã£°íÀÚ ÇÏ´Â ¾ÀÀÌ ÇöÀç ¾À°ú °°À¸¸é ¹Ù²ÜÇÊ¿ä°¡ ¾øÀ½
+	//ì°¾ê³ ì í•˜ëŠ” ì”¬ì´ í˜„ì¬ ì”¬ê³¼ ê°™ìœ¼ë©´ ë°”ê¿€í•„ìš”ê°€ ì—†ìŒ
 	if (find->second == _currentScene) return S_OK;
 
-	//»õ ¾À initÀÌ ¼º°øÇØ¾ß ¹Ù²Û´Ù
+	//ìƒˆ ì”¬ initì´ ì„±ê³µí•´ì•¼ ë°”ê¾¼ë‹¤
 	if (FAILED(initScene(find->second))) return E_FAIL;
 
-	//ÇöÀç ¾ÀÀÇ ¸±¸®Áî ÇÔ¼ö¸¦ ½ÇÇà½ÃÄÑ ¸Ş¸ğ¸® ÇØÁ¦¸¦ ÇÏ°í ¹Ù²Ù·Á´Â ¾ÀÀ» ÇöÀç¾ÀÀ¸·Î
+	//í˜„ì¬ ì”¬ì˜ ë¦´ë¦¬ì¦ˆ í•¨ìˆ˜ë¥¼ ì‹¤í–‰ì‹œì¼œ ë©”ëª¨ë¦¬ í•´ì œë¥¼ í•˜ê³  ë°”ê¾¸ë ¤ëŠ” ì”¬ì„ í˜„ì¬ì”¬ìœ¼ë¡œ
 	if (_currentScene) _currentScene->release();
 	_currentScene = find->second;
-	TIMEMANAGER->resetFrameTime(); // ¾À init(·Îµù)¿¡ °É¸° ½Ã°£Àº ¹ö¸²
+	TIMEMANAGER->resetFrameTime(); // ì”¬ init(ë¡œë”©)ì— ê±¸ë¦° ì‹œê°„ì€ ë²„ë¦¼
 
 	return S_OK;
 }

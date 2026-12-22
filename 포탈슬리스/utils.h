@@ -9,7 +9,7 @@
 #define PI64 float(PI / 64.0f)
 #define PI128 float(PI / 128.0f)
 
-#define FLOAT_EPSILON 0.001f //½Ç¼öÀÇ °¡Àå ÀÛÀº ´ÜÀ§¶ó°í ÇÏ´Â ±×¸®¾î ÀÎµ¥ ½Ç¼öºñ±³¸¦ À§ÇØ¼­ µÒ
+#define FLOAT_EPSILON 0.001f //ì‹¤ìˆ˜ì˜ ê°€ì¥ ì‘ì€ ë‹¨ìœ„ë¼ê³  í•˜ëŠ” ê·¸ë¦¬ì–´ ì¸ë° ì‹¤ìˆ˜ë¹„êµë¥¼ ìœ„í•´ì„œ ë‘ 
 #define FLOAT_TO_INT(f1) static_cast<int>((f1) + FLOAT_EPSILON)
 #define FLOAT_EQUAL(f1, f2) (fabsf((f1) - (f2)) <= FLOAT_EPSILON)
 

@@ -23,10 +23,10 @@ public:
 	void update();
 	void render();
 
-	//¾ÀÃß°¡ ÇÔ¼ö
+	//ì”¬ì¶”ê°€ í•¨ìˆ˜
 	gameNode* addScene(string sceneName, gameNode* scene);
 
-	//¾À º¯°æ ÇÔ¼ö (data´Â init(int)·Î ³Ñ¾î°£´Ù)
+	//ì”¬ ë³€ê²½ í•¨ìˆ˜ (dataëŠ” init(int)ë¡œ ë„˜ì–´ê°„ë‹¤)
 	HRESULT changeScene(string sceneName);
 	HRESULT changeScene(string sceneName, int data);
 

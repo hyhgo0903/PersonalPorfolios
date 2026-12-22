@@ -3,11 +3,11 @@
 class flyingEnemy : public enemy
 {
 private:
-	int _phase; // º¸½º³ª ´ëÇü¿ìÁÖ¼±Àº ÆäÀÌÁî°¡ Á¸ÀçÇÑ´Ù.
-	image* _image; // »ı¼ºÇÒ ¶§ ÇÑ ¹ø Ã£¾Æ µĞ´Ù
+	int _phase; // ë³´ìŠ¤ë‚˜ ëŒ€í˜•ìš°ì£¼ì„ ì€ í˜ì´ì¦ˆê°€ ì¡´ì¬í•œë‹¤.
+	image* _image; // ìƒì„±í•  ë•Œ í•œ ë²ˆ ì°¾ì•„ ë‘”ë‹¤
 
-	float _destX, _destY; // µµÂø¸ñÀûÁö (ºñÇàÀº À§¿¡¼­ ¿À°í Áö»óÀº ¿À¸¥ÂÊ¿¡¼­ ¿È)
-	int _destinationCount;	// µµÂøÁö ¹Ù²Ù´Â Ä«¿îÆ®
+	float _destX, _destY; // ë„ì°©ëª©ì ì§€ (ë¹„í–‰ì€ ìœ„ì—ì„œ ì˜¤ê³  ì§€ìƒì€ ì˜¤ë¥¸ìª½ì—ì„œ ì˜´)
+	int _destinationCount;	// ë„ì°©ì§€ ë°”ê¾¸ëŠ” ì¹´ìš´íŠ¸
 
 public:
 	flyingEnemy() {};
@@ -21,6 +21,6 @@ public:
 	void fireReady();
 	void flyingMove();
 
-	RECT getMinimapRect() const; // ¹Ì´Ï¸Ê¿¡ ±×¸± Å©±â (º¸½º´Â ±×¸² Å©±â)
+	RECT getMinimapRect() const; // ë¯¸ë‹ˆë§µì— ê·¸ë¦´ í¬ê¸° (ë³´ìŠ¤ëŠ” ê·¸ë¦¼ í¬ê¸°)
 	inline int& getPhase() { return _phase; }
 };

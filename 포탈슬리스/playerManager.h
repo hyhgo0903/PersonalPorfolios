@@ -9,73 +9,73 @@ class bulletManager;
 #define TANKHEIGHT 46
 #define ITEMDURATION 600
 
-// Æ÷½Å °¢µµ (¶óµğ¾È). ¿À¸¥ÂÊ Á¶ÁØÀº 10~80µµ, ¿ŞÂÊ Á¶ÁØÀº 100~170µµ »çÀÌ¿¡¼­ ¿òÁ÷ÀÎ´Ù
+// í¬ì‹  ê°ë„ (ë¼ë””ì•ˆ). ì˜¤ë¥¸ìª½ ì¡°ì¤€ì€ 10~80ë„, ì™¼ìª½ ì¡°ì¤€ì€ 100~170ë„ ì‚¬ì´ì—ì„œ ì›€ì§ì¸ë‹¤
 #define ANGLE_10	0.17453f
 #define ANGLE_80	1.3963f
 #define ANGLE_100	1.7453f
 #define ANGLE_170	2.967f
-#define ANGLE_STEP	0.015f	// W/S ÇÑ Æ½¿¡ ¿òÁ÷ÀÌ´Â ¾ç
+#define ANGLE_STEP	0.015f	// W/S í•œ í‹±ì— ì›€ì§ì´ëŠ” ì–‘
 
-enum state // ¾Ö´Ï¸ŞÀÌ¼Ç ¿ëÀ¸·Î ÀÌ¿ë (state / 2 = µ¿ÀÛ ´ë±â¡¤ÀÌµ¿¡¤°ø°İ, state % 2 = ¿ŞÂÊÀÎÁö)
+enum state // ì• ë‹ˆë©”ì´ì…˜ ìš©ìœ¼ë¡œ ì´ìš© (state / 2 = ë™ì‘ ëŒ€ê¸°Â·ì´ë™Â·ê³µê²©, state % 2 = ì™¼ìª½ì¸ì§€)
 {
 	RIGHTIDLE, LEFTIDLE, RIGHTRUN, LEFTRUN, RIGHTATTACK, LEFTATTACK
 };
 
-enum type // ÇöÀç ÅÊÅ© Á¾·ù
+enum type // í˜„ì¬ íƒ±í¬ ì¢…ë¥˜
 {
 	CANNON,	MISSILE, MULTI, SUPER
 };
 
 struct tagTank
 {	
-	float x, y;			// _x, _y ÁßÁ¡
-	float angle;		// ½î´Â °¢µµ
+	float x, y;			// _x, _y ì¤‘ì 
+	float angle;		// ì˜ëŠ” ê°ë„
 	float jumpPower;
 	bool isJump;
-	RECT rc;			// »ç°¢Çü
-	state state;		// ÇÃ·¹ÀÌ¾î »óÅÂ
-	type type;			// ÇöÀç ÅÊÅ© Á¾·ù
+	RECT rc;			// ì‚¬ê°í˜•
+	state state;		// í”Œë ˆì´ì–´ ìƒíƒœ
+	type type;			// í˜„ì¬ íƒ±í¬ ì¢…ë¥˜
 	
 	float currentHP, maxHP, currentDelay, maxDelay, currentPower, maxPower;
-	int frameX, aniCount; // count·Î ÇÏ¸é ++ÇßÀ»¶§ count 60µÉ¶§°¡ 1ÃÊÀÓÀ» ¸í½ÉÇÏ°í ¾µ °Í
+	int frameX, aniCount; // countë¡œ í•˜ë©´ ++í–ˆì„ë•Œ count 60ë ë•Œê°€ 1ì´ˆì„ì„ ëª…ì‹¬í•˜ê³  ì“¸ ê²ƒ
 };
 
 class playerManager : public gameNode
 {
 private:
 	tagTank _tank;
-	RECT _prevRc;			// Á÷Àü Æ½ÀÇ _tank.rc (·»´õ º¸°£¿ë)
-	// _im->getStateSlot(0~2) ÀÌ°Ç ÅÊÅ© º¸À¯½Ã º¸³Ê½º ½ºÅÈÀ» ÁÖ±â À§ÇÑ °ÍÀ¸·Î ÀÌ Å¬·¡½º ¸â¹öº¯¼ö¸¶³É ÀÚÁÖ È°¿ëµÊ
-	// 0ÀÌ¸é Ä³³í(µô1.5¹è) 1ÀÌ¸é ¹Ì»çÀÏ(¼Óµµºü¸§ Á¡ÇÁ·Âºü¸§) 2ÀÌ¸é ¸ÖÅÊ(µô·¹ÀÌ °¨¼Ò) º¸À¯ÁßÀÎÁö
-	bool _usingItem[4];		// 4°³ ¾ÆÀÌÅÛ¿¡ ´ëÇØ »ç¿ëÁßÀÎÁö (´õºíÆÄÀÌ¾î µô·¹ÀÌ°¨¼Ò, ÆÄ¿ö¾÷ µô2¹è, ½¯µå ¹«Àû, ¸®Æä¾î È¸º¹ ¼ø)
-	int _itemDuration[4];	// 4°³ »óÅÂ¿¡ ´ëÇÑ Áö¼Ó½Ã°£
-	int _effectFrameX[4];	// 4°³ ÀÌÆåÆ®¿¡ ´ëÇÑ ÇÁ·¹ÀÓ (Áö¼Ó½Ã°£À» ÀÌ¿ëÇØ¼­ °»½ÅµÊ)
-	int _specialCount;		// °ø°İ¸¶´Ù ¿À¸£°í 2ÀÏ¶§ Æ¯¼ö¹«±â ¹ß»ç
-	float _damageCoefficient; // °ø°İµô°è¼ö
-	int _difficulty;		// Ã³À½¿¡ ¼±ÅÃÇÔ -> 0½¬¿ò 1º¸Åë 2ÇÏµå(µô°è¼ö 2¹è 1¹è 1/2¹è Ã¼·Â 5¹è 1¹è 1/2¹è)
-	int _selectedTank;		// Ã³À½¿¡ ¼±ÅÃÇÔ -> 0Ä³³í 1¹Ì»çÀÏ 2¸ÖÆ¼
+	RECT _prevRc;			// ì§ì „ í‹±ì˜ _tank.rc (ë Œë” ë³´ê°„ìš©)
+	// _im->getStateSlot(0~2) ì´ê±´ íƒ±í¬ ë³´ìœ ì‹œ ë³´ë„ˆìŠ¤ ìŠ¤íƒ¯ì„ ì£¼ê¸° ìœ„í•œ ê²ƒìœ¼ë¡œ ì´ í´ë˜ìŠ¤ ë©¤ë²„ë³€ìˆ˜ë§ˆëƒ¥ ìì£¼ í™œìš©ë¨
+	// 0ì´ë©´ ìºë…¼(ë”œ1.5ë°°) 1ì´ë©´ ë¯¸ì‚¬ì¼(ì†ë„ë¹ ë¦„ ì í”„ë ¥ë¹ ë¦„) 2ì´ë©´ ë©€íƒ±(ë”œë ˆì´ ê°ì†Œ) ë³´ìœ ì¤‘ì¸ì§€
+	bool _usingItem[4];		// 4ê°œ ì•„ì´í…œì— ëŒ€í•´ ì‚¬ìš©ì¤‘ì¸ì§€ (ë”ë¸”íŒŒì´ì–´ ë”œë ˆì´ê°ì†Œ, íŒŒì›Œì—… ë”œ2ë°°, ì‰´ë“œ ë¬´ì , ë¦¬í˜ì–´ íšŒë³µ ìˆœ)
+	int _itemDuration[4];	// 4ê°œ ìƒíƒœì— ëŒ€í•œ ì§€ì†ì‹œê°„
+	int _effectFrameX[4];	// 4ê°œ ì´í™íŠ¸ì— ëŒ€í•œ í”„ë ˆì„ (ì§€ì†ì‹œê°„ì„ ì´ìš©í•´ì„œ ê°±ì‹ ë¨)
+	int _specialCount;		// ê³µê²©ë§ˆë‹¤ ì˜¤ë¥´ê³  2ì¼ë•Œ íŠ¹ìˆ˜ë¬´ê¸° ë°œì‚¬
+	float _damageCoefficient; // ê³µê²©ë”œê³„ìˆ˜
+	int _difficulty;		// ì²˜ìŒì— ì„ íƒí•¨ -> 0ì‰¬ì›€ 1ë³´í†µ 2í•˜ë“œ(ë”œê³„ìˆ˜ 2ë°° 1ë°° 1/2ë°° ì²´ë ¥ 5ë°° 1ë°° 1/2ë°°)
+	int _selectedTank;		// ì²˜ìŒì— ì„ íƒí•¨ -> 0ìºë…¼ 1ë¯¸ì‚¬ì¼ 2ë©€í‹°
 
-	bool _autoChanged; // Ã³À½À¸·Î ½´ÅÊ º¯½Å °¡´ÉÇÏ¸é ¾Ë¾Æ¼­ ¹Ù²Ù°Ô.. ±¸Â÷ÇÏ±ä ÇÕ´Ï´Ù.
-	bool _isInvincible; // ¹«ÀûÀÎÁö °è¼Ó ÆÇ´ÜÇØÁÜ
-	bool _isBlink;	// ¸ÂÀ¸¸é ±ôºı±ôºı
-	int _blinkCount; // ±ôºı±ôºı Áö¼Ó½Ã°£
+	bool _autoChanged; // ì²˜ìŒìœ¼ë¡œ ìŠˆíƒ± ë³€ì‹  ê°€ëŠ¥í•˜ë©´ ì•Œì•„ì„œ ë°”ê¾¸ê²Œ.. êµ¬ì°¨í•˜ê¸´ í•©ë‹ˆë‹¤.
+	bool _isInvincible; // ë¬´ì ì¸ì§€ ê³„ì† íŒë‹¨í•´ì¤Œ
+	bool _isBlink;	// ë§ìœ¼ë©´ ê¹œë¹¡ê¹œë¹¡
+	int _blinkCount; // ê¹œë¹¡ê¹œë¹¡ ì§€ì†ì‹œê°„
 
-	bool _isGameOver; // °ÔÀÓ¿À¹ö Á¶°Ç¿¡ ÄÑÁü
+	bool _isGameOver; // ê²Œì„ì˜¤ë²„ ì¡°ê±´ì— ì¼œì§
 
 	BYTE _alphaValue;
-	image* _tankImage[4][3];	// [ÅÊÅ© Á¾·ù][µ¿ÀÛ] ±×¸² (init¿¡¼­ ÇÑ ¹ø Ã£¾Æ µĞ´Ù)
-	image* _itemEffectImage[4];	// »ç¿ëÅÛ ÀÌÆåÆ® ±×¸²
+	image* _tankImage[4][3];	// [íƒ±í¬ ì¢…ë¥˜][ë™ì‘] ê·¸ë¦¼ (initì—ì„œ í•œ ë²ˆ ì°¾ì•„ ë‘”ë‹¤)
+	image* _itemEffectImage[4];	// ì‚¬ìš©í…œ ì´í™íŠ¸ ê·¸ë¦¼
 
-	// ÀÌÇÏ´Â ÂüÁ¶¸¦ À§ÇÑ °Íµé
+	// ì´í•˜ëŠ” ì°¸ì¡°ë¥¼ ìœ„í•œ ê²ƒë“¤
 	itemManager* _im;
 	bulletManager* _bm;
 
 	void loadImages();
-	void loadTankImages();				// playerManager+animation.cpp ÀÇ Ç¥¸¦ µû¶ó Ã£´Â´Ù
-	void runToward(bool right);			// ±× ¹æÇâÀ¸·Î ´Ş¸®´Â »óÅÂ·Î (¹İ´ë¸¦ º¸°í ÀÖ¾úÀ¸¸é µ¹¾Æ¼­ °¢µµµµ µÚÁıÀ½)
-	float moveSpeed();					// ¹Ì»çÀÏ ÅÊÅ©¸¦ ¸ğ¾ÒÀ¸¸é »¡¶óÁø´Ù
+	void loadTankImages();				// playerManager+animation.cpp ì˜ í‘œë¥¼ ë”°ë¼ ì°¾ëŠ”ë‹¤
+	void runToward(bool right);			// ê·¸ ë°©í–¥ìœ¼ë¡œ ë‹¬ë¦¬ëŠ” ìƒíƒœë¡œ (ë°˜ëŒ€ë¥¼ ë³´ê³  ìˆì—ˆìœ¼ë©´ ëŒì•„ì„œ ê°ë„ë„ ë’¤ì§‘ìŒ)
+	float moveSpeed();					// ë¯¸ì‚¬ì¼ íƒ±í¬ë¥¼ ëª¨ì•˜ìœ¼ë©´ ë¹¨ë¼ì§„ë‹¤
 	void changeTank(type newType);
-	void drawAngleLine(float angle);	// °¢µµ±â¿¡ ¼± ÇÏ³ª
+	void drawAngleLine(float angle);	// ê°ë„ê¸°ì— ì„  í•˜ë‚˜
 
 public:
 	playerManager() {};
@@ -103,7 +103,7 @@ public:
 	inline bool getIsInvincible() {	return _isInvincible;}
 	inline void setIsBlink() { _isBlink = true; }
 	inline bool getIsGameOver() { return _isGameOver; }
-	inline bool isAimingLeft() const { return _tank.angle > PI / 2; } // ¿ŞÂÊ Á¶ÁØÀÌ¸é °¢µµ±â°¡ ¹İÀüµÊ
+	inline bool isAimingLeft() const { return _tank.angle > PI / 2; } // ì™¼ìª½ ì¡°ì¤€ì´ë©´ ê°ë„ê¸°ê°€ ë°˜ì „ë¨
 	
 	void setImMemoryAddressLink(itemManager* im) { _im = im; }
 	void setBmMemoryAddressLink(bulletManager* bm) { _bm = bm; }

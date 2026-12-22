@@ -47,7 +47,7 @@ effectManager::effectPool* effectManager::findPool(const string& effectName)
 
 void effectManager::addEffect(string effectName, const char* imageName, int imageWidth, int imageHeight, int effectWidth, int effectHeight, int fps, float elapsedTime, int buffer)
 {
-	// ÀÌ¹Ì µî·ÏµÈ ÀÌÆåÆ®¸é ¹«½Ã (ÇÃ·¹ÀÌ¾ÀÀ» ´Ù½Ã ½ÃÀÛÇÒ ¶§ Áßº¹ µî·Ï ¹æÁö)
+	// ì´ë¯¸ ë“±ë¡ëœ ì´íŽ™íŠ¸ë©´ ë¬´ì‹œ (í”Œë ˆì´ì”¬ì„ ë‹¤ì‹œ ì‹œìž‘í•  ë•Œ ì¤‘ë³µ ë“±ë¡ ë°©ì§€)
 	if (findPool(effectName)) return;
 
 	image* img = IMAGEMANAGER->findImage(imageName);
@@ -73,7 +73,7 @@ void effectManager::play(const string& effectName, int x, int y)
 	for (effect* e : pool->effects)
 	{
 		if (e->getIsRunning()) continue;
-		e->startEffect(x, y); // ½¬°í ÀÖ´Â Ã¹ ¹øÂ° °Í
+		e->startEffect(x, y); // ì‰¬ê³  ìžˆëŠ” ì²« ë²ˆì§¸ ê²ƒ
 		return;
 	}
 }

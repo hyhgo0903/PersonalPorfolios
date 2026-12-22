@@ -15,8 +15,8 @@ HRESULT resultScene::init()
 {
 	CAMERAMANAGER->setCameraX(0);
 	_background = IMAGEMANAGER->findImage(_backgroundKey);
-	// ±â·Ï.txt : ÀÌ¹ø Á¡¼ö, ÃÖ°í ±â·Ï (playScene::saveRecord°¡ ¾À ³Ñ¾î°¡±â Àü¿¡ ÀúÀå)
-	vector<string> vStr = TXTDATA->txtLoad("±â·Ï.txt");
+	// ê¸°ë¡.txt : ì´ë²ˆ ì ìˆ˜, ìµœê³  ê¸°ë¡ (playScene::saveRecordê°€ ì”¬ ë„˜ì–´ê°€ê¸° ì „ì— ì €ì¥)
+	vector<string> vStr = TXTDATA->txtLoad("ê¸°ë¡.txt");
 	_score = vStr.size() > 0 ? atoi(vStr[0].c_str()) : 0;
 	_highScore = vStr.size() > 1 ? atoi(vStr[1].c_str()) : 0;
 	return S_OK;
@@ -28,8 +28,8 @@ void resultScene::release()
 
 void resultScene::update()
 {
-	if (KEYMANAGER->isOnceKeyDown(VK_RETURN)) SCENEMANAGER->changeScene("¼¿·ºÆ®¾À");	// Å¸ÀÌÆ²·Î
-	else if (KEYMANAGER->isOnceKeyDown('R')) SCENEMANAGER->changeScene("ÇÃ·¹ÀÌ¾À", playScene::getLastData()); // °°Àº ¼³Á¤À¸·Î ´Ù½Ã
+	if (KEYMANAGER->isOnceKeyDown(VK_RETURN)) SCENEMANAGER->changeScene("ì…€ë ‰íŠ¸ì”¬");	// íƒ€ì´í‹€ë¡œ
+	else if (KEYMANAGER->isOnceKeyDown('R')) SCENEMANAGER->changeScene("í”Œë ˆì´ì”¬", playScene::getLastData()); // ê°™ì€ ì„¤ì •ìœ¼ë¡œ ë‹¤ì‹œ
 	else if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE)) PostQuitMessage(0);
 }
 
@@ -38,5 +38,5 @@ void resultScene::render()
 	_background->render(getMemDC());
 	drawScore3(getMemDC(), 441, 318, _score);
 	drawScore3(getMemDC(), 441, 389, _highScore);
-	if (_score == _highScore && _score != 0) FINDIMG("±â·Ï°»½Å")->render(getMemDC(), 530, 270); // ½Å±â·Ï
+	if (_score == _highScore && _score != 0) FINDIMG("ê¸°ë¡ê°±ì‹ ")->render(getMemDC(), 530, 270); // ì‹ ê¸°ë¡
 }

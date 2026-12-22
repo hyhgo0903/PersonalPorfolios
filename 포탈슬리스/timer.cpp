@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "timer.h"
-#include <mmsystem.h>		//timeGetTimeÀ» ¾²±âÀ§ÇØ Çì´õ¸¦ °Ç´Ù
+#include <mmsystem.h>		//timeGetTimeì„ ì“°ê¸°ìœ„í•´ í—¤ë”ë¥¼ ê±´ë‹¤
 
 #pragma comment(lib, "winmm.lib")
 
@@ -26,7 +26,7 @@ HRESULT timer::init()
 	_FPSTimeElapsed = 0;
 	_worldTime = 0;
 
-	// Sleep(1)ÀÌ ½ÇÁ¦·Î 1ms ´ÜÀ§·Î µ¿ÀÛÇÏµµ·Ï OS Å¸ÀÌ¸Ó ÇØ»óµµ¸¦ ¿Ã¸°´Ù (¼Ò¸êÀÚ¿¡¼­ ¿øº¹)
+	// Sleep(1)ì´ ì‹¤ì œë¡œ 1ms ë‹¨ìœ„ë¡œ ë™ìž‘í•˜ë„ë¡ OS íƒ€ì´ë¨¸ í•´ìƒë„ë¥¼ ì˜¬ë¦°ë‹¤ (ì†Œë©¸ìžì—ì„œ ì›ë³µ)
 	timeBeginPeriod(1);
 
 	return S_OK;
@@ -34,20 +34,20 @@ HRESULT timer::init()
 
 void timer::tick(float lockFPS)
 {
-	//CPU ¿¡°Ô ½ÅÈ£¸¦ ÁÖ¾î ´Ù½Ã µÇµ¹¾Æ¿À´Â ½Ã°£À» ¼¾´Ù
+	//CPU ì—ê²Œ ì‹ í˜¸ë¥¼ ì£¼ì–´ ë‹¤ì‹œ ë˜ëŒì•„ì˜¤ëŠ” ì‹œê°„ì„ ì„¼ë‹¤
 	QueryPerformanceCounter((LARGE_INTEGER*)&_curTime);
 
-	//ÃÑ °æ°ú½Ã°£
+	//ì´ ê²½ê³¼ì‹œê°„
 	_timeElapsed = (_curTime - _lastTime) * _timeScale;
 
-	//¿äºÎºÐÀÌ ÇÁ·¹ÀÓ ½ºÅ°ÇÎ
+	//ìš”ë¶€ë¶„ì´ í”„ë ˆìž„ ìŠ¤í‚¤í•‘
 	if (lockFPS > 0.0f)
 	{
-		//ÃÊ´ç ÇÁ·¹ÀÓ »êÁ¤
+		//ì´ˆë‹¹ í”„ë ˆìž„ ì‚°ì •
 		const float frameTarget = 1.0f / lockFPS;
 		while (_timeElapsed < frameTarget)
 		{
-			// ³²Àº ½Ã°£ÀÌ ³Ë³ËÇÏ¸é CPU¸¦ Àá±ñ ³õ¾ÆÁÖ°í, ¸¶Áö¸· 2ms¸¸ Á¤¹ÐÇÏ°Ô µ·´Ù
+			// ë‚¨ì€ ì‹œê°„ì´ ë„‰ë„‰í•˜ë©´ CPUë¥¼ ìž ê¹ ë†“ì•„ì£¼ê³ , ë§ˆì§€ë§‰ 2msë§Œ ì •ë°€í•˜ê²Œ ëˆë‹¤
 			if (frameTarget - _timeElapsed > 0.002f) Sleep(1);
 			QueryPerformanceCounter((LARGE_INTEGER*)&_curTime);
 			_timeElapsed = (_curTime - _lastTime) * _timeScale;

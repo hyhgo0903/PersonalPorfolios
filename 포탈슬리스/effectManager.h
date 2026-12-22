@@ -5,7 +5,7 @@
 
 class effect;
 
-// ÀÌÆåÆ® Ç® : ÀÌ¸§¸¶´Ù effect¸¦ ¹Ì¸® ¸¸µé¾î µÎ°í, playÇÏ¸é ½¬°í ÀÖ´Â °É °ñ¶ó Àç»ıÇÑ´Ù
+// ì´í™íŠ¸ í’€ : ì´ë¦„ë§ˆë‹¤ effectë¥¼ ë¯¸ë¦¬ ë§Œë“¤ì–´ ë‘ê³ , playí•˜ë©´ ì‰¬ê³  ìˆëŠ” ê±¸ ê³¨ë¼ ì¬ìƒí•œë‹¤
 class effectManager : public singletonBase<effectManager>
 {
 private:
@@ -14,7 +14,7 @@ private:
 		string name;
 		vector<effect*> effects;
 	};
-	vector<effectPool> _pools; // µî·ÏÇÑ ¼ø¼­´ë·Î °»½ÅÇÏ°í ±×¸°´Ù
+	vector<effectPool> _pools; // ë“±ë¡í•œ ìˆœì„œëŒ€ë¡œ ê°±ì‹ í•˜ê³  ê·¸ë¦°ë‹¤
 
 	effectPool* findPool(const string& effectName);
 
@@ -27,7 +27,7 @@ public:
 	void update();
 	void render();
 
-	// °°Àº ÀÌ¸§ÀÌ ÀÌ¹Ì ÀÖÀ¸¸é ¹«½Ã. elapsedTimeÀº update ÇÑ ¹ø(ÇÑ Æ½)¿¡ ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ÁøÇàÇÏ´Â ¾ç
+	// ê°™ì€ ì´ë¦„ì´ ì´ë¯¸ ìˆìœ¼ë©´ ë¬´ì‹œ. elapsedTimeì€ update í•œ ë²ˆ(í•œ í‹±)ì— ì• ë‹ˆë©”ì´ì…˜ì´ ì§„í–‰í•˜ëŠ” ì–‘
 	void addEffect(string effectName, const char* imageName, int imageWidth, int imageHeight,
 		int effectWidth, int effectHeight, int fps, float elapsedTime, int buffer);
 

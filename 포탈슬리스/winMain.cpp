@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "playGround.h"
 
-HINSTANCE	_hInstance;	//ÀÎ½ºÅÏ½º 
-HWND		_hWnd;		//À©µµ¿ì ÇÚµé
-POINT _ptMouse;			//¸¶¿ì½º Æ÷ÀÎÅÍ º¯¼ö·Î ½á¾ßÂ¡
+HINSTANCE	_hInstance;	//ì¸ìŠ¤í„´ìŠ¤ 
+HWND		_hWnd;		//ìœˆë„ìš° í•¸ë“¤
+POINT _ptMouse;			//ë§ˆìš°ìŠ¤ í¬ì¸í„° ë³€ìˆ˜ë¡œ ì¨ì•¼ì§•
 
 playGround _pg;
 
@@ -13,8 +13,8 @@ void setWindowsSize(int x, int y, int width, int height);
 
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszClass, int cmdShow)
 {
-	MSG			message;	//À©µµ¿ì ¸Ş½ÃÁö¸¦ ´ãÀº ±¸Á¶Ã¼
-	WNDCLASS	wndClass;	//À©µµ¿ì Å¬·¡½º ±¸Á¶Ã¼
+	MSG			message;	//ìœˆë„ìš° ë©”ì‹œì§€ë¥¼ ë‹´ì€ êµ¬ì¡°ì²´
+	WNDCLASS	wndClass;	//ìœˆë„ìš° í´ë˜ìŠ¤ êµ¬ì¡°ì²´
 
 	_hInstance = hInstance;
 
@@ -45,7 +45,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCla
 		NULL
 	);
 
-	//Å¬¶óÀÌ¾ğÆ® ¿µ¿ª ÀçÁ¶Á¤
+	//í´ë¼ì´ì–¸íŠ¸ ì˜ì—­ ì¬ì¡°ì •
 	setWindowsSize(WINSTARTX, WINSTARTY, WINSIZEX, WINSIZEY);
 
 	ShowWindow(_hWnd, cmdShow);
@@ -67,7 +67,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCla
 	bool isRunning = true;
 	while (isRunning)
 	{
-		// ½×¿©ÀÖ´Â À©µµ¿ì ¸Ş½ÃÁö´Â ÇÁ·¹ÀÓ¸¶´Ù ÀüºÎ Ã³¸®
+		// ìŒ“ì—¬ìˆëŠ” ìœˆë„ìš° ë©”ì‹œì§€ëŠ” í”„ë ˆì„ë§ˆë‹¤ ì „ë¶€ ì²˜ë¦¬
 		while (PeekMessage(&message, NULL, 0, 0, PM_REMOVE))
 		{
 			if (message.message == WM_QUIT) { isRunning = false; break; }
@@ -76,10 +76,10 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCla
 		}
 		if (!isRunning) break;
 
-		// °íÁ¤ ½ºÅÜ ·çÇÁ (Fix Your Timestep)
-		// - ·ÎÁ÷(update)Àº ½ÇÁ¦ FPS¿Í ¹«°üÇÏ°Ô Ç×»ó 1/60ÃÊ ´ÜÀ§·Î¸¸ ÁøÇàÇÑ´Ù.
-		//   ´À¸° PC : ÇÑ ÇÁ·¹ÀÓ¿¡ update¸¦ ¿©·¯ ¹ø µ¹·Á¼­ µû¶óÀâÀ½ -> °ÔÀÓ ¼Óµµ ÀÏÁ¤
-		//   ºü¸¥ PC : update ¾øÀÌ render¸¸ ÇÏ´Â ÇÁ·¹ÀÓÀÌ »ı±è -> ±× »çÀÌ´Â º¸°£ÇØ¼­ ºÎµå·´°Ô ±×¸²
+		// ê³ ì • ìŠ¤í… ë£¨í”„ (Fix Your Timestep)
+		// - ë¡œì§(update)ì€ ì‹¤ì œ FPSì™€ ë¬´ê´€í•˜ê²Œ í•­ìƒ 1/60ì´ˆ ë‹¨ìœ„ë¡œë§Œ ì§„í–‰í•œë‹¤.
+		//   ëŠë¦° PC : í•œ í”„ë ˆì„ì— updateë¥¼ ì—¬ëŸ¬ ë²ˆ ëŒë ¤ì„œ ë”°ë¼ì¡ìŒ -> ê²Œì„ ì†ë„ ì¼ì •
+		//   ë¹ ë¥¸ PC : update ì—†ì´ renderë§Œ í•˜ëŠ” í”„ë ˆì„ì´ ìƒê¹€ -> ê·¸ ì‚¬ì´ëŠ” ë³´ê°„í•´ì„œ ë¶€ë“œëŸ½ê²Œ ê·¸ë¦¼
 		TIMEMANAGER->update(RENDER_FPS_LIMIT);
 		while (TIMEMANAGER->consumeFixedStep())
 		{
@@ -103,7 +103,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lParam)
 	return _pg.MainProc(hWnd, iMessage, wParam, lParam);
 }
 
-//Å¬¶óÀÌ¾ğÆ® ¿µ¿ª ÀçÁ¶Á¤À» À§ÇÑ!!!!
+//í´ë¼ì´ì–¸íŠ¸ ì˜ì—­ ì¬ì¡°ì •ì„ ìœ„í•œ!!!!
 void setWindowsSize(int x, int y, int width, int height)
 {
 	RECT winRect;
@@ -115,7 +115,7 @@ void setWindowsSize(int x, int y, int width, int height)
 
 	AdjustWindowRect(&winRect, WINSTYLE, false);
 
-	//½ÇÁúÀûÀ¸·Î Å¬¶óÀÌ¾ğÆ® ¿µ¿ª Å©±â ¼ÂÆÃ ÇØÁÖ´Â ÇÔ¼ö
+	//ì‹¤ì§ˆì ìœ¼ë¡œ í´ë¼ì´ì–¸íŠ¸ ì˜ì—­ í¬ê¸° ì…‹íŒ… í•´ì£¼ëŠ” í•¨ìˆ˜
 	SetWindowPos(_hWnd, NULL, x, y,
 		(winRect.right - winRect.left),
 		(winRect.bottom - winRect.top),

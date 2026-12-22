@@ -2,24 +2,24 @@
 #include "gameNode.h"
 
 #define BULLETDURATION 1000
-// _duration : Ä«¿îÆ®°â ¹ö±×³ª¼­ ¾ÈÁö¿öÁö¸é Áö¼Ó½Ã°£ ³¡³ª¼­ Áö¿öÁÜ
+// _duration : ì¹´ìš´íŠ¸ê²¸ ë²„ê·¸ë‚˜ì„œ ì•ˆì§€ì›Œì§€ë©´ ì§€ì†ì‹œê°„ ëë‚˜ì„œ ì§€ì›Œì¤Œ
 
-// ±âº»ÀûÀÎ °ª¸¸ ¿©±â. °³º°ÀûÀÎ°Ç »ó¼ÓÇÏ°í ÁöÁ¤ÇÒ¿¹Á¤
+// ê¸°ë³¸ì ì¸ ê°’ë§Œ ì—¬ê¸°. ê°œë³„ì ì¸ê±´ ìƒì†í•˜ê³  ì§€ì •í• ì˜ˆì •
 class bullets :	public gameNode
 {
 protected:
-	int _ID;			// ÃÑ¾ËÀÇ Á¾·ù
-	image* _image;		// Á¾·ù¿¡ ¸Â´Â ÀÌ¹ÌÁö (»ı¼ºÇÒ ¶§ ÇÑ ¹ø Ã£¾Æ µĞ´Ù)
-	RECT _rc;			// Ãæµ¹¿ë »ç°¢Çü
-	RECT _prevRc;		// Á÷Àü Æ½ÀÇ _rc (·»´õ º¸°£¿ë)
-	float _x, _y;		// x,yÁÂÇ¥
-	int _width, _height;// ÃÑ¾Ë ID¿¡ µû¶ó ºÎ¿©
-	float _xSpd, _ySpd;	// x,y¼Óµµ
+	int _ID;			// ì´ì•Œì˜ ì¢…ë¥˜
+	image* _image;		// ì¢…ë¥˜ì— ë§ëŠ” ì´ë¯¸ì§€ (ìƒì„±í•  ë•Œ í•œ ë²ˆ ì°¾ì•„ ë‘”ë‹¤)
+	RECT _rc;			// ì¶©ëŒìš© ì‚¬ê°í˜•
+	RECT _prevRc;		// ì§ì „ í‹±ì˜ _rc (ë Œë” ë³´ê°„ìš©)
+	float _x, _y;		// x,yì¢Œí‘œ
+	int _width, _height;// ì´ì•Œ IDì— ë”°ë¼ ë¶€ì—¬
+	float _xSpd, _ySpd;	// x,yì†ë„
 	bool _isFire;		// 
-	int _duration;		// ³Ê¹« ¿À·¡ÀÖÀ¸¸é ¾Ë¾Æ¼­ »ç¶óÁö°ÔÇÏ·Á°í
-	int _frameX;		// ÇÁ·¹ÀÓ ÀÎµ¦½º
+	int _duration;		// ë„ˆë¬´ ì˜¤ë˜ìˆìœ¼ë©´ ì•Œì•„ì„œ ì‚¬ë¼ì§€ê²Œí•˜ë ¤ê³ 
+	int _frameX;		// í”„ë ˆì„ ì¸ë±ìŠ¤
 	float _damage;
-	float _wind;		// UI¿¡¼­ °®°í¿Â°É ÀúÀåÇÏµµ·Ï...
+	float _wind;		// UIì—ì„œ ê°–ê³ ì˜¨ê±¸ ì €ì¥í•˜ë„ë¡...
 
 public:
 	bullets() {};
@@ -29,11 +29,11 @@ public:
 	bool& getIsFire() { return _isFire; }
 	const RECT& getRect() const { return _rc; }
 
-	float getDamage() { return _damage; } // µ¥¹ÌÁö¸¸Å­ Ã¼·Â±ğ´Â ÇÔ¼ö¿¡ ³Ö¾îÁØ´Ù
-	void setWind(float wind) { _wind = 0.15f * wind; } // ¹Ù¶÷°ªÀ» °è¼Ó ¹Ù²ãÁØ´Ù
+	float getDamage() { return _damage; } // ë°ë¯¸ì§€ë§Œí¼ ì²´ë ¥ê¹ëŠ” í•¨ìˆ˜ì— ë„£ì–´ì¤€ë‹¤
+	void setWind(float wind) { _wind = 0.15f * wind; } // ë°”ëŒê°’ì„ ê³„ì† ë°”ê¿”ì¤€ë‹¤
 
-	int& getDuration() { return _duration; } // durationÀ» °®°í¿À°í ¼³Á¤µµ ÇÏ±â À§ÇØ ÂüÁ¶ÀÚ·Î..
-	int getID() const { return _ID; } // À¯µµÅº Á¾·ùÀÎÁö ÆÇº°ÇÏ·Á°í Ãß°¡
+	int& getDuration() { return _duration; } // durationì„ ê°–ê³ ì˜¤ê³  ì„¤ì •ë„ í•˜ê¸° ìœ„í•´ ì°¸ì¡°ìë¡œ..
+	int getID() const { return _ID; } // ìœ ë„íƒ„ ì¢…ë¥˜ì¸ì§€ íŒë³„í•˜ë ¤ê³  ì¶”ê°€
 
 	virtual HRESULT init();
 	virtual void release();

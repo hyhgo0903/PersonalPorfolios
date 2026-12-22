@@ -1,10 +1,10 @@
 #pragma once
 #include <vector>
 
-// Æ÷ÀÎÅÍ º¤ÅÍ Á¤¸®¿ë ÇïÆÛ
-// (¿¹Àü¿£ "ÇÏ³ª Áö¿ì°í Ã³À½ºÎÅÍ ´Ù½Ã ÈÈ±â"¸¦ ¹İº¹ÇØ¼­ Áö¿ï °Ô ¸¹À»¼ö·Ï ´À·È´Ù)
+// í¬ì¸í„° ë²¡í„° ì •ë¦¬ìš© í—¬í¼
+// (ì˜ˆì „ì—” "í•˜ë‚˜ ì§€ìš°ê³  ì²˜ìŒë¶€í„° ë‹¤ì‹œ í›‘ê¸°"ë¥¼ ë°˜ë³µí•´ì„œ ì§€ìš¸ ê²Œ ë§ì„ìˆ˜ë¡ ëŠë ¸ë‹¤)
 
-// Á¶°Ç¿¡ ¸Â´Â °´Ã¼¸¦ release + delete ÇÏ°í º¤ÅÍ¿¡¼­ »«´Ù. ³²Àº °ÍµéÀÇ ¼ø¼­´Â À¯ÁöµÈ´Ù.
+// ì¡°ê±´ì— ë§ëŠ” ê°ì²´ë¥¼ release + delete í•˜ê³  ë²¡í„°ì—ì„œ ëº€ë‹¤. ë‚¨ì€ ê²ƒë“¤ì˜ ìˆœì„œëŠ” ìœ ì§€ëœë‹¤.
 template <typename T, typename Pred>
 void releaseAndDeleteIf(std::vector<T*>& v, Pred shouldDelete)
 {
@@ -21,7 +21,7 @@ void releaseAndDeleteIf(std::vector<T*>& v, Pred shouldDelete)
 	v.resize(kept);
 }
 
-// ÀüºÎ release + delete ÇÏ°í ºñ¿î´Ù
+// ì „ë¶€ release + delete í•˜ê³  ë¹„ìš´ë‹¤
 template <typename T>
 void releaseAndDeleteAll(std::vector<T*>& v)
 {

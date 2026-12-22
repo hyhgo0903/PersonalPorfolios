@@ -4,14 +4,14 @@
 class animation
 {
 public:
-	typedef vector<POINT> vFrameList;	//ÇÁ·¹ÀÓ ¸®½ºÆ® ´ãÀ» º¤ÅÍ
-	typedef vector<int> vPlayList;		//ÇÃ·¹ÀÌ ¸®½ºÆ® ´ãÀ» º¤ÅÍ
+	typedef vector<POINT> vFrameList;	//í”„ë ˆì„ ë¦¬ìŠ¤íŠ¸ ë‹´ì„ ë²¡í„°
+	typedef vector<int> vPlayList;		//í”Œë ˆì´ ë¦¬ìŠ¤íŠ¸ ë‹´ì„ ë²¡í„°
 
 private:
-	int			_frameNum;		//ÇÁ·¹ÀÓ ³Ñ¹ö
+	int			_frameNum;		//í”„ë ˆì„ ë„˜ë²„
 		
-	vFrameList	_frameList;		//¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓ ¸®½ºÆ®
-	vPlayList	_playList;		//¾Ö´Ï¸ŞÀÌ¼Ç ÇÃ·¹ÀÌ ÀÎµ¦½º ¸®½ºÆ®
+	vFrameList	_frameList;		//ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ ë¦¬ìŠ¤íŠ¸
+	vPlayList	_playList;		//ì• ë‹ˆë©”ì´ì…˜ í”Œë ˆì´ ì¸ë±ìŠ¤ ë¦¬ìŠ¤íŠ¸
 
 	int _frameWidth;
 	int _frameHeight;
@@ -31,21 +31,21 @@ public:
 	HRESULT init(int totalW, int totalH, int frameW, int frameH);
 	void release();
 
-	//µğÆúÆ® ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
+	//ë””í´íŠ¸ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
 	void setDefPlayFrame(BOOL reverse = FALSE, BOOL loop = FALSE);
-	//¹è¿­·Î ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
+	//ë°°ì—´ë¡œ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
 	void setPlayFrame(int* playArr, int arrLen, BOOL loop = FALSE);
-	//½ÃÀÛÇÁ·¹ÀÓºÎÅÍ ³¡ÇÁ·¹ÀÓ±îÁö ±¸°£¸¸ ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
+	//ì‹œì‘í”„ë ˆì„ë¶€í„° ëí”„ë ˆì„ê¹Œì§€ êµ¬ê°„ë§Œ ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
 	void setPlayFrame(int start, int end, BOOL reverse = FALSE, BOOL loop = FALSE);
-	//ÇÁ·¹ÀÓ ¼ÂÆÃ
+	//í”„ë ˆì„ ì…‹íŒ…
 	void setFPS(int framePerSec);
-	//ÇÁ·¹ÀÓ Àç»ı ¼Óµµ ¼ÂÆÃ
+	//í”„ë ˆì„ ì¬ìƒ ì†ë„ ì…‹íŒ…
 	void frameUpdate(float elapsedTime);
 
-	void start();	//¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı
-	void stop();	//¾Ö´Ï¸ŞÀÌ¼Ç ½ºÅ¾
-	void pause();	//¾Ö´Ï¸ŞÀÌ¼Ç ÀÏ½ÃÁßÁö
-	void resume();	//¾Ö´Ï¸ŞÀÌ¼Ç ´Ù½ÃÀç»ı
+	void start();	//ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ
+	void stop();	//ì• ë‹ˆë©”ì´ì…˜ ìŠ¤íƒ‘
+	void pause();	//ì• ë‹ˆë©”ì´ì…˜ ì¼ì‹œì¤‘ì§€
+	void resume();	//ì• ë‹ˆë©”ì´ì…˜ ë‹¤ì‹œì¬ìƒ
 
 	inline BOOL isPlay() { return _play; }
 	inline POINT getFramePos() { return _frameList[_playList[_nowPlayIndex]]; }

@@ -6,39 +6,39 @@
 
 void playerManager::fire()
 {
-	_tank.currentDelay = _tank.maxDelay; // µô·¹ÀÌ´Â ÃÖ´ë·Î	
+	_tank.currentDelay = _tank.maxDelay; // ë”œë ˆì´ëŠ” ìµœëŒ€ë¡œ	
 	const bool right = (_tank.state == RIGHTATTACK || _tank.state == RIGHTRUN || _tank.state == RIGHTIDLE);
-	_tank.state = right ? RIGHTATTACK : LEFTATTACK; // »óÅÂÁ¶Á¤
+	_tank.state = right ? RIGHTATTACK : LEFTATTACK; // ìƒíƒœì¡°ì •
 	stateChange();
 
-	// ¼¼ ¹ø¿¡ ÇÑ ¹øÀº Æ¯¼öÅº. ID = 2 * ÅÊÅ©Á¾·ù + (Æ¯¼ö¸é 1)
-	int ID; // Æ÷ÅºÀÇÁ¾·ù
+	// ì„¸ ë²ˆì— í•œ ë²ˆì€ íŠ¹ìˆ˜íƒ„. ID = 2 * íƒ±í¬ì¢…ë¥˜ + (íŠ¹ìˆ˜ë©´ 1)
+	int ID; // í¬íƒ„ì˜ì¢…ë¥˜
 	if (_specialCount < 2)
-	{ // 0Ä³³í±âº», 2¹Ì»çÀÏ±âº», 4¸ÖÆ¼±âº», 6½´ÅÊ±âº»
+	{ // 0ìºë…¼ê¸°ë³¸, 2ë¯¸ì‚¬ì¼ê¸°ë³¸, 4ë©€í‹°ê¸°ë³¸, 6ìŠˆíƒ±ê¸°ë³¸
 		ID = 2 * _tank.type;
 		_specialCount++;
 	}
 	else
-	{ // 1Ä³³íÆ¯¼ö, 3¹Ì»çÀÏÆ¯¼ö, 5¸ÖÆ¼Æ¯¼ö, 7½´ÅÊÆ¯¼ö
+	{ // 1ìºë…¼íŠ¹ìˆ˜, 3ë¯¸ì‚¬ì¼íŠ¹ìˆ˜, 5ë©€í‹°íŠ¹ìˆ˜, 7ìŠˆíƒ±íŠ¹ìˆ˜
 		ID = 2 * _tank.type + 1;
 		_specialCount = 0;
 	}
 
-	const float x = _tank.rc.left + (right ? TANKWIDTH : 0); // Æ÷±¸ ÂÊ¿¡¼­
+	const float x = _tank.rc.left + (right ? TANKWIDTH : 0); // í¬êµ¬ ìª½ì—ì„œ
 	const float y = _tank.rc.top;
 	const float power = 3.f + 0.08f * _tank.currentPower;
-	if (ID < 4) // ÀÌ·¯¸é ÇÑ¹ß
+	if (ID < 4) // ì´ëŸ¬ë©´ í•œë°œ
 	{
 		_bm->playerFire(ID, x, y, _tank.angle, power, _damageCoefficient);
 	}
-	else if (ID == 4 || ID == 6) // ÀÌ·¯¸é ¼¼¹ß (°¢µµ ¡¾10µµ)
+	else if (ID == 4 || ID == 6) // ì´ëŸ¬ë©´ ì„¸ë°œ (ê°ë„ Â±10ë„)
 	{
 		for (int i = 0; i < 3; i++)
 		{
 			_bm->playerFire(ID, x, y, _tank.angle - 0.175 + 0.175*i, power, _damageCoefficient);
 		}
 	}
-	else // ÀÌ·¯¸é 9¹ß (°¢µµ 3¹æÇâ ¡¿ ÆÄ¿ö 3´Ü°è)
+	else // ì´ëŸ¬ë©´ 9ë°œ (ê°ë„ 3ë°©í–¥ Ã— íŒŒì›Œ 3ë‹¨ê³„)
 	{
 		for (int i = 0; i < 3; i++)
 		{

@@ -6,7 +6,7 @@
 #include "bulletManager.h"
 #include "enemyManager.h"
 
-#pragma warning(disable:4996) // itoa¸¦ ¾²°í½Í¾î¿ä..
+#pragma warning(disable:4996) // itoaë¥¼ ì“°ê³ ì‹¶ì–´ìš”..
 
 class playScene : public gameNode
 {
@@ -18,27 +18,27 @@ private:
 	enemyManager*	_em;
 	int _scoreSum;
 	int _highScore;
-	int _goCount; // Ä«¸Ş¶ó ¾È¸·Çû´Âµ¥ ¸Û¶§¸±°æ¿ì ÀÌ°Ô °è¼Ó ¿Ã¶ó°¡¸ç ÀÏÁ¤½Ã°£ ÀÌ»óÀÌ¸é ÀçÃËÇÏ´Â ±×¸²ÀÌ ³ª¿Â´Ù.
-	int _goFrameX; // ÀçÃËÇÏ´Â°Å ÇÁ·¹ÀÓ¿ë
-	int _idleTime; // ÀÌ°Ô ½×¿©¾ß ÀçÃËÀ» ÇÔ
-	float _wind; // umÀÇ ¹Ù¶÷°ªÀ» ¹Ş¾Æ¼­ bm,im¿¡ °ø±Ş
-	bool _showKeyHint; // ÀÎÅÍÆäÀÌ½º À§ ¹İÅõ¸í Á¶ÀÛÅ° ¾È³» Ç¥½Ã ¿©ºÎ (H·Î Åä±Û)
-	int _data;			// ÀÌ¹ø ÆÇ ¼³Á¤ (³­ÀÌµµ*10 + ÅÊÅ©) - ´Ù½Ã ½ÃÀÛ¿ë
-	bool _paused;		// ÀÏ½ÃÁ¤Áö ÁßÀÎÁö
-	int _pauseCursor;	// ÀÏ½ÃÁ¤Áö ¸Ş´º Ä¿¼­ (0 °è¼ÓÇÏ±â, 1 ´Ù½Ã ½ÃÀÛ, 2 Å¸ÀÌÆ²·Î, 3 °ÔÀÓ Á¾·á)
-	static int _lastData; // ¸¶Áö¸·À¸·Î ½ÃÀÛÇÑ ÆÇ ¼³Á¤ (°ÔÀÓ¿À¹ö/½Â¸® È­¸éÀÇ '´Ù½Ã ÇÏ±â'¿ë)
+	int _goCount; // ì¹´ë©”ë¼ ì•ˆë§‰í˜”ëŠ”ë° ë©ë•Œë¦´ê²½ìš° ì´ê²Œ ê³„ì† ì˜¬ë¼ê°€ë©° ì¼ì •ì‹œê°„ ì´ìƒì´ë©´ ì¬ì´‰í•˜ëŠ” ê·¸ë¦¼ì´ ë‚˜ì˜¨ë‹¤.
+	int _goFrameX; // ì¬ì´‰í•˜ëŠ”ê±° í”„ë ˆì„ìš©
+	int _idleTime; // ì´ê²Œ ìŒ“ì—¬ì•¼ ì¬ì´‰ì„ í•¨
+	float _wind; // umì˜ ë°”ëŒê°’ì„ ë°›ì•„ì„œ bm,imì— ê³µê¸‰
+	bool _showKeyHint; // ì¸í„°í˜ì´ìŠ¤ ìœ„ ë°˜íˆ¬ëª… ì¡°ì‘í‚¤ ì•ˆë‚´ í‘œì‹œ ì—¬ë¶€ (Hë¡œ í† ê¸€)
+	int _data;			// ì´ë²ˆ íŒ ì„¤ì • (ë‚œì´ë„*10 + íƒ±í¬) - ë‹¤ì‹œ ì‹œì‘ìš©
+	bool _paused;		// ì¼ì‹œì •ì§€ ì¤‘ì¸ì§€
+	int _pauseCursor;	// ì¼ì‹œì •ì§€ ë©”ë‰´ ì»¤ì„œ (0 ê³„ì†í•˜ê¸°, 1 ë‹¤ì‹œ ì‹œì‘, 2 íƒ€ì´í‹€ë¡œ, 3 ê²Œì„ ì¢…ë£Œ)
+	static int _lastData; // ë§ˆì§€ë§‰ìœ¼ë¡œ ì‹œì‘í•œ íŒ ì„¤ì • (ê²Œì„ì˜¤ë²„/ìŠ¹ë¦¬ í™”ë©´ì˜ 'ë‹¤ì‹œ í•˜ê¸°'ìš©)
 
 public:
 	playScene();
 	~playScene();
 
-	HRESULT init(int data);	//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
-	HRESULT init();	//ÃÊ±âÈ­ Àü¿ë ÇÔ¼ö
-	virtual void release();	//¸Ş¸ğ¸® ÇØÁ¦ ÇÔ¼ö
-	virtual void update();	//¿¬»ê Àü¿ë
-	virtual void render();	//±×¸®±â Àü¿ë
+	HRESULT init(int data);	//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
+	HRESULT init();	//ì´ˆê¸°í™” ì „ìš© í•¨ìˆ˜
+	virtual void release();	//ë©”ëª¨ë¦¬ í•´ì œ í•¨ìˆ˜
+	virtual void update();	//ì—°ì‚° ì „ìš©
+	virtual void render();	//ê·¸ë¦¬ê¸° ì „ìš©
 
-	void interfaceRender(); // ¹Ì´Ï¸ÊÀº °¡Àå ¸¶Áö¸·¿¡ ±×·ÁÁ®¾ß ÇÏ¹Ç·Î ¿©±â¼­ °¡Àå ¸¶Áö¸·¿¡ ±×¸®±â·Î ÇÔ
+	void interfaceRender(); // ë¯¸ë‹ˆë§µì€ ê°€ì¥ ë§ˆì§€ë§‰ì— ê·¸ë ¤ì ¸ì•¼ í•˜ë¯€ë¡œ ì—¬ê¸°ì„œ ê°€ì¥ ë§ˆì§€ë§‰ì— ê·¸ë¦¬ê¸°ë¡œ í•¨
 	void saveRecord();
 
 	void pauseUpdate();

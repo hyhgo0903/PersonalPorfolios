@@ -4,14 +4,14 @@
 class enemyBullet :	public bullets
 {
 private:
-	int _frameCountMax;	// ÇÁ·¹ÀÓ ¼ö (1ÀÌ¸é ÇÑ ÀåÂ¥¸® ±×¸²)
-	bool _lobbed;		// °î»ç(Áß·Â¡¤¹Ù¶÷ ¿µÇâ)ÀÎÁö
+	int _frameCountMax;	// í”„ë ˆì„ ìˆ˜ (1ì´ë©´ í•œ ì¥ì§œë¦¬ ê·¸ë¦¼)
+	bool _lobbed;		// ê³¡ì‚¬(ì¤‘ë ¥Â·ë°”ëŒ ì˜í–¥)ì¸ì§€
 
 public:
 	enemyBullet() {};
 	~enemyBullet() {};
 
-	// left°¡ 1ÀÌ¸é ¿ŞÂÊÀ¸·Î ½ğ´Ù (Á÷»ç¡¤°î»ç Åº¸¸ ÇØ´ç), angleÀº ¶óµğ¾È
+	// leftê°€ 1ì´ë©´ ì™¼ìª½ìœ¼ë¡œ ìœë‹¤ (ì§ì‚¬Â·ê³¡ì‚¬ íƒ„ë§Œ í•´ë‹¹), angleì€ ë¼ë””ì•ˆ
 	virtual HRESULT init(int ID, float x, float y, int left = 0, float angle = 0);
 	virtual void release();
 	virtual void update();

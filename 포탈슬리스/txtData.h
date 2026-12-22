@@ -13,7 +13,7 @@ public:
 	void release();
 
 	void txtSave(const char* saveFileName, vector<string> vStr);
-	string vectorArrayCombine(vector<string> vArray); // Áö¿ª ¹è¿­ Æ÷ÀÎÅÍ ¹ÝÈ¯ -> string ¹ÝÈ¯À¸·Î
+	string vectorArrayCombine(vector<string> vArray); // ì§€ì—­ ë°°ì—´ í¬ì¸í„° ë°˜í™˜ -> string ë°˜í™˜ìœ¼ë¡œ
 
 	vector<string> txtLoad(const char* loadFileName);
 	vector<string> charArraySeparation(char charArray[]);

@@ -23,7 +23,7 @@ void keyManager::release()
 {
 }
 
-// ÀÌ¹ø¿¡ ¸· ´­·ÈÀ¸¸é true (´©¸£°í ÀÖ´Â µ¿¾ÈÀº ÇÑ ¹ø¸¸)
+// ì´ë²ˆì— ë§‰ ëˆŒë ¸ìœ¼ë©´ true (ëˆ„ë¥´ê³  ìˆëŠ” ë™ì•ˆì€ í•œ ë²ˆë§Œ)
 bool keyManager::isOnceKeyDown(int key)
 {
 	if (GetAsyncKeyState(key) & 0x8000)
@@ -39,7 +39,7 @@ bool keyManager::isOnceKeyDown(int key)
 	return false;
 }
 
-// ´­·¶´Ù°¡ ¸· ¶ÃÀ¸¸é true
+// ëˆŒë €ë‹¤ê°€ ë§‰ ë—ìœ¼ë©´ true
 bool keyManager::isOnceKeyUp(int key)
 {
 	if (GetAsyncKeyState(key) & 0x8000) _keyUp.set(key, true);
@@ -52,13 +52,13 @@ bool keyManager::isOnceKeyUp(int key)
 	return false;
 }
 
-// ´©¸£°í ÀÖÀ¸¸é true
+// ëˆ„ë¥´ê³  ìˆìœ¼ë©´ true
 bool keyManager::isStayKeyDown(int key)
 {
 	return (GetAsyncKeyState(key) & 0x8000) != 0;
 }
 
-// Åä±Û »óÅÂ(´©¸¦ ¶§¸¶´Ù ÄÑÁü/²¨Áü, ÇÁ·Î±×·¥ ¹Û¿¡¼­ ´©¸¥ °Íµµ Æ÷ÇÔ)¸é true
+// í† ê¸€ ìƒíƒœ(ëˆ„ë¥¼ ë•Œë§ˆë‹¤ ì¼œì§/êº¼ì§, í”„ë¡œê·¸ë¨ ë°–ì—ì„œ ëˆ„ë¥¸ ê²ƒë„ í¬í•¨)ë©´ true
 bool keyManager::isToggleKey(int key)
 {
 	return (GetKeyState(key) & 0x0001) != 0;

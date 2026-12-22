@@ -56,7 +56,7 @@ bool timeManager::consumeFixedStep()
 		++_tickCount;
 		return true;
 	}
-	// ÀÌ¹ø ÇÁ·¹ÀÓ¿¡ µ¹¸± Æ½À» ´Ù µ¹·ÈÀ¸¸é, ³²Àº ½Ã°£ ºñÀ²ÀÌ °ğ º¸°£ ºñÀ²
+	// ì´ë²ˆ í”„ë ˆì„ì— ëŒë¦´ í‹±ì„ ë‹¤ ëŒë ¸ìœ¼ë©´, ë‚¨ì€ ì‹œê°„ ë¹„ìœ¨ì´ ê³§ ë³´ê°„ ë¹„ìœ¨
 	_alpha = _accumulator / FIXED_TIMESTEP;
 	return false;
 }

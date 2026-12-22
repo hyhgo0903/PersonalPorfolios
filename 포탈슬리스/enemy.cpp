@@ -32,14 +32,14 @@ void enemy::commonInit()
 void enemy::commonUpdate()
 {
 	if (_duration < 1000 && _arrived && _alphaValue >= 255) _duration++;
-	else _duration = 0; // 0~999±îÁö °è¼Ó µº(ÀÌ°É Åä´ë·Î °ø°İÀÌ³ª ÀÌµ¿)
-	_hpBar->setGauge(_currentHP, _maxHP); // À§Ä¡´Â ·»´õÇÒ ¶§ º¸°£µÈ À§Ä¡·Î ºÙÀÎ´Ù
+	else _duration = 0; // 0~999ê¹Œì§€ ê³„ì† ë(ì´ê±¸ í† ëŒ€ë¡œ ê³µê²©ì´ë‚˜ ì´ë™)
+	_hpBar->setGauge(_currentHP, _maxHP); // ìœ„ì¹˜ëŠ” ë Œë”í•  ë•Œ ë³´ê°„ëœ ìœ„ì¹˜ë¡œ ë¶™ì¸ë‹¤
 
 	if (_currentHP <= 0)
 	{
 		_currentHP = 0;
-		_duration = -1; // ´õÀÌ»ó °ø°İÀÌ³ª ÀÌµ¿ ¾ÈÇÏ°Ô
-		_alphaValue -= 5; // ½º¹«½ºÇÏ°Ô ²¨ÁØ´Ù
+		_duration = -1; // ë”ì´ìƒ ê³µê²©ì´ë‚˜ ì´ë™ ì•ˆí•˜ê²Œ
+		_alphaValue -= 5; // ìŠ¤ë¬´ìŠ¤í•˜ê²Œ êº¼ì¤€ë‹¤
 	}
 	if (_alphaValue <= 0) _appear = false;
 

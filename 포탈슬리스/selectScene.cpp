@@ -26,7 +26,7 @@ void selectScene::release()
 void selectScene::update()
 {
 	if (KEYMANAGER->isOnceKeyDown(VK_ESCAPE))
-	{ // ÇÑ ´Ü°è¾¿ µÚ·Î (¸Å´º¾ó ´İ±â -> ÅÊÅ©¼±ÅÃ¿¡¼­ ³­ÀÌµµ·Î -> ³­ÀÌµµ¿¡¼­ ¸ŞÀÎÀ¸·Î -> ¸ŞÀÎ¿¡¼­ Á¾·á)
+	{ // í•œ ë‹¨ê³„ì”© ë’¤ë¡œ (ë§¤ë‰´ì–¼ ë‹«ê¸° -> íƒ±í¬ì„ íƒì—ì„œ ë‚œì´ë„ë¡œ -> ë‚œì´ë„ì—ì„œ ë©”ì¸ìœ¼ë¡œ -> ë©”ì¸ì—ì„œ ì¢…ë£Œ)
 		if (_manualPop) _manualPop = false;
 		else if (_selectPhase && _selected) { _selected = false; _cursor[0] = _data / 10; _cursor[1] = -1; }
 		else if (_selectPhase) { _selectPhase = false; _cursor[0] = 0; }
@@ -34,36 +34,36 @@ void selectScene::update()
 		return;
 	}
 	if (KEYMANAGER->isOnceKeyDown(VK_DOWN) && !_manualPop && !_selectPhase && _cursor[0] < 2)
-	{	++_cursor[0];	} // ¸ŞÀÎÆäÀÌÁî¿¡¼­ ¾Æ·¡¹öÆ°À» ´©¸£¸é		
+	{	++_cursor[0];	} // ë©”ì¸í˜ì´ì¦ˆì—ì„œ ì•„ë˜ë²„íŠ¼ì„ ëˆ„ë¥´ë©´		
 	if (KEYMANAGER->isOnceKeyDown(VK_UP) && !_manualPop && !_selectPhase && _cursor[0] > 0)
-	{	--_cursor[0];	} // ¸ŞÀÎÆäÀÌÁî¿¡¼­ À§¹öÆ° ´©¸£¸é
+	{	--_cursor[0];	} // ë©”ì¸í˜ì´ì¦ˆì—ì„œ ìœ„ë²„íŠ¼ ëˆ„ë¥´ë©´
 	if (KEYMANAGER->isOnceKeyDown(VK_RIGHT) && _selectPhase)
-	{ // ¼¿·ºÆ® ÆäÀÌÁî¿¡¼­ ÁÂ¿ì
+	{ // ì…€ë ‰íŠ¸ í˜ì´ì¦ˆì—ì„œ ì¢Œìš°
 		if (!_selected && _cursor[0] < 2) ++_cursor[0];
 		if (_selected && _cursor[1] < 2) ++_cursor[1];
-	} // ¼¿·ºÆ® ÆäÀÌÁî¿¡¼­ ¿À¸¥ÂÊ ¹öÆ°À» ´©¸£¸é		
+	} // ì…€ë ‰íŠ¸ í˜ì´ì¦ˆì—ì„œ ì˜¤ë¥¸ìª½ ë²„íŠ¼ì„ ëˆ„ë¥´ë©´		
 	if (KEYMANAGER->isOnceKeyDown(VK_LEFT) && _selectPhase)
 	{
 		if (!_selected && _cursor[0] > 0) --_cursor[0];
 		if (_selected && _cursor[1] > 0) --_cursor[1];
-	} // ¼¿·ºÆ® ÆäÀÌÁî¿¡¼­¿¡¼­ ¿ŞÂÊ¹öÆ° ´©¸£¸é
+	} // ì…€ë ‰íŠ¸ í˜ì´ì¦ˆì—ì„œì—ì„œ ì™¼ìª½ë²„íŠ¼ ëˆ„ë¥´ë©´
 	if (KEYMANAGER->isOnceKeyDown(VK_RETURN))
 	{
 		if (!_manualPop && !_selectPhase && _cursor[0] == 0) _selectPhase = true;
-		//¼±ÅÃÆäÀÌÁî·Î
+		//ì„ íƒí˜ì´ì¦ˆë¡œ
 		else if (!_manualPop && !_selectPhase && _cursor[0] == 1) _manualPop = true;
-		// ¸Å´º¾óÅ°±â
-		else if (_manualPop) _manualPop = false; // ¸Å´º¾ó ²ô±â
-		else if (!_manualPop && !_selectPhase && _cursor[0] == 2) PostQuitMessage(0); // Á¾·á
+		// ë§¤ë‰´ì–¼í‚¤ê¸°
+		else if (_manualPop) _manualPop = false; // ë§¤ë‰´ì–¼ ë„ê¸°
+		else if (!_manualPop && !_selectPhase && _cursor[0] == 2) PostQuitMessage(0); // ì¢…ë£Œ
 
-		// ³­ÀÌµµ ¼±ÅÃÀº 10ÀÇ ÀÚ¸®·Î ÀúÀå(½¬¿ò0,º¸Åë10,ÇÏµå20)
+		// ë‚œì´ë„ ì„ íƒì€ 10ì˜ ìë¦¬ë¡œ ì €ì¥(ì‰¬ì›€0,ë³´í†µ10,í•˜ë“œ20)
 		else if (_selectPhase && !_selected)
 		{_selected = true;	_data = 10 * _cursor[0]; _cursor[1] = 0;}
-		// ÃÊ±âÅÊÅ©´Â 1ÀÇ ÀÚ¸®·Î ÀúÀå(+0,+1,+2) ¾ÀÃ¼ÀÎÁö
-		// ¿¹¸¦µé¾î ÇÏµå³­ÀÌµµ, Ä³³íÅÊÀ» °í¸£¸é _data´Â 20+0À¸·Î ÀúÀå
+		// ì´ˆê¸°íƒ±í¬ëŠ” 1ì˜ ìë¦¬ë¡œ ì €ì¥(+0,+1,+2) ì”¬ì²´ì¸ì§€
+		// ì˜ˆë¥¼ë“¤ì–´ í•˜ë“œë‚œì´ë„, ìºë…¼íƒ±ì„ ê³ ë¥´ë©´ _dataëŠ” 20+0ìœ¼ë¡œ ì €ì¥
 		else if (_selectPhase && _selected)
 		{
-			SCENEMANAGER->changeScene("ÇÃ·¹ÀÌ¾À", _data + _cursor[1]);
+			SCENEMANAGER->changeScene("í”Œë ˆì´ì”¬", _data + _cursor[1]);
 		}
 	}
 
@@ -72,21 +72,21 @@ void selectScene::update()
 
 void selectScene::render()
 {
-	// Ä¿¼­ À§Ä¡º° ¼±ÅÃ »óÀÚ ÁÂÇ¥
-	static const int MAIN_BOX_Y[3] = { 186, 275, 364 };		// °ÔÀÓ½ÃÀÛ / ¸Å´º¾ó / Á¾·á
-	static const int DIFFICULTY_BOX_X[3] = { 8, 275, 535 };	// ½¬¿ò / º¸Åë / ¾î·Á¿ò
-	static const int TANK_BOX_X[3] = { 7, 280, 547 };		// Ä³³í / ¹Ì»çÀÏ / ¸ÖÆ¼
+	// ì»¤ì„œ ìœ„ì¹˜ë³„ ì„ íƒ ìƒì ì¢Œí‘œ
+	static const int MAIN_BOX_Y[3] = { 186, 275, 364 };		// ê²Œì„ì‹œì‘ / ë§¤ë‰´ì–¼ / ì¢…ë£Œ
+	static const int DIFFICULTY_BOX_X[3] = { 8, 275, 535 };	// ì‰¬ì›€ / ë³´í†µ / ì–´ë ¤ì›€
+	static const int TANK_BOX_X[3] = { 7, 280, 547 };		// ìºë…¼ / ë¯¸ì‚¬ì¼ / ë©€í‹°
 
 	if (!_selectPhase)
 	{
-		FINDIMG("¸ŞÀÎ¾À")->render(getMemDC());
-		FINDIMG("ÃÊ±â¼±ÅÃ¹Ú½º")->render(getMemDC(), 575, MAIN_BOX_Y[_cursor[0]]);
+		FINDIMG("ë©”ì¸ì”¬")->render(getMemDC());
+		FINDIMG("ì´ˆê¸°ì„ íƒë°•ìŠ¤")->render(getMemDC(), 575, MAIN_BOX_Y[_cursor[0]]);
 	}
-	if (_manualPop)	FINDIMG("¸Å´º¾ó")->render(getMemDC());
+	if (_manualPop)	FINDIMG("ë§¤ë‰´ì–¼")->render(getMemDC());
 	if (_selectPhase)
 	{
-		FINDIMG("¼¿·ºÆ®¾À")->render(getMemDC());
-		FINDIMG("³­ÀÌµµ¼±ÅÃ¹Ú½º")->render(getMemDC(), DIFFICULTY_BOX_X[_cursor[0]], 80);
-		if (_cursor[1] >= 0) FINDIMG("ÅÊÅ©¼±ÅÃ¹Ú½º")->render(getMemDC(), TANK_BOX_X[_cursor[1]], 336);
+		FINDIMG("ì…€ë ‰íŠ¸ì”¬")->render(getMemDC());
+		FINDIMG("ë‚œì´ë„ì„ íƒë°•ìŠ¤")->render(getMemDC(), DIFFICULTY_BOX_X[_cursor[0]], 80);
+		if (_cursor[1] >= 0) FINDIMG("íƒ±í¬ì„ íƒë°•ìŠ¤")->render(getMemDC(), TANK_BOX_X[_cursor[1]], 336);
 	}
 }

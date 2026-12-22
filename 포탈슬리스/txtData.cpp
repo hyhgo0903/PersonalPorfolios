@@ -21,7 +21,7 @@ void txtData::txtSave(const char* saveFileName, vector<string> vStr)
 
 	file = CreateFile(saveFileName, GENERIC_WRITE, NULL, NULL,
 		CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-	WriteFile(file, str, (DWORD)strlen(str), &write, NULL); // ¹öÆÛ ÀüÃ¼(128)°¡ ¾Æ´Ï¶ó ½ÇÁ¦ ¹®ÀÚ¿­¸¸ ÀúÀå
+	WriteFile(file, str, (DWORD)strlen(str), &write, NULL); // ë²„í¼ ì „ì²´(128)ê°€ ì•„ë‹ˆë¼ ì‹¤ì œ ë¬¸ìì—´ë§Œ ì €ì¥
 
 	CloseHandle(file);
 }
@@ -31,10 +31,10 @@ string txtData::vectorArrayCombine(vector<string> vArray)
 	char str[128];
 	ZeroMemory(str, sizeof(str));
 
-	//½ºÆäÀÌ½º ½± X ÁÂÇ¥ 100
-	//½ºÆäÀÌ½º ½± Y ÁÂÇ¥ 330
-	//½ºÆäÀÌ½º ½± ÇöÀç Ã¼·Â 80
-	//½ºÆäÀÌ½º ½± ÃÖ´ë Ã¼·Â 100
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ X ì¢Œí‘œ 100
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ Y ì¢Œí‘œ 330
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ í˜„ì¬ ì²´ë ¥ 80
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ ìµœëŒ€ ì²´ë ¥ 100
 
 	for (int i = 0; i < vArray.size(); ++i)
 	{
@@ -51,12 +51,12 @@ vector<string> txtData::txtLoad(const char* loadFileName)
 	HANDLE file;
 	DWORD read;
 
-	char str[128] = {}; // 0À¸·Î Ã¤¿öµÖ¾ß ÂªÀº ÆÄÀÏµµ ¹®ÀÚ¿­ ³¡ÀÌ »ı±è
+	char str[128] = {}; // 0ìœ¼ë¡œ ì±„ì›Œë‘¬ì•¼ ì§§ì€ íŒŒì¼ë„ ë¬¸ìì—´ ëì´ ìƒê¹€
 
 	file = CreateFile(loadFileName, GENERIC_READ, NULL, NULL,
 		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 
-	ReadFile(file, str, 127, &read, NULL); // ¸¶Áö¸· 1¹ÙÀÌÆ®´Â Ç×»ó '\0'
+	ReadFile(file, str, 127, &read, NULL); // ë§ˆì§€ë§‰ 1ë°”ì´íŠ¸ëŠ” í•­ìƒ '\0'
 
 	CloseHandle(file);
 	
@@ -79,10 +79,10 @@ vector<string> txtData::charArraySeparation(char charArray[])
 	{
 		vArray.push_back(token);
 	}
-	//½ºÆäÀÌ½º ½± X ÁÂÇ¥ 100
-	//½ºÆäÀÌ½º ½± Y ÁÂÇ¥ 330
-	//½ºÆäÀÌ½º ½± ÇöÀç Ã¼·Â 80
-	//½ºÆäÀÌ½º ½± ÃÖ´ë Ã¼·Â 100
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ X ì¢Œí‘œ 100
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ Y ì¢Œí‘œ 330
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ í˜„ì¬ ì²´ë ¥ 80
+	//ìŠ¤í˜ì´ìŠ¤ ì‰½ ìµœëŒ€ ì²´ë ¥ 100
 	return vArray;
 }
 

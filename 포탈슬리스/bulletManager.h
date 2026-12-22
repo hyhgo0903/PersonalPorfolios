@@ -7,7 +7,7 @@
 class playerManager;
 class enemyManager;
 class enemy;
-#define BULLETMAX 1000 // ÀÌ ÀÌ»óÀÌ¸é ´õÀÌ»ó °´Ã¼¸¦ ¸¸µéÁö ¾ÊÀ½
+#define BULLETMAX 1000 // ì´ ì´ìƒì´ë©´ ë”ì´ìƒ ê°ì²´ë¥¼ ë§Œë“¤ì§€ ì•ŠìŒ
 
 class bulletManager : public gameNode
 {
@@ -21,8 +21,8 @@ private:
 	playerManager*	_pm;
 	enemyManager*	_em;
 
-	void hitEnemy(playerBullet* bullet, enemy* target);		// ³» Æ÷ÅºÀÌ Àû¿¡°Ô ¸Â¾ÒÀ¸¸é µ¥¹ÌÁö/ÀÌÆåÆ®/Á¡¼ö
-	bool chaseEnemy(playerBullet* bullet, enemy* target);	// À¯µµÅº : °¡±î¿ì¸é ±× Àû ÂÊÀ¸·Î ²ª´Â´Ù
+	void hitEnemy(playerBullet* bullet, enemy* target);		// ë‚´ í¬íƒ„ì´ ì ì—ê²Œ ë§ì•˜ìœ¼ë©´ ë°ë¯¸ì§€/ì´í™íŠ¸/ì ìˆ˜
+	bool chaseEnemy(playerBullet* bullet, enemy* target);	// ìœ ë„íƒ„ : ê°€ê¹Œìš°ë©´ ê·¸ ì  ìª½ìœ¼ë¡œ êº¾ëŠ”ë‹¤
 
 public:
 	bulletManager() {};

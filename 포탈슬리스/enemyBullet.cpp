@@ -3,24 +3,24 @@
 
 namespace
 {
-	// Àû Åº Á¾·ùº° ¼³Á¤
+	// ì  íƒ„ ì¢…ë¥˜ë³„ ì„¤ì •
 	struct enemyBulletSpec
 	{
 		const char* imageKey;
 		int width, height;
 		float damage;
 		float speed;
-		int frames;		// ¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓ ¼ö (1ÀÌ¸é ÇÑ Àå)
-		bool lobbed;	// °î»ç(Áß·Â¡¤¹Ù¶÷ ¿µÇâ)
+		int frames;		// ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ ìˆ˜ (1ì´ë©´ í•œ ì¥)
+		bool lobbed;	// ê³¡ì‚¬(ì¤‘ë ¥Â·ë°”ëŒ ì˜í–¥)
 	};
 	const enemyBulletSpec BULLET_SPEC[] =
 	{
-		{ "ÀûÃÑ¾Ë1", 26, 18, 30, 12.f, 2, false },	// 0 ·çµ¹ÇÁÆ÷·Î : Á÷»ç
-		{ "ÀûÃÑ¾Ë2", 16, 15, 30, 10.f, 6, true  },	// 1 »êÅ¸ ¼±¹° : °î»ç
-		{ "ÀûÃÑ¾Ë3", 26, 26, 20,  5.f, 1, false },	// 2 ¿Ü°èÀÎ : ÇÃ·¹ÀÌ¾î ÂÊÀ¸·Î
-		{ "ÀûÃÑ¾Ë4", 21, 21, 20,  8.f, 1, false },	// 3 Å« UFO : »ç¹æÀ¸·Î
-		{ "ÀûÃÑ¾Ë5", 24, 24, 20,  7.f, 1, false },	// 4 º¸½º : ÇÃ·¹ÀÌ¾î ÂÊÀ¸·Î
-		{ "ÀûÃÑ¾Ë6", 24, 24, 20,  7.f, 1, false },	// 5 º¸½º : ¾Æ¹« ¹æÇâ
+		{ "ì ì´ì•Œ1", 26, 18, 30, 12.f, 2, false },	// 0 ë£¨ëŒí”„í¬ë¡œ : ì§ì‚¬
+		{ "ì ì´ì•Œ2", 16, 15, 30, 10.f, 6, true  },	// 1 ì‚°íƒ€ ì„ ë¬¼ : ê³¡ì‚¬
+		{ "ì ì´ì•Œ3", 26, 26, 20,  5.f, 1, false },	// 2 ì™¸ê³„ì¸ : í”Œë ˆì´ì–´ ìª½ìœ¼ë¡œ
+		{ "ì ì´ì•Œ4", 21, 21, 20,  8.f, 1, false },	// 3 í° UFO : ì‚¬ë°©ìœ¼ë¡œ
+		{ "ì ì´ì•Œ5", 24, 24, 20,  7.f, 1, false },	// 4 ë³´ìŠ¤ : í”Œë ˆì´ì–´ ìª½ìœ¼ë¡œ
+		{ "ì ì´ì•Œ6", 24, 24, 20,  7.f, 1, false },	// 5 ë³´ìŠ¤ : ì•„ë¬´ ë°©í–¥
 	};
 }
 
@@ -33,10 +33,10 @@ HRESULT enemyBullet::init(int ID, float x, float y, int left, float angle)
 	_damage = spec.damage;
 	_frameCountMax = spec.frames;
 	_lobbed = spec.lobbed;
-	if (_ID == 0) angle = 0; // ·çµ¹ÇÁÆ÷·Î´Â ¼öÆòÀ¸·Î¸¸ ½ğ´Ù
+	if (_ID == 0) angle = 0; // ë£¨ëŒí”„í¬ë¡œëŠ” ìˆ˜í‰ìœ¼ë¡œë§Œ ìœë‹¤
 	_xSpd = spec.speed * cosf(angle);
 	_ySpd = -spec.speed * sinf(angle);
-	if (_ID < 2 && left > 0) _xSpd *= -1; // Áö»ó ÀûÀº ¹Ù¶óº¸´Â ÂÊÀ¸·Î
+	if (_ID < 2 && left > 0) _xSpd *= -1; // ì§€ìƒ ì ì€ ë°”ë¼ë³´ëŠ” ìª½ìœ¼ë¡œ
 	_rc = RectMakeCenter(_x, _y, _width, _height);
 	_prevRc = _rc;
 	_isFire = true;
@@ -52,9 +52,9 @@ void enemyBullet::release()
 
 void enemyBullet::update()
 {
-	_prevRc = _rc;	// ·»´õ º¸°£¿ë
+	_prevRc = _rc;	// ë Œë” ë³´ê°„ìš©
 	if (_lobbed)
-	{ // °î»çÆ÷´Ï±ñ..
+	{ // ê³¡ì‚¬í¬ë‹ˆê¹..
 		_ySpd += GRAVITY;
 		_xSpd += _wind;
 	}
@@ -72,7 +72,7 @@ void enemyBullet::render()
 {
 	RECT rc = renderRect(_prevRc, _rc);
 	RECT temp;
-	if (IntersectRect(&temp, &CAMERAMANAGER->getMinimapRC(), &rc)) return; // ¹Ì´Ï¸ÊÀÌ¶û °ãÄ¡¸é ¾È±×¸²
+	if (IntersectRect(&temp, &CAMERAMANAGER->getMinimapRC(), &rc)) return; // ë¯¸ë‹ˆë§µì´ë‘ ê²¹ì¹˜ë©´ ì•ˆê·¸ë¦¼
 	if (KEYMANAGER->isToggleKey(VK_TAB))	{	Rectangle(getMemDC(), rc);	}
 	if (_frameCountMax > 1) _image->frameRender(getMemDC(), rc.left, rc.top, _frameX, 0);
 	else _image->render(getMemDC(), rc.left, rc.top);

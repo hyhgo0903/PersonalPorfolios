@@ -40,7 +40,7 @@ HRESULT animation::init(int totalW, int totalH, int frameW, int frameH)
 		}
 	}
 
-	//ÀÏ´ÜÀº µğÆúÆ® ¾Ö´Ï¸ŞÀÌ¼ÇÀ¸·ç µÎÀÚ
+	//ì¼ë‹¨ì€ ë””í´íŠ¸ ì• ë‹ˆë©”ì´ì…˜ìœ¼ë£¨ ë‘ì
 	setDefPlayFrame();
 
 	return S_OK;
@@ -52,7 +52,7 @@ void animation::release()
 
 void animation::setDefPlayFrame(BOOL reverse, BOOL loop)
 {
-	// Ã³À½ºÎÅÍ ³¡±îÁö. reverse¸é ³¡¿¡¼­ ´Ù½Ã Ã³À½ ÂÊÀ¸·Î µ¹¾Æ¿Â´Ù (0,1,2,...,n-1,n-2,...,1)
+	// ì²˜ìŒë¶€í„° ëê¹Œì§€. reverseë©´ ëì—ì„œ ë‹¤ì‹œ ì²˜ìŒ ìª½ìœ¼ë¡œ ëŒì•„ì˜¨ë‹¤ (0,1,2,...,n-1,n-2,...,1)
 	_loop = loop;
 	_playList.clear();
 
@@ -77,7 +77,7 @@ void animation::setPlayFrame(int* playArr, int arrLen, BOOL loop)
 
 void animation::setPlayFrame(int start, int end, BOOL reverse, BOOL loop)
 {
-	// startºÎÅÍ end ÂÊÀ¸·Î (start > end¸é °Å²Ù·Î). reverse¸é ´Ù½Ã start ÂÊÀ¸·Î µ¹¾Æ¿Â´Ù
+	// startë¶€í„° end ìª½ìœ¼ë¡œ (start > endë©´ ê±°ê¾¸ë¡œ). reverseë©´ ë‹¤ì‹œ start ìª½ìœ¼ë¡œ ëŒì•„ì˜¨ë‹¤
 	_loop = loop;
 	_playList.clear();
 
@@ -88,7 +88,7 @@ void animation::setPlayFrame(int start, int end, BOOL reverse, BOOL loop)
 	}
 
 	if (start > end)
-	{ // ³»·Á°¡´Â ±¸°£Àº end±îÁö Æ÷ÇÔ
+	{ // ë‚´ë ¤ê°€ëŠ” êµ¬ê°„ì€ endê¹Œì§€ í¬í•¨
 		for (int i = start; i >= end; --i) _playList.push_back(i);
 		if (reverse)
 		{
@@ -96,7 +96,7 @@ void animation::setPlayFrame(int start, int end, BOOL reverse, BOOL loop)
 		}
 	}
 	else
-	{ // ¿Ã¶ó°¡´Â ±¸°£Àº end Á÷Àü±îÁö
+	{ // ì˜¬ë¼ê°€ëŠ” êµ¬ê°„ì€ end ì§ì „ê¹Œì§€
 		for (int i = start; i < end; ++i) _playList.push_back(i);
 		if (reverse)
 		{
