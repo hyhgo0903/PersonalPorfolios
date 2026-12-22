@@ -6,7 +6,7 @@
 HRESULT bulletManager::init()
 {
 	// 폭발 이펙트 (맞춘건데 너무 심심해서 터지는 이펙트 있는걸로다가 넣었습니다)
-	EFFECTMANAGER->addEffect("explosion", "image/explosion.bmp", 832, 62, 32, 62, 1.0f, 0.9f, 300);
+	EFFECTMANAGER->addEffect("explosion", "image/explosion.png", 832, 62, 32, 62, 1.0f, 0.9f, 300);
 	_bulletScore = 0;
 	_wind = 0.f;
 	return S_OK;

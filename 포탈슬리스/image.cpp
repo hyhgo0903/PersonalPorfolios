@@ -1,7 +1,60 @@
 #include "stdafx.h"
 #include "image.h"
 
+#include <objidl.h>
+#include <gdiplus.h>
+
 #pragma comment(lib, "msimg32.lib")
+
+namespace
+{
+	// 그림 파일(PNG 등)을 읽어 화면 호환 비트맵으로 만든다 (GDI+는 imageManager::init에서 켠다)
+	// 예전 LoadImage처럼 요청한 크기가 파일과 다르면 그 크기로 늘린다
+	HBITMAP loadBitmapFile(HDC hdc, const char* fileName, int width, int height)
+	{
+		wchar_t widePath[MAX_PATH];
+		if (MultiByteToWideChar(CP_ACP, 0, fileName, -1, widePath, MAX_PATH) == 0) return NULL;
+
+		HBITMAP decoded = NULL;
+		int fileWidth = 0, fileHeight = 0;
+		{
+			Gdiplus::Bitmap source(widePath);
+			if (source.GetLastStatus() != Gdiplus::Ok) return NULL;
+			if (source.GetHBITMAP(Gdiplus::Color(0, 0, 0), &decoded) != Gdiplus::Ok) return NULL;
+			fileWidth = (int)source.GetWidth();
+			fileHeight = (int)source.GetHeight();
+		}
+
+		if (fileWidth != width || fileHeight != height)
+		{	// 크기가 다르면 LoadImage와 같은 방식(CopyImage)으로 늘린다
+			HBITMAP scaled = (HBITMAP)CopyImage(decoded, IMAGE_BITMAP, width, height, LR_COPYDELETEORG);
+			if (scaled == NULL)
+			{
+				DeleteObject(decoded);
+				return NULL;
+			}
+			decoded = scaled;
+		}
+
+		HBITMAP result = CreateCompatibleBitmap(hdc, width, height);
+		if (result == NULL)
+		{
+			DeleteObject(decoded);
+			return NULL;
+		}
+		HDC srcDC = CreateCompatibleDC(hdc);
+		HDC dstDC = CreateCompatibleDC(hdc);
+		HGDIOBJ oldSrc = SelectObject(srcDC, decoded);
+		HGDIOBJ oldDst = SelectObject(dstDC, result);
+		BitBlt(dstDC, 0, 0, width, height, srcDC, 0, 0, SRCCOPY);
+		SelectObject(srcDC, oldSrc);
+		SelectObject(dstDC, oldDst);
+		DeleteDC(srcDC);
+		DeleteDC(dstDC);
+		DeleteObject(decoded);
+		return result;
+	}
+}
 
 image::image()
 	: _imageInfo(NULL),
@@ -65,7 +118,7 @@ HRESULT image::loadFile(const char* fileName, int width, int height, int frameX,
 	if (_imageInfo != NULL) release();
 
 	HDC hdc = GetDC(_hWnd);
-	HBITMAP bitmap = (HBITMAP)LoadImage(_hInstance, fileName, IMAGE_BITMAP, width, height, LR_LOADFROMFILE);
+	HBITMAP bitmap = loadBitmapFile(hdc, fileName, width, height);
 	HRESULT result = setup(hdc, bitmap, width, height, width, height);
 	ReleaseDC(_hWnd, hdc);
 	if (FAILED(result)) return result;

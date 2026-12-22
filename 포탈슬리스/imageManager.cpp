@@ -1,5 +1,9 @@
 #include "stdafx.h"
 #include "imageManager.h"
+#include <objidl.h>
+#include <gdiplus.h>
+
+#pragma comment(lib, "gdiplus.lib")
 
 
 imageManager::imageManager()
@@ -13,12 +17,19 @@ imageManager::~imageManager()
 
 HRESULT imageManager::init()
 {
+	Gdiplus::GdiplusStartupInput input;
+	if (Gdiplus::GdiplusStartup(&_gdiplusToken, &input, NULL) != Gdiplus::Ok) return E_FAIL;
 	return S_OK;
 }
 
 void imageManager::release()
 {
 	deleteAll();
+	if (_gdiplusToken != 0)
+	{
+		Gdiplus::GdiplusShutdown(_gdiplusToken);
+		_gdiplusToken = 0;
+	}
 }
 
 image* imageManager::addImage(string strKey, int width, int height)

@@ -3,7 +3,7 @@
 
 namespace
 {
-	// 글꼴 그림의 글자 순서 (image/interface/font.bmp 를 만든 순서와 같아야 한다)
+	// 글꼴 그림의 글자 순서 (image/interface/font.png 를 만든 순서와 같아야 한다)
 	const char FONT_CHARS[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-!?:*";
 
 	int frameOf(char c)

@@ -5,8 +5,8 @@ HRESULT progressBar::init(int width, int height)
 { // 바 너비 높이만 입력받고 어차피 setX setY setPoint함수 쓸거니 매개변수 줄였음
 	_width = width;
 	_height = height;
-	_progressBarFront = IMAGEMANAGER->addImage("frontBar", "image/interface/barhpup.bmp", width, height, true, RGB(255, 0, 255));
-	_progressBarBack = IMAGEMANAGER->addImage("backBar", "image/interface/barhpback.bmp", width, height, true, RGB(255, 0, 255));
+	_progressBarFront = IMAGEMANAGER->addImage("frontBar", "image/interface/barhpup.png", width, height, true, RGB(255, 0, 255));
+	_progressBarBack = IMAGEMANAGER->addImage("backBar", "image/interface/barhpback.png", width, height, true, RGB(255, 0, 255));
 
 	_rcProgress = RectMake(-_width, -_height, _width, _height); // 처음엔 화면 밖에다 그려준다음 이동시키려고
 	if (width == _progressBarBack->getWidth() &&

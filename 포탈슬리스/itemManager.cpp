@@ -13,10 +13,10 @@ itemManager::~itemManager()
 HRESULT itemManager::init()
 {
 	// 아이템 획득 이펙트 (이름, 시트 파일, 시트 크기, 프레임 크기, fps, 틱당 진행량, 미리 만들어 둘 개수)
-	EFFECTMANAGER->addEffect("spdup", "image/effectspeedup.bmp", 900, 29, 45, 29, 1.0f, 0.3f, 20);
-	EFFECTMANAGER->addEffect("powup", "image/effectpowerup.bmp", 980, 29, 49, 29, 1.0f, 0.3f, 20);
-	EFFECTMANAGER->addEffect("deldown", "image/effectdelaydown.bmp", 900, 29, 45, 29, 1.0f, 0.3f, 20);
-	EFFECTMANAGER->addEffect("scoreup", "image/effectscore.bmp", 900, 29, 45, 29, 1.0f, 0.3f, 20);
+	EFFECTMANAGER->addEffect("spdup", "image/effectspeedup.png", 900, 29, 45, 29, 1.0f, 0.3f, 20);
+	EFFECTMANAGER->addEffect("powup", "image/effectpowerup.png", 980, 29, 49, 29, 1.0f, 0.3f, 20);
+	EFFECTMANAGER->addEffect("deldown", "image/effectdelaydown.png", 900, 29, 45, 29, 1.0f, 0.3f, 20);
+	EFFECTMANAGER->addEffect("scoreup", "image/effectscore.png", 900, 29, 45, 29, 1.0f, 0.3f, 20);
 
 	_itemScore = 0;
 	_wind = 0.f;

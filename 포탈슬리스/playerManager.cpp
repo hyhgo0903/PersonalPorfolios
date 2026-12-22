@@ -25,7 +25,7 @@ HRESULT playerManager::init(int data)
 	_difficulty = data / 10;
 	_selectedTank = data % 10;
 	
-	EFFECTMANAGER->addEffect("change", "image/effectchange.bmp", 800, 40, 40, 40, 1.0f, 0.6f, 20); // 탱크 교체 이펙트
+	EFFECTMANAGER->addEffect("change", "image/effectchange.png", 800, 40, 40, 40, 1.0f, 0.6f, 20); // 탱크 교체 이펙트
 	loadImages();
 
 	_tank.type = static_cast<type>(_selectedTank); // 0캐논 1미사일 2멀티

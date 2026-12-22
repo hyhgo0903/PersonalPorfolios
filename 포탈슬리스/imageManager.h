@@ -12,6 +12,7 @@ private:
 private:
 	mapImageList _mImageList;
 	unsigned int _generation = 0;	// 이미지가 지워질 때마다 증가 -> FINDIMG 캐시 무효화
+	ULONG_PTR _gdiplusToken = 0;	// PNG를 읽는 GDI+ (init에서 켜고 release에서 끈다)
 
 public:
 	imageManager();
