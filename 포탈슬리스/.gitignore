@@ -6,3 +6,8 @@ Release/
 windowAPI/x64/
 *.user
 .omc/
+
+# 게임이 만드는 랭킹 저장 파일
+records.json
+records.json.tmp
+records.broken.json

@@ -186,7 +186,9 @@
     <ClInclude Include="interpolation.h" />
     <ClInclude Include="vectorUtil.h" />
     <ClInclude Include="timer.h" />
-    <ClInclude Include="txtData.h" />
+    <ClInclude Include="json.h" />
+    <ClInclude Include="pixelFont.h" />
+    <ClInclude Include="ranking.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="utils.h" />
     <ClInclude Include="windowAPI.h" />
@@ -233,7 +235,9 @@
     </ClCompile>
     <ClCompile Include="timeManager.cpp" />
     <ClCompile Include="timer.cpp" />
-    <ClCompile Include="txtData.cpp" />
+    <ClCompile Include="json.cpp" />
+    <ClCompile Include="pixelFont.cpp" />
+    <ClCompile Include="ranking.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="utils.cpp" />
     <ClCompile Include="winMain.cpp" />

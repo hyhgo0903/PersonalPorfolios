@@ -2,6 +2,7 @@
 #include "playScene.h"
 
 int playScene::_lastData = 0;
+int playScene::_lastScore = 0;
 
 playScene::playScene()
 	: _pm(nullptr), _um(nullptr), _im(nullptr), _bm(nullptr), _em(nullptr) // 한 판도 안 하고 종료해도 release가 안전하도록
@@ -73,18 +74,18 @@ void playScene::update()
 		pauseUpdate();
 		return;
 	}
-	// 점수는 로직에서 계산해야 saveRecord가 항상 최신 값을 저장한다
+	// 점수는 로직에서 계산해야 결과 화면에 항상 최신 값이 넘어간다
 	_scoreSum = _bm->getScore() + 20 * _im->getScore(); // 아이템점수와 총알점수를 더합니다
 	if (_scoreSum > 999) _scoreSum = 999;
 	if (_pm->getIsGameOver())
 	{
-		saveRecord();
+		_lastScore = _scoreSum;
 		SCENEMANAGER->changeScene("게임오버씬");
 		return; // 연산을 멈춰줘야 안 터지더라..
 	}
 	if (_em->getIsVictory())
 	{
-		saveRecord();
+		_lastScore = _scoreSum;
 		SCENEMANAGER->changeScene("승리씬");
 		return;
 	}
@@ -140,30 +141,6 @@ void playScene::render()
 }
 
 
-
-void playScene::saveRecord() 
-{	// 씬 넘어가기전 기록을 파일로 저장하는 함수
-	char temp[128];	ZeroMemory(temp, sizeof(temp));
-	vector<string> vStr;
-	// 파일이 없으면 0,0으로 초기화해서 만듦
-	if (_waccess_s(L"./기록.txt", 0) != 0)
-	{ // 기록파일이 없으면 기록.txt를 만들어준다
-		vStr.push_back(itoa(0, temp, 10));
-		vStr.push_back(itoa(0, temp, 10));
-		TXTDATA->txtSave("기록.txt", vStr);
-	}
-	vStr.clear();
-	// 파일의 값들을 벡터에 저장
-	vStr = TXTDATA->txtLoad("기록.txt"); 
-	_highScore = atoi(vStr[1].c_str());
-	vStr.clear();
-	vStr.push_back(itoa(_scoreSum, temp, 10)); // 스코어를 첫 요소로 넣음
-	// 스코어가 최고기록보다 높으면 두번쨰요소를(최고기록)을 스코어로 넣음
-	if (_scoreSum > _highScore)	vStr.push_back(itoa(_scoreSum, temp, 10));
-	// 아니면 그냥 원래있던 최고기록을 다시 넣음
-	else vStr.push_back(itoa(_highScore, temp, 10));
-	TXTDATA->txtSave("기록.txt", vStr); // 최종적으로 저장
-}
 
 void playScene::pauseUpdate()
 {

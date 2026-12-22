@@ -105,5 +105,11 @@ void playGround::imageInit()
 	IMAGEMANAGER->addImage("난이도선택박스", "image/scene/selecttabledifficulty.bmp", 264, 138, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("초기선택박스", "image/scene/selecttable.bmp", 218, 50, true, RGB(255, 0, 255));
 	IMAGEMANAGER->addImage("기록갱신", "image/scene/record.bmp", 120, 116, true, RGB(255, 0, 255));
+	// 랭킹 화면 (글꼴 칸 순서는 pixelFont.cpp 의 FONT_CHARS, 세로 줄은 fontColor)
+	IMAGEMANAGER->addFrameImage("글꼴", "image/interface/font.bmp", 602, 90, 43, 5, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addFrameImage("큰글꼴", "image/interface/fontbig.bmp", 903, 135, 43, 5, true, RGB(255, 0, 255));
+	IMAGEMANAGER->addImage("랭킹패널", "image/scene/rankpanel.bmp", 540, 344, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("랭킹커서", "image/scene/rankcursor.bmp", 512, 23, false, RGB(0, 0, 0));
+	IMAGEMANAGER->addImage("이니셜안내", "image/scene/initialfooter.bmp", 800, 45, false, RGB(0, 0, 0));
 	
 }

@@ -47,7 +47,6 @@ HRESULT gameNode::init(bool managerInit)
 		TIMEMANAGER->init();
 		EFFECTMANAGER->init();
 		SCENEMANAGER->init();
-		TXTDATA->init();
 		CAMERAMANAGER->init();
 	}
 
@@ -71,8 +70,6 @@ void gameNode::release()
 		SCENEMANAGER->releaseSingleton();
 		CAMERAMANAGER->release();
 		CAMERAMANAGER->releaseSingleton();
-		TXTDATA->release();
-		TXTDATA->releaseSingleton();
 	}
 	ReleaseDC(_hWnd, _hdc);
 }

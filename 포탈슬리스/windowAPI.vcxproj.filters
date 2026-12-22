@@ -34,9 +34,6 @@
     <Filter Include="2DGameFramework\progressBar">
       <UniqueIdentifier>{d7d3bb39-5a49-4aa5-bb12-7e2c752bf39e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="2DGameFramework\txtData">
-      <UniqueIdentifier>{276684f5-2360-447b-b759-86c487f54855}</UniqueIdentifier>
-    </Filter>
     <Filter Include="2DGameFramework\timer">
       <UniqueIdentifier>{7638a757-93e6-4e15-a9f4-6dfaee8a20dd}</UniqueIdentifier>
     </Filter>
@@ -111,8 +108,14 @@
     <ClInclude Include="progressBar.h">
       <Filter>2DGameFramework\progressBar</Filter>
     </ClInclude>
-    <ClInclude Include="txtData.h">
-      <Filter>2DGameFramework\txtData</Filter>
+    <ClInclude Include="json.h">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="pixelFont.h">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="ranking.h">
+      <Filter>playGround\scenes</Filter>
     </ClInclude>
     <ClInclude Include="timer.h">
       <Filter>2DGameFramework\timer</Filter>
@@ -209,8 +212,14 @@
     <ClCompile Include="progressBar.cpp">
       <Filter>2DGameFramework\progressBar</Filter>
     </ClCompile>
-    <ClCompile Include="txtData.cpp">
-      <Filter>2DGameFramework\txtData</Filter>
+    <ClCompile Include="json.cpp">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="pixelFont.cpp">
+      <Filter>2DGameFramework\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="ranking.cpp">
+      <Filter>playGround\scenes</Filter>
     </ClCompile>
     <ClCompile Include="timer.cpp">
       <Filter>2DGameFramework\timer</Filter>

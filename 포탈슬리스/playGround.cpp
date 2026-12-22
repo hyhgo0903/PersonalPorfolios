@@ -17,8 +17,8 @@ HRESULT playGround::init()
 	TIMEMANAGER->resetFrameTime(); // 이미지 로딩에 걸린 시간은 게임 시간으로 치지 않음	
 	SCENEMANAGER->addScene("셀렉트씬", new selectScene);
 	SCENEMANAGER->addScene("플레이씬", new playScene);
-	SCENEMANAGER->addScene("게임오버씬", new resultScene("게임오버씬"));
-	SCENEMANAGER->addScene("승리씬", new resultScene("승리씬"));
+	SCENEMANAGER->addScene("게임오버씬", new resultScene("게임오버씬", false));
+	SCENEMANAGER->addScene("승리씬", new resultScene("승리씬", true));
 	SCENEMANAGER->changeScene("셀렉트씬");
 	return S_OK;
 }

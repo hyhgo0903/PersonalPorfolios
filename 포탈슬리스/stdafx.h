@@ -23,7 +23,6 @@
 #include "sceneManager.h"
 #include "cameraManager.h"
 #include "utils.h"
-#include "txtData.h"
 #include "vectorUtil.h"
 
 using namespace std;
@@ -51,7 +50,6 @@ using namespace TFIVE_UTIL;
 #define EFFECTMANAGER effectManager::getSingleton()
 #define SCENEMANAGER sceneManager::getSingleton()
 #define CAMERAMANAGER cameraManager::getSingleton()
-#define TXTDATA txtData::getSingleton()
 
 #define GETCAM cameraManager::getSingleton()->getCameraX() // 사용빈도는 많은데 너무 길어서
 // 이미지 찾기. 호출 위치마다 static 캐시를 두어 처음 한 번만 map을 찾고 이후엔 포인터를 바로 쓴다.
